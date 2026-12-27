@@ -7,10 +7,18 @@ Each part opens when the one before it is finished, and a day is only uploaded a
 - `docs/course.json`: `published` is the number of days that are open.
 - `docs/lessons/day-NNN/`: `script.txt` and `day.json` are written by hand; `lecture.mp3`, `lecture.txt` and `transcript.json` are generated.
 
+## Week 0: the placement
+Day 1 is a lesson. Days 2 to 7 are a placement test: five papers (246 questions, levels 1 to 5) and one set of hands-on tasks.
+- `course/papers/NNN-name.txt` holds the questions. Edit there, then run `tools/build_papers.py --quran quran.json`.
+- The site scores each topic as Known (85% or more), Refresh (50% or more) or New, and copies a results message.
+- In that message, `verbs7x` means question 7 of the topic `verbs`: x wrong but sure, w wrong and unsure, ? did not know, g right but unsure.
+- Week 1 onwards is written from those results: skip what is Known, start where the knowledge runs out.
+
 ## Adding the next day
 1. Create `docs/lessons/day-NNN/` with `script.txt` and `day.json` (copy the shape of `day-001`).
 2. Run `tools/build_lesson.py day-NNN` (its header explains the options).
-3. Raise `published` in `docs/course.json` by one.
+3. In `docs/course.json`, raise `published` by one and add the day's kind (`lesson`, `paper` or `open`) to `kinds`.
+4. If `app.js` or `app.css` changed, raise the `?v=` number in `docs/index.html`.
 
 Run locally with `python3 -m http.server -d docs`.
 

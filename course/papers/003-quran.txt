@@ -1,0 +1,384 @@
+# map | The map of the Qur'an | The shape of the Book: its surahs, parts and main stories | Names, openings and pairs of surahs
+?1 How many surahs are in the Qur'an?
+* 114
+- 104
+- 124
+- 144
+! There are 114 surahs.
+?1 Which surah curses Abu Lahab by name?
+* Al-Masad
+- Al-Humazah
+- Al-Kafirun
+- Al-Fil
+! Al-Masad, surah 111, names Abu Lahab.
+?2 Which surah does not open with the basmalah?
+* At-Tawbah
+- Al-Anfal
+- An-Naml
+- Al-Mumtahanah
+! At-Tawbah, surah 9. An-Naml has a second basmalah, inside Sulayman's letter (27:30).
+?2 Which surah holds the People of the Cave, Musa with al-Khidr, and Dhul-Qarnayn?
+* Al-Kahf
+- Al-Isra
+- Maryam
+- Ta Ha
+! All three stories are in al-Kahf, surah 18.
+?3 What is the longest ayah of the Qur'an about?
+* Writing down debts
+- Rules of inheritance
+- The change of qiblah
+- The rules of fasting
+! 2:282 is about recording debts.
+?3 Which surah is also called "Bani Isra'il"?
+* Al-Isra
+- Al-Baqarah
+- Al-Ma'idah
+- Al-Qasas
+! Al-Isra, surah 17, is also known as Bani Isra'il.
+?4 What do the surahs called al-Musabbihat share?
+* They open by glorifying Allah
+- They open with separate letters
+- They open with an oath
+- They end with a prostration
+! They begin with sabbaḥa, yusabbiḥu or sabbiḥ, like al-Hadid and al-Hashr.
+?4 Which surah is also called "al-Mu'min"?
+* Ghafir
+- Al-Mu'minun
+- Fussilat
+- Muhammad
+! Ghafir, surah 40, after the believer from Pharaoh's family.
+?5 How many surahs open with separate letters such as Alif Lam Mim?
+* 29
+- 14
+- 19
+- 39
+! Twenty-nine surahs, using 14 different letters.
+
+# ulum | How the Qur'an came to us | Revelation, Makkan and Madinan, and how the Book was collected | The clear and unclear, abrogation, and the recitations
+?1 Which verses are widely held to be the first revealed?
+* The opening of al-Alaq
+- The opening of al-Baqarah
+- The whole of al-Fatihah
+- The opening of al-Mulk
+! "Read, in the name of your Lord", 96:1-5. Some reports mention other passages, but this is the well-known view.
+?2 What is the most common way to define a Madinan surah?
+* Revealed after the Hijrah
+- Revealed inside the city of Madinah only
+- Addressed to the Jews and Christians
+- Longer than a hundred ayat
+! The dividing line is the Hijrah, not the place.
+?2 Over about how many years was the Qur'an revealed?
+* 23
+- 10
+- 13
+- 40
+! About 23 years: roughly 13 in Makkah and 10 in Madinah.
+?3 Who led the first gathering of the Qur'an into one collection, in Abu Bakr's time?
+* Zayd ibn Thabit
+- Ali ibn Abi Talib
+- Ubayy ibn Ka'b
+- Abdullah ibn Abbas
+! Zayd was given the task after many reciters were killed at al-Yamamah.
+?3 What does "asbab al-nuzul" study?
+* The occasions on which verses came down
+- The reasons for the order of the surahs
+- The rules for stopping while reciting
+- The differences between copies
+! It studies the events or questions that a passage came down about.
+?3 What is "Hafs from Asim"?
+* A transmitted way of reciting the Qur'an
+- A book of tafsir
+- A style of Qur'anic script
+- An edition of the mushaf printed in Cairo
+! Hafs transmitted the recitation of Asim, one of the ten well-known reciters.
+?4 A verse came down about one person. What do most scholars say about its ruling?
+* The general wording decides, not the occasion
+- It applies to that person and no one after him
+- It applies to his generation and lapsed with it
+- It teaches a lesson but gives no ruling
+! The well-known rule: al-ʿibrah bi-ʿumūm al-lafẓ, lā bi-khuṣūṣ as-sabab.
+?4 What was the main purpose of Uthman's copies?
+* To unite people on one text as disputes arose
+- To write the Qur'an down for the very first time
+- To arrange the surahs by date of revelation
+- To add vowel marks for non-Arabs
+! Hudhayfah saw people disputing over recitation, and Uthman sent standard copies to the major cities.
+?5 Which ayah speaks of verses that are "muhkam" and others that are "mutashabih"?
+* 3:7
+- 2:106
+- 4:82
+- 16:44
+! 3:7. The verse 2:106 is the one usually cited for abrogation.
+?5 In his introduction to the principles of tafsir, where does Ibn Taymiyyah say to look first?
+* In the Qur'an itself
+- In the Companions' sayings
+- In the Arabic dictionaries
+- In the reports of earlier nations
+! The Qur'an by the Qur'an, then the Sunnah, then the Companions, and then many turn to the Successors.
+
+# hujurat | Al-Fatihah and al-Hujurat | A slow reading of al-Fatihah, then the manners of al-Hujurat | The structure of al-Hujurat, and its rules for news and judgement
+?1 What is Allah called here?
+a: {1:4}
+* Master of the Day of Judgement
+- Lord of all the worlds
+- Guide of all to the straight path
+- Light of the heavens
+! Mālik yawm ad-dīn (1:4). Another well-known recitation has malik, King.
+?2 What does 49:6 tell believers to do when a sinful person brings news?
+* Verify it
+- Reject it
+- Spread it with a warning
+- Leave it to the ruler
+! Fa-tabayyanū: check, in case you harm people out of ignorance.
+?2 What is backbiting compared to in 49:12?
+* Eating a dead brother's flesh
+- Poisoning a well
+- Burning good deeds like wood
+- Breaking a glass vessel
+! "Would one of you like to eat the flesh of his dead brother?"
+?3 According to 49:13, who is the most noble in the sight of Allah?
+* The one with the most taqwa
+- The one with the most knowledge
+- The one who gives the most
+- The first to believe
+! "The most noble of you in the sight of Allah is the most mindful of Him."
+?3 What are the "hujurat" that name the surah?
+* Private rooms
+- Mountain paths
+- Groups of travellers
+- Stone tablets
+! Some people shouted to the Prophet, peace be upon him, from outside his private rooms (49:4).
+?4 Two groups of believers fight, you reconcile them, and one then attacks the other. What does 49:9 say?
+* Fight the aggressor until it returns
+- Leave both and pray for them
+- Move away until both have stopped
+- Take blood money from both sides
+! And if it returns, reconcile them again, with justice.
+?4 The desert Arabs said, "We believe." What were they told to say instead?
+* We have submitted
+- We have repented
+- We have heard
+- We have emigrated
+! 49:14 separates islām, outward submission, from faith entering the heart.
+?4 A hadith qudsi says, "I have divided the prayer between Me and My servant." Which line is described as shared between the two?
+* You alone we worship, You alone we ask for help
+- Praise be to Allah, Lord of the worlds
+- The Most Merciful, the Giver of Mercy, Master of the Day
+- Guide us to the straight path
+! Sahih Muslim 395. The lines before it are praise, and the lines after it are the servant's request.
+?5 Which man does the commonly cited report link to the revelation of 49:6?
+* Al-Walid ibn Uqbah
+- Abdullah ibn Ubayy
+- Al-Aqra ibn Habis
+- Thabit ibn Qays
+! He was sent to collect zakah from Banu al-Mustaliq and came back with a false alarm. Scholars have discussed the strength of the report's chains.
+
+# themes | Ya Sin and al-Baqarah | The stories and main message of Ya Sin and early al-Baqarah | How al-Baqarah is built, and what each passage does
+?1 What is 2:255 commonly called?
+* Ayat al-Kursi
+- Ayat an-Nur
+- Ayat al-Birr
+- Ayat ad-Dayn
+! The Verse of the Footstool.
+?2 Which three groups does al-Baqarah describe in its first twenty ayat?
+* Believers, disbelievers, hypocrites
+- Muslims, Jews, Christians
+- Prophets, scholars, rulers
+- Rich, poor, travellers
+! Four or five ayat, then two, and then thirteen on the hypocrites.
+?2 In Ya Sin, how many messengers were sent to the town?
+* Two, then a third to support them
+- One, then two more
+- Three together, and then one more
+- Four, one after another
+! 36:14. "We strengthened them with a third."
+?3 In Ya Sin, the man who came running from the far end of the city is told to enter Paradise. What does he wish?
+* That his people knew how his Lord forgave him
+- That he could return to them and be killed once more
+- That his people were punished
+- That his family were with him
+! 36:26-27. Even then, he wants good for the people who rejected him.
+?3 In 2:30, what do the angels ask about the one to be placed on earth?
+* Whether he will cause corruption and shed blood
+- Whether he will be given knowledge
+- Whether he will live for ever or return to the earth
+- Whether he will be made of clay
+! And the reply is, "I know what you do not know."
+?3 In Ya Sin, a man asks who will give life to decayed bones. What is the answer?
+* The One who made them the first time
+- The angel who blows the horn
+- The One who sends rain on dead land
+- No answer is given
+! 36:78-79. The first creation is the proof of the second.
+?4 Allah makes Ibrahim an imam, and he asks the same for his descendants. What is he told?
+* The covenant does not include wrongdoers
+- It will pass to the eldest son
+- It will be given to all of them in turn
+- It ends with him
+! 2:124. Leadership is not simply inherited.
+?4 In 2:143, what is the "middle nation" made for?
+* To be witnesses over people
+- To rule over other nations
+- To live between two seas
+- To follow the earlier nations
+! "So that you may be witnesses over people, and the Messenger a witness over you."
+
+# memory | What comes next? | Short daily revision, with one new passage at a time | Similar passages (mutashabihat) side by side, across Juz 18 to 30
+?1 Which ayah comes next?
+a: {105:3}
+* {105:4}
+- {105:5}
+- {105:2}
+- {87:15}
+! Al-Fil, 105:3-4.
+?2 Which ayah comes next?
+a: {91:9}
+* {91:10}
+- {87:15}
+- {91:8}
+- {87:16}
+! Ash-Shams, 91:9-10. Al-A'la has a near twin, 87:14, which continues differently.
+?2 Which ayah comes next?
+a: {87:14}
+* {87:15}
+- {91:10}
+- {87:16}
+- {87:17}
+! Al-A'la, 87:14-15.
+?3 Which ayah comes next?
+a: {55:19}
+* {55:20}
+- {55:22}
+- {55:26}
+- {55:13}
+! Ar-Rahman, 55:19-20.
+?3 Listen. Which surah is this from?
+p: 18:10
+* Al-Kahf
+- Yusuf
+- Al-Anbiya
+- Ta Ha
+! Al-Kahf, 18:10, the young men taking refuge in the cave.
+?4 Which ayah comes next?
+a: {36:38}
+* {36:39}
+- {36:40}
+- {36:37}
+- {36:33}
+! Ya Sin, 36:38-39.
+?4 Which ayah comes next?
+a: {56:75}
+* {56:76}
+- {56:77}
+- {56:78}
+- {56:80}
+! Al-Waqi'ah, 56:75-76.
+?4 Listen. Which surah is this from?
+p: 25:63
+* Al-Furqan
+- Al-Mu'minun
+- Luqman
+- Az-Zumar
+! Al-Furqan, 25:63, the servants of the Most Merciful.
+?5 Which ayah comes next?
+a: {33:45}
+* {33:46}
+- {33:47}
+- {48:9}
+- {33:48}
+! Al-Ahzab, 33:45-46. Al-Fath 48:8 is almost the same, and there 48:9 comes next.
+?5 Listen. Which surah is this from?
+p: 50:16
+* Qaf
+- Al-Mu'minun
+- Al-Insan
+- At-Tin
+! Qaf, 50:16, "closer to him than his jugular vein".
+
+# tajwid | Rules of recitation | The rules of nun, mim and lengthening, with a teacher | Fine points: heavy and light rā', and the long madd
+?1 Which letters make the qalqalah, the slight bounce?
+* ق ط ب ج د
+- ي ر م ل و ن
+- ء ه ع ح غ خ
+- ص ض ط ظ
+! They are collected in the phrase quṭbu jad.
+?2 In the word "Allah" here, how is the lām said?
+a: بِسْمِ ٱللَّهِ
+* Light, because a kasra comes before it
+- Heavy, as it always is
+- Heavy, because the lām is doubled
+- Silent
+! It is heavy after a fatḥah or ḍammah, and light after a kasra.
+?2 What happens to the nūn here?
+a: {2:4@8-9}
+* Ikhfā': it is hidden with ghunnah
+- Iẓhār: it is said clearly from the throat
+- Idghām: it merges fully
+- Iqlāb: it turns into mīm
+! Qāf is one of the fifteen letters of ikhfā'.
+?3 What happens to the nūn here?
+a: مِنۢ بَعْدِ
+* Iqlāb: it turns into mīm
+- Iẓhār: it is said clearly
+- Idghām: it merges into the bā'
+- It is dropped
+! Before bā', the nūn becomes a mīm with ghunnah.
+?3 What happens to the mīm here?
+a: {105:4@1-2}
+* It is hidden at the lips with ghunnah
+- Iẓhār: it is said clearly
+- It merges fully into the bā' after it
+- It turns into nūn
+! A mīm with sukūn before bā' is ikhfā' shafawī.
+?4 What kind of madd is in this word?
+a: ٱلضَّآلِّينَ
+* Lāzim: six counts
+- Natural: two counts
+- Munfaṣil: four or five counts
+- ʿĀriḍ: two, four or six counts
+! The madd letter is followed by a doubled letter in the same word, so it is held for six.
+?5 How is the rā' in this word said?
+a: فِرْعَوْنَ
+* Light, because of the original kasra before it
+- Heavy, because it has a sukūn
+- Heavy, because a throat letter, ʿayn, follows it
+- Either way is allowed
+! A rā' with sukūn after an original kasra is light, unless a heavy letter follows it in the same word, as in qirṭās.
+
+# tafsir | The people of tafsir | Who the main commentators are, and how to use each one | Comparing four commentators on one passage
+?2 Who wrote Tafheem-ul-Quran?
+* Abul A'la Maududi
+- Muhammad Iqbal
+- Israr Ahmed
+- Shabbir Ahmad Usmani
+! Maududi wrote it in Urdu over about thirty years. Dr Israr Ahmed gave Bayan-ul-Quran.
+?3 Who wrote the Urdu tafsir Ma'ariful Qur'an, the one with detailed fiqh points?
+* Mufti Muhammad Shafi
+- Maulana Amin Ahsan Islahi
+- Ashraf Ali Thanwi
+- Abul Kalam Azad
+! Mufti Muhammad Shafi. Another work with the same title is by Muhammad Idris Kandhlawi.
+?3 Ibn Kathir's tafsir is best known for explaining verses mainly through what?
+* Verses, hadith and early reports
+- Philosophy and kalam theology
+- Grammar, poetry and rhetoric
+- The law of one school only
+! It is a well-known example of tafsīr bil-ma'thūr, tafsir by transmission.
+?4 What is the idea of "nazm" in the work of Farahi and Islahi?
+* Each surah is a unity built around a central theme
+- Each ayah is complete and should be read alone
+- The surahs are ordered by length
+- The rhyme decides the meaning
+! They call the central theme the ʿamūd, the pillar, and Islahi also reads surahs in pairs.
+?4 How do scholars usually treat isra'iliyyat that our sources neither confirm nor contradict?
+* They may be narrated, but neither affirmed nor denied
+- They are to be believed unless a scholar objects
+- They must never be read or mentioned
+- They are used when no hadith is found
+! What agrees with our sources is accepted, what contradicts them is rejected, and the rest is left open.
+?5 Al-Zamakhshari's al-Kashshaf is admired for its rhetoric. Why do many Sunni scholars read it with care?
+* It argues for Mu'tazili theology
+- It contains almost no Arabic grammar
+- It rejects the use of hadith
+- It was left unfinished at al-Kahf
+! Later scholars drew heavily on its language while answering its theology.

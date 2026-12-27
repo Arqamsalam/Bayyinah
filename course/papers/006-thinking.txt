@@ -1,0 +1,263 @@
+# logic | Logic | Claims, reasons and valid forms | Conditions, hidden premises and formal traps
+?1 All doctors studied. Sara is a doctor. What follows?
+* Sara studied
+- Everyone who studied is a doctor
+- Sara studied more than others
+- Nothing follows
+! A valid step from a general rule to one case.
+?2 What is the exact opposite of "All scholars agree"?
+* At least one scholar does not agree
+- No scholars agree
+- Most of the scholars do not agree
+- Scholars never discuss it
+! One exception is enough to break an "all".
+?2 If it rained, the street is wet. The street is wet. Did it rain?
+* It may have, but this does not prove it
+- Yes, certainly
+- No, certainly not
+- Yes, because the rule links the two
+! This trap is called affirming the consequent. A water tanker also wets the street.
+?3 What makes an argument "sound", and not only "valid"?
+* It is valid and its premises are true
+- It convinces most people
+- Its conclusion turns out to be true
+- It has at least three premises
+! Validity is about the form. Soundness adds true premises.
+?3 "If he is honest, he will return it." Which statement means the same?
+* If he does not return it, he is not honest
+- If he returns it, he is honest
+- If he is not honest, he will not return it
+- He is honest only when he returns it early
+! This is the contrapositive, the only one that always keeps the meaning.
+?4 Wudu is needed for prayer. In relation to a valid prayer, wudu is what?
+* Necessary, but not sufficient
+- Sufficient, but not necessary
+- Both necessary and sufficient
+- Neither
+! Without it there is no valid prayer, but alone it does not make one. Tayammum stands in its place when needed.
+?5 Cards show E, K, 4 and 7. The rule: "If a card has a vowel on one side, it has an even number on the other." Which cards must you turn to test it?
+* E and 7
+- E and 4
+- Only E
+- E, 4 and 7
+! Only a vowel with an odd number breaks the rule. Most people wrongly choose 4, which cannot break it.
+
+# fallacies | Fallacies | The common fallacies, with real examples | Subtle ones, and naming them without being unfair
+?1 "Don't listen to his point about diet. He is overweight." What is wrong here?
+* It attacks the person, not the point
+- It uses a false choice
+- It argues in a circle, with no reason
+- It relies on popularity
+! Ad hominem. His point may still be right.
+?2 "You want a shorter syllabus? So you think knowledge does not matter." What is this?
+* Straw man
+- Red herring
+- False cause
+- Circular reasoning
+! It replaces what was said with something easier to attack.
+?2 "He recovered after taking the herb, so the herb cured him." What is this?
+* False cause: after, so because
+- Appeal to pity: feel for him
+- Appeal to nature: herbs are good
+- False choice
+! Post hoc. Many illnesses pass on their own.
+?2 "Either you support this plan or you don't care about the poor." What is this?
+* False dilemma
+- Straw man
+- Slippery slope
+- Equivocation
+! A person can care about the poor and want a different plan.
+?3 "This book is truthful because it says so, and it would not lie." What is this?
+* Begging the question
+- Ad hominem
+- False analogy
+- Hasty generalisation
+! The conclusion is hidden inside the reason. A true claim still deserves a better argument.
+?3 "You tell me not to waste time, but you waste time too." What is this?
+* Tu quoque: you do it as well
+- Ad populum: everyone does it
+- Red herring: something unrelated
+- False cause
+! The advice may be correct even when the adviser fails to follow it.
+?4 "No true student skips class." "But Ali did." "Then Ali is not a true student." What is this?
+* Redefining the term to dodge a counterexample
+- Judging a group by one member
+- Shifting the burden of proof
+- Drawing a conclusion from what was not said
+! The "no true Scotsman" move.
+?5 Someone defends a bold claim. When challenged, they retreat to a mild one, then return to the bold one later. What is this?
+* Motte and bailey
+- Moving the goalposts
+- Slippery slope
+- Appeal to ignorance
+! The motte is the safe tower, and the bailey is the land they really want to hold.
+
+# judgement | Bias and probability | The biases we are born with | Bayes, base rates and training your calibration
+?1 You search only for articles that agree with you. What is this?
+* Confirmation bias
+- Hindsight bias
+- Anchoring
+- The halo effect
+! The cure is to ask what would show you to be wrong.
+?2 After seeing news of a plane crash, people overrate the danger of flying. Why?
+* Vivid examples come to mind easily
+- They compare it with the first number they heard
+- They trust experts too much
+- They blame the pilot's character
+! The availability heuristic.
+?3 A house is first offered at a very high price, and later offers stay near it. What is this?
+* Anchoring
+- Framing by loss
+- Sunk cost
+- Regression to the mean
+! The first number pulls the later ones, even when it is random.
+?3 We study ten successful founders to learn what makes companies succeed. What is the main problem?
+* We never see those who did the same and failed
+- Ten is an unlucky number
+- Founders cannot be interviewed fairly
+- Ten is too few to work out a fair average
+! Survivorship bias.
+?4 Patients chosen for very high readings are measured again later, untreated, and the average is lower. What is the most likely reason?
+* Regression to the mean
+- The placebo effect
+- Survivorship bias
+- Selection of healthy patients
+! Extreme readings partly come from chance, and chance does not repeat.
+?4 A disease affects 1 in 100. A test catches 90% of cases, and wrongly flags 9% of healthy people. You test positive. How likely is the disease?
+* About 9%
+- About 50%
+- About 81%
+- About 90%
+! Of 1,000 people, 9 true positives and about 89 false ones: 9 out of 98.
+?5 A treatment works better in both mild and severe cases, but looks worse when all patients are combined. How can this be?
+* It was given more often to severe cases
+- The sums must be wrong
+- The sample was too small to trust
+- The patients were not honest
+! Simpson's paradox. The mix of cases differs between the groups.
+
+# evidence | Weighing evidence | How studies and sources earn trust | Building and testing your own research question
+?2 Why are people put into trial groups at random?
+* So the groups are alike apart from the treatment
+- So that everyone has a chance to be cured
+- So that the sample represents the whole country
+- So that the results can be published
+! It balances known and unknown factors. Representing the country is a different matter: random sampling.
+?3 Coffee drinkers have more lung cancer in a study. They also smoke more. What is smoking here?
+* A confounder
+- A placebo
+- An outcome
+- A mediator of coffee
+! It is linked with both, and creates a false connection.
+?4 A study reports p = 0.03. What does it mean?
+* If there were no effect, data this extreme would appear about 3% of the time
+- There is a 3% chance that the result is false, and 97% that it is true
+- If the study were repeated, it would succeed about 97% of the time
+- The effect is 3% in size
+! It is about the data given no effect, not the chance that the claim is true.
+?4 Why can a review of all published studies still mislead?
+* Studies that found nothing are published less often
+- Old studies are always wrong
+- Reviews give every study the same weight, large or small
+- Published studies have no controls
+! Publication bias.
+?5 In Toulmin's model, what is the "warrant"?
+* The link that lets the evidence support the claim
+- The strongest single piece of evidence offered
+- The reply to an objection
+- The limit placed on the claim
+! Many arguments fail here, in the step that nobody said aloud.
+
+# science | Science and Islamic civilisation | House of Wisdom to Ibn al-Haytham | How science changes, and how ideas crossed from one world to another
+?2 In which city was the House of Wisdom?
+* Baghdad
+- Cordoba
+- Damascus
+- Cairo
+! Under the Abbasids, and closely linked with the caliph al-Ma'mun.
+?2 The word "algebra" comes from a book by whom?
+* Al-Khwarizmi
+- Al-Biruni
+- Omar Khayyam
+- Al-Kindi
+! From al-jabr. His name also gave us "algorithm".
+?3 What is Ibn al-Haytham best known for?
+* Optics tested by experiment
+- The first hospital
+- A map of the known world
+- The theory of the pulse
+! His Book of Optics argued that vision happens by light entering the eye.
+?4 Who first described the passage of blood through the lungs?
+* Ibn al-Nafis
+- Ibn Sina
+- Al-Razi
+- Al-Zahrawi
+! In the thirteenth century, correcting Galen while commenting on Ibn Sina's Canon.
+?4 For Popper, what separates a scientific claim?
+* It could in principle be shown false
+- It has been proven true
+- Most experts in the field accept it
+- It is useful in practice
+! Falsifiability.
+?4 What does Kuhn call the shared framework within which normal science works?
+* A paradigm
+- A hypothesis
+- An axiom
+- An episteme
+! It is replaced in a revolution, when too many puzzles refuse to fit.
+?5 What does George Saliba argue about astronomy in the Islamic world?
+* It stayed creative and likely reached Copernicus
+- It ended when al-Ghazali attacked philosophy
+- It preserved Greek work and added little
+- It began only after the fall of Baghdad
+! He points to the Maragha astronomers and mathematical tools such as the Tusi couple.
+
+# society | Money, power and society | Basic economics and the ideas of Ibn Khaldun | Islamic finance, political thought and the aims of the Shari'ah
+?1 What is the usual rate of zakah on savings?
+* 2.5%
+- 5%
+- 10%
+- 20%
+! One fortieth, on wealth above the nisab held for a lunar year.
+?2 What does inflation do to cash kept at home?
+* It buys less over time
+- It grows in number
+- It keeps the same value
+- It becomes illegal to spend
+! The number on the note stays the same, but what it buys shrinks.
+?3 You spend a free evening studying instead of earning. What is the lost pay called?
+* Opportunity cost
+- Sunk cost
+- Fixed cost
+- Marginal profit
+! The value of the best thing you gave up.
+?3 What does Ibn Khaldun mean by asabiyyah?
+* The solidarity that carries a group to power
+- The wealth a ruling family passes to its heirs
+- The religious law of a state
+- The refinement that comes with city life
+! He argues that luxury slowly dissolves it.
+?3 In a mudarabah, who bears a loss of capital when no one was careless?
+* The investor
+- The manager
+- Both, half each
+- The buyer
+! The manager loses his effort, and the investor his money.
+?4 What makes a sale contain gharar?
+* Serious uncertainty in the deal
+- A profit above ten percent
+- A delay in payment
+- A buyer who is not Muslim
+! Like selling fish still in the sea.
+?4 In a murabahah sale, what must the seller tell the buyer?
+* The cost and the added profit
+- The name of the first owner
+- The bank's interest rate
+- The profit of other sellers
+! It is a cost-plus sale. The seller must own the goods before selling them.
+?5 Which set lists the five essentials that jurists say the Shari'ah protects?
+* Religion, life, intellect, lineage, property
+- Faith, prayer, fasting, zakah, hajj
+- Justice, mercy, freedom, wealth, knowledge
+- Ruler, army, court, market, mosque
+! Al-Ghazali set them out and al-Shatibi developed them. Some scholars add honour.

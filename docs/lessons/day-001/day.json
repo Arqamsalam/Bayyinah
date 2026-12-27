@@ -3,52 +3,52 @@
  "title": "How this course works",
  "sub": "Three tools that make a year of learning stay: retrieval, spacing, and the minimum viable day.",
  "arabic": {
-  "intro": "Five small words that hold sentences together. You will meet them on almost every page of the Qur’an, so today we make friends with them.",
+  "intro": "Five words from the two ayat in today’s lecture. All of them are about taking your time.",
   "words": [
    {
-    "ar": "مِنْ",
-    "tr": "min",
-    "en": "from",
-    "ref": "2:4",
-    "ayah": "وَمَآ أُنزِلَ مِن قَبۡلِكَ",
-    "mean": "and what was sent down before you (literally: from before you)",
-    "note": "Think of a starting line. Whatever comes after min is where something begins."
+    "ar": "فَرَقْنَٰهُ",
+    "tr": "faraqnāhu",
+    "en": "We sent it in parts",
+    "ref": "17:106",
+    "ayah": "وَقُرۡءَانٗا فَرَقۡنَٰهُ لِتَقۡرَأَهُۥ",
+    "mean": "And a Qur’an that We sent in parts, so that you may recite it",
+    "note": "The root f-r-q is about separating one thing from another. Al-Furqān, the criterion, is its relative."
    },
    {
-    "ar": "فِي",
-    "tr": "fī",
-    "en": "in",
-    "ref": "2:10",
-    "ayah": "فِي قُلُوبِهِم مَّرَضٞ",
-    "mean": "In their hearts is a sickness",
-    "note": "Think of a container. Whatever comes after fī is holding something inside it."
+    "ar": "مُكْث",
+    "tr": "mukth",
+    "en": "an unhurried pace",
+    "ref": "17:106",
+    "ayah": "لِتَقۡرَأَهُۥ عَلَى ٱلنَّاسِ عَلَىٰ مُكۡثٖ",
+    "mean": "so that you may recite it to the people at an unhurried pace",
+    "note": "Makatha means to stay a while. The hoopoe “stayed not long” with the same verb (27:22)."
    },
    {
-    "ar": "عَلَىٰ",
-    "tr": "ʿalā",
-    "en": "on, upon",
-    "ref": "2:5",
-    "ayah": "أُوْلَـٰٓئِكَ عَلَىٰ هُدٗى مِّن رَّبِّهِمۡۖ",
-    "mean": "Those are upon guidance from their Lord",
-    "note": "Think of a rider. To be ʿalā guidance is to be carried by it, like someone up on a mount."
+    "ar": "تَنزِيلًا",
+    "tr": "tanzīlan",
+    "en": "a sending down, part by part",
+    "ref": "17:106",
+    "ayah": "وَنَزَّلۡنَٰهُ تَنزِيلٗا",
+    "mean": "and We sent it down, a true sending down",
+    "note": "The verbal noun repeats the verb to strengthen it. Many scholars also hear “bit by bit” in this verb form."
    },
    {
-    "ar": "لَا",
-    "tr": "lā",
-    "en": "no, not",
-    "ref": "2:2",
-    "ayah": "ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ",
-    "mean": "That is the Book, no doubt in it",
-    "note": "Think of a closed gate. Lā shuts out whatever word follows it."
+    "ar": "لَا تَعْجَلْ",
+    "tr": "lā taʿjal",
+    "en": "do not hurry",
+    "ref": "20:114",
+    "ayah": "وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ",
+    "mean": "and do not hurry with the Qur’an",
+    "note": "This lā forbids, so the verb ends in sukūn."
    },
    {
-    "ar": "إِنَّ",
-    "tr": "inna",
-    "en": "indeed, truly",
-    "ref": "2:153",
-    "ayah": "إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
-    "mean": "Indeed, Allah is with the patient",
-    "note": "Think of someone tapping the table before speaking. Inna says: this next part is certain."
+    "ar": "زِدْنِي",
+    "tr": "zidnī",
+    "en": "increase me",
+    "ref": "20:114",
+    "ayah": "وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
+    "mean": "and say: my Lord, increase me in knowledge",
+    "note": "From zāda, yazīdu. The middle yā’ dropped when the ending became sukūn."
    }
   ],
   "shadow": {

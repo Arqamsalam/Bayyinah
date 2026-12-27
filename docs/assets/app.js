@@ -26,12 +26,21 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catc
 const dayState = n => (state.days[n] ??= { done: {} });
 const isDone = (n, id) => !!state.days[n]?.done?.[id];
 const doneCount = n => STEPS.filter(s => isDone(n, s.id)).length;
-const dayDone = n => doneCount(n) === STEPS.length;
+const kind = n => course.kinds[n - 1] ?? 'lesson';
+const dayDone = n => kind(n) === 'lesson' ? doneCount(n) === STEPS.length : isDone(n, kind(n));
+const dawn = n => { // 0 to 5: how far the sun has come up
+  if (kind(n) === 'lesson') return doneCount(n);
+  if (dayDone(n)) return 5;
+  return kind(n) === 'paper' ? Math.min(4, Math.floor(5 * Object.keys(state.days[n]?.ans ?? {}).length / (state.days[n]?.total ?? 50))) : 0;
+};
+const dayLink = n => kind(n) !== 'lesson' ? `#/day/${n}/test` : `#/day/${n}/${(nextStep(n) ?? STEPS[0]).id}`;
 const stepOpen = (n, i) => i === 0 || isDone(n, STEPS[i - 1].id);
-const dayOpen = n => n >= 1 && n <= course.published && (n === 1 || dayDone(n - 1));
+const dayOpen = n => n >= 1 && n <= course.published && (n === 1 || kind(n) === 'paper' && kind(n - 1) === 'lesson' || dayDone(n - 1));
 const nextStep = n => STEPS.find(s => !isDone(n, s.id));
 const daysFinished = () => Object.keys(state.days).filter(n => dayDone(n)).length;
 function currentDay() { let n = 1; while (dayDone(n) && n < course.published) n++; return n; }
+const placementDays = () => course.kinds.map((k, i) => k === 'lesson' ? 0 : i + 1).filter(Boolean);
+const nextTest = () => placementDays().find(n => !dayDone(n));
 function finish(n, id) {
   const first = !isDone(n, id);
   if (first) { dayState(n).done[id] = Date.now(); save(); }
@@ -64,7 +73,7 @@ const stars = (() => {
     Array.from({ length: 130 }, () => `<circle cx="${(r() * 1000).toFixed()}" cy="${(r() ** 1.4 * 560).toFixed()}" r="${(.5 + r() * 1.3).toFixed(1)}" fill="#fff" opacity="${(.3 + r() * .7).toFixed(2)}"/>`).join('')}</svg>`;
 })();
 const sky = (dawn, inner, cls = '') => `<div class="sky ${cls}" data-dawn="${dawn}">${stars}<div class="sun"></div>${inner}</div>`;
-const topbar = `<header class="wide top"><a class="brand" href="#/">${STAR}Bayyinah</a><nav><a href="#/notebook">Notebook</a></nav></header>`;
+const topbar = `<header class="wide top"><a class="brand" href="#/">${STAR}Bayyinah</a><nav><a href="#/level">My level</a><a href="#/notebook">Notebook</a></nav></header>`;
 
 /* ---------- home ---------- */
 const HOLE = 'M18 180V84C18 54 42 44 50 20C58 44 82 54 82 84V180Z';
@@ -89,36 +98,42 @@ function lampsOfTheYear() {
   return `<svg viewBox="0 0 ${course.weeks * 20} 140" role="img" aria-label="${daysFinished()} of ${course.weeks * 7} days lit">${out}</svg>`;
 }
 async function home() {
-  const n = currentDay(), day = await loadDay(n), step = nextStep(n), finished = !step;
-  const started = doneCount(n) > 0 || state.days[n]?.pos > 1;
-  const cta = finished ? `<a class="btn lamp" href="#/day/${n}/complete">Ask for Day ${n + 1}</a>`
-    : `<a class="btn lamp" href="#/day/${n}/${step.id}">${started ? `Continue: ${step.name}` : `Begin Day ${n}`}</a>`;
+  const n = currentDay(), k = kind(n), test = nextTest(), finished = dayDone(n), day = k === 'lesson' ? await loadDay(n) : null;
+  const paper = k === 'paper' ? await loadPaper(n) : null;
+  if (paper) dayState(n).total = countItems(paper);
+  const started = doneCount(n) > 0 || state.days[n]?.pos > 1, answered = Object.keys(state.days[n]?.ans ?? {}).length;
+  const title = finished ? 'Your starting line is drawn' : k === 'lesson' ? day.title : course.week0[n - 1];
+  const lead = finished ? 'You have finished the placement. Send your results to Claude, and Week 1 will be built from exactly where you stand.'
+    : k === 'lesson' ? day.sub : `${course.about[n]}${paper ? ` ${countItems(paper)} questions, from easy to very hard.` : ''}`;
+  const cta = finished ? '<a class="btn lamp" href="#/level">See my level</a>'
+    : `<a class="btn lamp" href="${dayLink(n)}">${k === 'lesson' ? (started ? `Continue: ${nextStep(n).name}` : `Begin Day ${n}`) : answered || state.days[n]?.open ? 'Continue the placement' : 'Begin this part'}</a>${
+      k === 'lesson' && test ? `<a class="btn ghost" href="${dayLink(test)}">Take the placement first</a>` : ''}`;
   const first = Math.floor((n - 1) / 7) * 7 + 1;
-  main.innerHTML = sky(doneCount(n), `${topbar}
-    <div class="wrap hero"><p class="where">Week ${Math.floor((n - 1) / 7)}, Day ${n}</p>
-      <h1>${finished ? `Day ${n} is complete` : esc(day.title)}</h1>
-      <p class="lead">${finished ? 'The next door is still shut, and nothing is behind it yet. Ask for it whenever you are ready.' : esc(day.sub)}</p>${cta}</div>
+  main.innerHTML = sky(dawn(n), `${topbar}
+    <div class="wrap hero"><p class="where">${finished ? 'Week 0 complete' : k === 'lesson' ? `Week ${Math.floor((n - 1) / 7)}, Day ${n}` : `Placement, part ${placementDays().indexOf(n) + 1} of ${placementDays().length}`}</p>
+      <h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p><div class="ctas">${cta}</div></div>
     <div class="arcade">${course.week0.map((_, i) => door(first + i, i)).join('')}</div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#7a5e9e"/><stop offset=".45" stop-color="#ec9884"/><stop offset="1" stop-color="#ffd990"/></linearGradient>
       <radialGradient id="ray" cx=".5" cy="1" r=".75"><stop stop-color="#fff6dc"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient>
       <pattern id="lattice" width="16" height="16" patternUnits="userSpaceOnUse" x="2" y="4"><path d="M8 0l2.3 5.7L16 8l-5.7 2.3L8 16l-2.3-5.7L0 8l5.7-2.3z" fill="none" stroke="#0a1130" stroke-width="2.6"/><path d="M-3 -3l6 6M13 13l6 6M19 -3l-6 6M3 13l-6 6" stroke="#0a1130" stroke-width="2.6"/></pattern></defs></svg>`) + `
-  <section class="block wrap"><h2>Today, in five parts</h2><p class="sub">Each part opens when you finish the one before it. Dawn comes up a little with every one.</p>
-    <ol class="parts">${STEPS.map((s, i) => {
-      const done = isDone(n, s.id), open = stepOpen(n, i);
-      return `<li><button data-go="#/day/${n}/${s.id}" ${open ? '' : 'disabled'}>${arch(done ? 'done' : open ? 'now' : '')}<span><b>${s.name}</b><small>${s.about}</small></span><span class="state">${done ? 'Done' : open ? 'Open' : 'Locked'}</span></button></li>`;
-    }).join('')}</ol></section>
+  ${day ? `<section class="block wrap"><h2>Today, in five parts</h2><p class="sub">Each part opens when you finish the one before it. Dawn comes up a little with every one.</p>
+    <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.about, isDone(n, s.id), stepOpen(n, i))).join('')}</ol></section>` : ''}
+  <section class="block wrap"><h2>The placement</h2><p class="sub">It finds where your knowledge runs out in every subject, so the course can skip what you know and start with what is new. You can stop after any question.</p>
+    <ol class="parts">${placementDays().map(d => partRow(dayLink(d), course.week0[d - 1], course.about[d], dayDone(d), dayOpen(d))).join('')}</ol></section>
   <section class="block wide"><h2>A lamp for every day</h2><p class="sub">Forty-nine weeks, seven days each. A missed day never puts out a lamp you have already lit.</p>
     <div class="year">${lampsOfTheYear()}<div class="row"><span><strong>${daysFinished()}</strong> of ${course.weeks * 7} lit</span><span><strong>${state.errors.length}</strong> in your error log</span></div></div></section>
   <footer class="wrap foot">Your progress is saved in this browser only. To move it to another device, copy a backup from the <a href="#/notebook">Notebook</a>.</footer>`;
-  $$('.door:not([disabled])').forEach(b => b.onclick = () => location.hash = dayDone(b.dataset.day) ? `#/day/${b.dataset.day}/lecture` : `#/day/${b.dataset.day}/${nextStep(b.dataset.day).id}`);
+  $$('.door:not([disabled])').forEach(b => b.onclick = () => location.hash = dayLink(+b.dataset.day));
   $$('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
 }
+const partRow = (go, name, about, done, open) => `<li><button data-go="${go}" ${open ? '' : 'disabled'}>${arch(done ? 'done' : open ? 'now' : '')}<span><b>${esc(name)}</b><small>${esc(about)}</small></span><span class="state">${done ? 'Done' : open ? 'Open' : 'Locked'}</span></button></li>`;
 
 /* ---------- lesson shell ---------- */
 const VIEWS = {};
 async function lesson(n, id) {
   if (!dayOpen(n)) return void (location.hash = '#/');
+  if (kind(n) !== 'lesson') return placement(n);
   if (id === 'complete') return dayDone(n) ? complete(n) : void (location.hash = '#/');
   const i = STEPS.findIndex(s => s.id === id);
   if (i < 0 || !stepOpen(n, i)) return void (location.hash = `#/day/${n}/${(nextStep(n) ?? STEPS[0]).id}`);
@@ -346,9 +361,146 @@ async function complete(n) {
   main.innerHTML = sky(5, `${topbar}<div class="wrap hero"><p class="where">Week ${Math.floor((n - 1) / 7)}, Day ${n}</p><h1>The sun is up</h1>
     <p class="lead">Day ${n} is complete. One more lamp is lit, and it stays lit.</p>
     <div class="stats"><div><b>${st.score}/5</b>quiz</div><div><b>${st.words?.length ?? 0}</b>new words</div><div><b>${daysFinished()}</b>${daysFinished() === 1 ? 'day' : 'days'} lit</div></div>
-    ${more ? `<a class="btn lamp" href="#/day/${n + 1}/lecture">Open Day ${n + 1}</a>` : `<div class="ask"><p>Day ${n + 1} has not been uploaded. To unlock it, send this to Claude:</p><p class="msg">${esc(msg)}</p><button class="btn lamp" id="ask">Copy the message</button></div>`}
+    ${more ? `<a class="btn lamp" href="${dayLink(n + 1)}">${kind(n + 1) === 'lesson' ? `Open Day ${n + 1}` : 'Begin the placement'}</a>` : `<div class="ask"><p>Day ${n + 1} has not been uploaded. To unlock it, send this to Claude:</p><p class="msg">${esc(msg)}</p><button class="btn lamp" id="ask">Copy the message</button></div>`}
     <a class="plain" href="#/">Back to the doors</a></div>`, 'finale');
   if ($('#ask')) $('#ask').onclick = () => copy(msg, 'Copied. Paste it into your Claude chat.');
+}
+
+/* ---------- placement ---------- */
+// Each answer is saved as { c: option picked (null = "I don't know"), s: 1 if sure, r: 0 to 1 how right }.
+const isArabic = t => /[\u0600-\u06ff]/.test(t);
+const hearBtn = (ref, label) => `<button class="hear" data-ref="${ref}">${label}</button>`;
+const wireHear = el => $$('[data-ref]', el).forEach(b => b.onclick = () => recite(b, b.dataset.ref));
+async function placement(n) {
+  main.innerHTML = sky(dawn(n), `${topbar}<div class="wrap head"><p class="where">Placement, part ${placementDays().indexOf(n) + 1} of ${placementDays().length}</p><h1>${esc(course.week0[n - 1])}</h1></div>`, 'strip') + '<div class="wrap part" id="part"></div>';
+  await (kind(n) === 'paper' ? paperView : openView)($('#part'), n);
+}
+async function paperView(el, n) {
+  const paper = await loadPaper(n), st = dayState(n), ans = st.ans ??= {};
+  const items = paper.topics.flatMap(t => t.items.map((q, i) => ({ q, t, i }))); st.total = items.length;
+  const next = () => items.findIndex(x => !(x.q.id in ans));
+  if (isDone(n, 'paper')) return paperResult(el, n, paper);
+  const intro = () => {
+    el.innerHTML = `<h2>Before you start</h2><p class="intro">${items.length} questions in ${paper.topics.length} topics. Each topic climbs from easy to very hard, so meeting things you do not know is expected. That is what the test is looking for.</p>
+      <ul class="rules"><li><b>Do not look anything up.</b> A lucky answer only makes the course start too high.</li><li><b>Say “I don’t know” freely.</b> It is the most useful answer here.</li><li><b>Stop whenever you like.</b> Every answer is saved, and you will return to the same question.</li></ul>
+      <p style="margin-top:26px"><button class="btn lamp" id="go">Start</button></p>`;
+    $('#go').onclick = ask;
+  };
+  function ask() {
+    stopReciter();
+    const k = next();
+    if (k < 0) { st.done.paper = Date.now(); save(); return placement(n).then(() => scrollTo(0, 0)); }
+    const { q, t, i } = items[k]; let choice = q.order ? [] : null;
+    const opts = shuffle([...q.o.keys()]);
+    el.innerHTML = `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${k}" aria-label="Progress"><i style="width:${k / items.length * 100}%"></i></div>
+      <p class="count"><b>${esc(t.title)}</b><span>${i + 1} of ${t.items.length}</span></p>
+      <p class="q">${esc(q.q)}</p>${q.ar ? `<p class="ar show" lang="ar">${q.ar}</p>` : ''}${q.play ? `<p class="listen">${hearBtn(q.play, 'Play the ayah')}</p>` : ''}
+      <div class="opts">${opts.map(o => `<button data-o="${o}" aria-pressed="false" ${isArabic(q.o[o]) ? 'class="ar" lang="ar"' : ''}>${q.order ? '<i class="num"></i>' : ''}${esc(q.o[o])}</button>`).join('')}</div>
+      <div class="commit"><button class="btn" data-sure="1" disabled>I’m sure</button><button class="btn quiet" data-sure="0" disabled>I think so</button><button class="btn quiet" id="dunno">I don’t know</button></div>
+      ${k ? '<button class="undo" id="undo">Change my last answer</button>' : ''}`;
+    wireHear(el);
+    const full = () => q.order ? choice.length === q.o.length : choice !== null;
+    $$('[data-o]', el).forEach(b => b.onclick = () => {
+      const o = +b.dataset.o;
+      if (q.order) choice = choice.includes(o) ? choice.filter(x => x !== o) : [...choice, o]; else choice = o;
+      $$('[data-o]', el).forEach(x => {
+        const at = q.order ? choice.indexOf(+x.dataset.o) : -1, on = q.order ? at >= 0 : x === b;
+        x.classList.toggle('pick', on); x.setAttribute('aria-pressed', on); if (q.order) $('.num', x).textContent = on ? at + 1 : '';
+      });
+      $$('[data-sure]', el).forEach(x => x.disabled = !full());
+    });
+    const record = (c, s) => {
+      let r = 0;
+      if (c !== null && !q.order) r = c === 0 ? 1 : 0;
+      if (c !== null && q.order) { let good = 0, all = 0; c.forEach((x, a) => c.slice(a + 1).forEach(y => { all++; if (x < y) good++; })); r = good === all ? 1 : Math.max(0, Math.round((good / all * 2 - 1) * 80) / 100); }
+      ans[q.id] = { c, s, r }; st.last = q.id; save(); ask(); scrollTo({ top: el.offsetTop - 8, behavior: 'instant' }); $('.q', el)?.focus?.();
+    };
+    $$('[data-sure]', el).forEach(b => b.onclick = () => record(choice, +b.dataset.sure));
+    $('#dunno').onclick = () => record(null, 0);
+    if ($('#undo')) $('#undo').onclick = () => { delete ans[items[k - 1].q.id]; save(); ask(); };
+  }
+  Object.keys(ans).length ? ask() : intro();
+}
+const VERDICT = { known: 'Known', refresh: 'Refresh', fresh: 'New' };
+function judge(topic, ans) {
+  const got = topic.items.map(q => ans[q.id] ?? { c: null, s: 0, r: 0 });
+  const m = got.reduce((s, a) => s + a.r * (a.s ? 1 : .7), 0) / got.length;
+  return { m, got, right: got.filter(a => a.r === 1).length, sure: got.filter(a => a.r === 1 && a.s).length, blind: got.filter(a => a.s && a.r < 1).length, verdict: m >= .85 ? 'known' : m >= .5 ? 'refresh' : 'fresh' };
+}
+// The level to start at: the first one where fewer than 70% of the points were earned.
+function startLevel(paper, ans) {
+  for (let l = 1; l <= 5; l++) {
+    const q = paper.topics.flatMap(t => t.items).filter(x => x.l === l);
+    if (q.reduce((s, x) => s + (ans[x.id]?.r ?? 0) * (ans[x.id]?.s ? 1 : .7), 0) / q.length < .7) return l;
+  }
+  return 6;
+}
+const LEVELS = ['', 'Foundations', 'Building', 'Working knowledge', 'Advanced', 'Specialist', 'Beyond this test'];
+const levelText = l => l > 5 ? LEVELS[6] : `Start at level ${l} of 5: ${LEVELS[l]}`;
+const topicRow = (t, j) => `<li><div class="tr"><b>${esc(t.title)}</b><span class="chip ${j.verdict}">${VERDICT[j.verdict]}</span></div>
+  <div class="mix" role="img" aria-label="${j.sure} known and sure, ${j.right - j.sure} right but unsure, ${j.got.length - j.right} missed">${j.got.map(a => `<i class="${a.r === 1 ? (a.s ? 'a' : 'b') : ''}"></i>`).join('')}</div>
+  <p>${{ known: 'Next: ', refresh: 'Fill the gaps, then: ', fresh: 'Begin with: ' }[j.verdict]}${esc(j.verdict === 'fresh' ? t.new : t.known)}.</p></li>`;
+const legend = '<p class="legend"><i class="a"></i>right and sure <i class="b"></i>right, unsure <i></i>missed</p>';
+function paperResult(el, n, paper) {
+  const ans = state.days[n].ans, more = placementDays().find(d => d > n && dayOpen(d) && !dayDone(d));
+  const answer = (q, a) => a.c === null ? 'You said you did not know.' : q.order ? 'Your order was different.' : `You chose: ${esc(q.o[a.c])}${a.s ? ', and you were sure' : ''}.`;
+  el.innerHTML = `<h2>${levelText(startLevel(paper, ans))}</h2><p class="intro">Each block below is one question.</p>${legend}
+    <ul class="topics">${paper.topics.map(t => topicRow(t, judge(t, ans))).join('')}</ul>
+    <p style="margin-top:30px">${more ? `<a class="btn lamp" href="${dayLink(more)}">Next part: ${esc(course.week0[more - 1])}</a>` : '<a class="btn lamp" href="#/level">See my level in everything</a>'}</p>
+    <h3>What you missed</h3><p class="intro">Learn from these now if you like. The course will come back to them.</p>
+    ${paper.topics.map(t => { const miss = t.items.filter(q => ans[q.id].r < 1); return miss.length ? `<details><summary>${esc(t.title)}, ${miss.length}</summary>${miss.map(q => `<div class="entry"><p><b>${esc(q.q)}</b></p>${q.ar ? `<p class="ar" lang="ar">${q.ar}</p>` : ''}<p class="l">${answer(q, ans[q.id])}</p><p>${q.order ? `<b>${q.o.map(esc).join(', then ')}.</b>` : `<b ${isArabic(q.o[0]) ? 'class="ar" lang="ar"' : ''}>${esc(q.o[0])}</b>`}<br>${esc(q.why)}</p></div>`).join('')}</details>` : ''; }).join('') || '<p class="entry l">Nothing at all.</p>'}`;
+}
+async function openView(el, n) {
+  const { tasks } = await getJSON(`lessons/day-${pad3(n)}/open.json`), st = dayState(n), A = st.open ??= {}, skip = st.skip ??= {};
+  const filled = t => skip[t.id] || (A[t.id] ?? '').trim().length > 0, left = () => tasks.filter(t => !filled(t)).length;
+  el.innerHTML = `<h2>Show your work</h2><p class="intro">Nine short tasks. Claude reads these alongside your test results. Everything is saved as you type, and you can skip any of them.</p>
+    ${tasks.map((t, i) => `<section class="task" data-t="${t.id}"><h3>${i + 1}. ${esc(t.title)}</h3><p class="intro">${esc(t.intro)}</p>${t.ar ? `<p class="ar show" lang="ar" dir="rtl">${t.ar}</p>` : ''}
+      ${t.play ? `<p class="plays">${t.play.map((r, k) => `<button class="hear" data-ref="${r}" aria-label="Hear ayah ${k + 1}">${k + 1}</button>`).join('')}</p>` : ''}
+      ${t.timer ? `<button class="hear" data-timer="${t.timer}">Start ${t.timer} minutes</button>` : ''}
+      ${t.type === 'choice' ? `<div class="opts" style="margin-top:16px">${t.options.map(o => `<button data-pick="${esc(o)}" class="${A[t.id] === o ? 'pick' : ''}" aria-pressed="${A[t.id] === o}">${esc(o)}</button>`).join('')}</div>`
+        : `<textarea rows="${t.rows}" aria-label="${esc(t.title)}">${esc(A[t.id])}</textarea>`}
+      <label class="skipit"><input type="checkbox" ${skip[t.id] ? 'checked' : ''}> Skip this one</label></section>`).join('')}
+    <div class="gate" id="fin"></div>`;
+  wireHear(el);
+  const upd = () => {
+    save(); const k = left(), g = $('#fin'); g.className = `gate ${k ? '' : 'open'}`;
+    g.innerHTML = `<h3>${k ? `${k} still to do` : 'That is everything'}</h3><p>${k ? 'Answer or skip each one.' : 'Now see where you stand.'}</p><button class="btn ${k ? '' : 'lamp'}" ${k ? 'disabled' : ''}>Finish the placement</button>`;
+    $('button', g).onclick = () => { st.done.open = Date.now(); save(); location.hash = '#/level'; };
+  };
+  $$('.task', el).forEach(x => {
+    const id = x.dataset.t, ta = $('textarea', x);
+    if (ta) ta.oninput = () => { A[id] = ta.value; upd(); };
+    $$('[data-pick]', x).forEach(b => b.onclick = () => { A[id] = b.dataset.pick; $$('[data-pick]', x).forEach(y => { y.classList.toggle('pick', y === b); y.setAttribute('aria-pressed', y === b); }); upd(); });
+    $('.skipit input', x).onchange = e => { skip[id] = e.target.checked; upd(); };
+    const tm = $('[data-timer]', x);
+    if (tm) tm.onclick = () => {
+      const end = Date.now() + tm.dataset.timer * 60000; tm.disabled = true; tm.classList.add('on');
+      const tick = setInterval(() => { const s = Math.round((end - Date.now()) / 1000); if (s <= 0 || !tm.isConnected) { clearInterval(tick); tm.textContent = 'Time. Finish your sentence.'; } else tm.textContent = `${clock(s)} left`; }, 500);
+    };
+  });
+  upd();
+}
+
+/* ---------- my level ---------- */
+async function level() {
+  const papers = await Promise.all(placementDays().filter(n => kind(n) === 'paper').map(async n => ({ n, name: course.week0[n - 1], paper: await loadPaper(n) })));
+  const done = papers.filter(p => dayDone(p.n)), all = !nextTest(), openDay = placementDays().find(n => kind(n) === 'open');
+  const got = done.flatMap(p => Object.values(state.days[p.n].ans)), sure = got.filter(a => a.s), sureRight = sure.filter(a => a.r === 1).length;
+  let msg = '';
+  if (all) {
+    const { tasks } = await getJSON(`lessons/day-${pad3(openDay)}/open.json`), o = state.days[openDay];
+    msg = `Bayyinah placement results. Please build my course from these, starting where my knowledge runs out.\nMissed questions: x = wrong but sure, w = wrong and unsure, ? = did not know. g = right but unsure.\n\n`
+      + done.map(p => { const ans = state.days[p.n].ans; return `${p.name.toUpperCase()} (${levelText(startLevel(p.paper, ans))})\n` + p.paper.topics.map(t => { const j = judge(t, ans);
+        return `- ${t.title}: ${j.right}/${j.got.length}, ${j.sure} sure, ${VERDICT[j.verdict]}. ${t.items.map(q => { const a = ans[q.id]; return a.r === 1 ? (a.s ? '' : q.id + 'g') : q.id + (a.c === null ? '?' : a.s ? 'x' : 'w'); }).filter(Boolean).join(' ')}`; }).join('\n'); }).join('\n\n')
+      + `\n\nWhen sure, right ${sureRight} of ${sure.length} times.\n\nIN MY OWN WORDS\n` + tasks.map(t => `[${t.title}] ${o.skip?.[t.id] ? '(skipped)' : o.open?.[t.id] ?? ''}`).join('\n');
+  }
+  main.innerHTML = sky(all ? 5 : Math.min(4, done.length), `${topbar}<div class="wrap head"><h1 style="margin-top:26px">My level</h1></div>`, 'strip') + `<div class="wrap part">
+    ${all ? `<div class="gate open"><h3>Send your results to Claude</h3><p>Paste them into your Claude chat. Week 1 will be written from them: what you know is skipped, and the lessons begin where it runs out.</p><button class="btn lamp" id="send">Copy my results</button></div>`
+      : `<p class="intro">${done.length ? `${done.length} of ${papers.length} papers done. The picture fills in as you finish the rest.` : 'Nothing here yet. Finish a part of the placement, and your level appears here.'}</p><p style="margin-top:20px"><a class="btn lamp" href="${dayLink(nextTest())}">Continue the placement</a></p>`}
+    ${sure.length ? `<p class="calib">When you said you were sure, you were right <b>${sureRight} of ${sure.length}</b> times.${sure.length - sureRight ? ' The others are your blind spots, and the course will visit them first.' : ''}</p>` : ''}
+    ${done.length ? legend : ''}
+    ${done.map(p => { const ans = state.days[p.n].ans; return `<h3>${esc(p.name)}</h3><p class="intro">${levelText(startLevel(p.paper, ans))}</p><ul class="topics">${p.paper.topics.map(t => topicRow(t, judge(t, ans))).join('')}</ul><p><a href="${dayLink(p.n)}">Review the questions you missed</a></p>`; }).join('')}</div>`;
+  if ($('#send')) $('#send').onclick = () => copy(msg, 'Copied. Paste it into your Claude chat.');
 }
 
 /* ---------- notebook ---------- */
@@ -373,6 +525,8 @@ async function notebook() {
 /* ---------- routing ---------- */
 const cache = {};
 async function getJSON(u) { return cache[u] ??= await fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }); }
+const loadPaper = n => getJSON(`lessons/day-${pad3(n)}/paper.json`);
+const countItems = p => p.topics.reduce((c, t) => c + t.items.length, 0);
 const loadDay = n => getJSON(`lessons/day-${pad3(n)}/day.json`);
 let course;
 async function route() {
@@ -380,7 +534,7 @@ async function route() {
   try {
     course ??= await getJSON('course.json');
     const [, page, n, step] = location.hash.split('/');
-    if (page === 'day') await lesson(+n, step); else if (page === 'notebook') await notebook(); else await home();
+    if (page === 'day') await lesson(+n, step); else if (page === 'notebook') await notebook(); else if (page === 'level') await level(); else await home();
     scrollTo({ top: 0, behavior: 'instant' }); main.focus({ preventScroll: true });
   } catch (e) {
     console.error(e);

@@ -1,0 +1,96 @@
+{
+ "tasks": [
+  {
+   "id": "studied",
+   "title": "What you have studied",
+   "intro": "Books, teachers, courses. How much Qur’an you have memorised, and which parts. Which languages you read easily.",
+   "type": "text",
+   "rows": 5
+  },
+  {
+   "id": "goal",
+   "title": "What you want by the end of the year",
+   "intro": "Be specific. For example: read tafsir in Arabic, teach a circle, tell the Seerah from memory.",
+   "type": "text",
+   "rows": 3
+  },
+  {
+   "id": "time",
+   "title": "Time on an ordinary day",
+   "intro": "Honest beats ambitious.",
+   "type": "choice",
+   "options": [
+    "20 minutes",
+    "40 minutes",
+    "60 minutes",
+    "90 minutes or more"
+   ]
+  },
+  {
+   "id": "seerah",
+   "title": "The Seerah from memory",
+   "intro": "Ten minutes. Write the story from the first revelation to the farewell, with dates where you know them. Notes and fragments are fine. No looking.",
+   "type": "text",
+   "rows": 9,
+   "timer": 10
+  },
+  {
+   "id": "irab",
+   "title": "Parse an ayah",
+   "intro": "Give the iʿrāb of each word as far as you can, then explain who fears whom, and how the endings tell you.",
+   "type": "text",
+   "rows": 6,
+   "ar": "إِنَّمَا يَخۡشَى ٱللَّهَ مِنۡ عِبَادِهِ ٱلۡعُلَمَـٰٓؤُاْۗ",
+   "ref": "35:28"
+  },
+  {
+   "id": "read",
+   "title": "Read without vowels",
+   "intro": "Translate this into English. Mark any word you had to guess.",
+   "type": "text",
+   "rows": 6,
+   "ar": "كان في قديم الزمان رجل صالح يسكن في قرية صغيرة، وكان يخرج كل صباح إلى السوق ليبيع ما صنعته يداه. فلما رجع ذات يوم وجد عند بابه طفلا يبكي، فسأله عن أهله فلم يجب، بل أشار إلى الجبل."
+  },
+  {
+   "id": "argue",
+   "title": "Judge an argument",
+   "intro": "“My grandfather and his two brothers took black seed oil every day, and all three passed ninety. Doctors who doubt it are paid by drug companies. And the Prophet, peace be upon him, praised black seed, so whoever questions this oil is questioning the hadith.” What is wrong with the reasoning, what might still be true, and what evidence would you ask for?",
+   "type": "text",
+   "rows": 6
+  },
+  {
+   "id": "recite",
+   "title": "Recite Ya Sin, 1 to 12",
+   "intro": "Recite aloud, from memory as far as you can. Then listen to Shaykh al-Husary, ayah by ayah, and compare.",
+   "type": "choice",
+   "play": [
+    "36:1",
+    "36:2",
+    "36:3",
+    "36:4",
+    "36:5",
+    "36:6",
+    "36:7",
+    "36:8",
+    "36:9",
+    "36:10",
+    "36:11",
+    "36:12"
+   ],
+   "options": [
+    "From memory, no slips",
+    "From memory, a few slips",
+    "Mostly by looking, fluently",
+    "By looking, slowly"
+   ]
+  },
+  {
+   "id": "stamina",
+   "title": "Reading stamina",
+   "intro": "Read Ar-Raheeq al-Makhtum, or any serious book you have, for fifteen minutes. Then write how many pages you read, and three points from them without looking.",
+   "type": "text",
+   "rows": 5,
+   "timer": 15
+  }
+ ]
+}

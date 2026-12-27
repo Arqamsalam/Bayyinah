@@ -1,22 +1,30 @@
 {
- "published": 1,
+ "published": 7,
  "weeks": 49,
  "week0": [
   "How this course works",
-  "Arabic placement",
-  "Recitation check",
-  "Seerah baseline",
-  "Thinking baseline",
-  "Reading stamina",
-  "Placement decisions"
- ],
- "roles": [
-  "Seerah",
   "Arabic",
   "Qur’an",
-  "Seerah II",
-  "Thinking",
-  "Hadith & science",
-  "Review"
- ]
+  "Seerah",
+  "Hadith and Companions",
+  "Thinking and society",
+  "In your own words"
+ ],
+ "kinds": [
+  "lesson",
+  "paper",
+  "paper",
+  "paper",
+  "paper",
+  "paper",
+  "open"
+ ],
+ "about": {
+  "2": "Words, grammar, verbs, parsing and rhetoric.",
+  "3": "The Book’s map, its history, its meanings, your memory of it, and tajweed.",
+  "4": "From Arabia before Islam to the farewell, and how we know it.",
+  "5": "Hadith, its grading, the first Caliphs, the Companions and the prophets.",
+  "6": "Logic, bias, evidence, science, and how societies and money work.",
+  "7": "Writing, parsing, reciting and reading. The things a multiple-choice question cannot see."
+ }
 }

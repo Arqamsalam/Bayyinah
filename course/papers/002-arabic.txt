@@ -1,0 +1,387 @@
+# words | Words of the Qur'an | The 125 most frequent Qur'anic words, five a day | Rare words by root, met inside the surahs you study
+?1 What does this word mean?
+a: قَلْب
+* Heart
+- Tongue
+- Eye
+- Hand
+! Qalb is heart. Its root also means to turn over, and hearts do turn.
+?1 What does this word mean?
+a: سَمَآء
+* Sky
+- Earth
+- Water
+- Name
+! Samā' is sky or heaven. Ism, "name", only looks like a relative.
+?2 What does this word mean?
+a: أَنفُس
+* Selves, souls
+- Breaths of wind
+- People of a town
+- Noses
+! Anfus is the plural of nafs: self or soul.
+?2 What does this word mean?
+a: ظُلُمَٰت
+* Layers of darkness
+- Acts of injustice
+- Shades of trees
+- Wrongdoers
+! Ẓulumāt is darknesses, always plural in the Qur'an, while nūr, light, is always singular. Ẓulm, injustice, shares the root.
+?3 What does this word mean?
+a: يَعْقِلُونَ
+* They use their reason
+- They tie up their goods
+- They act in haste
+- They refuse to listen
+! From ʿaql. The root idea is tying down, and reason ties a person back from harm.
+?3 What does this word mean?
+a: مِنْ خَلْفِهِمْ
+* From behind them
+- From their creation
+- From above them
+- Because of their disagreement
+! Khalf is behind. It is one letter away from khalq, creation.
+?3 What does the last word mean here?
+a: {36:31@1-7}
+* Generations
+- Horns
+- Villages
+- Readings
+! Qurūn here are the generations destroyed before them (36:31). The singular, qarn, can also be a horn.
+?4 What does the first word mean?
+a: وَلَا يَـُٔودُهُۥ حِفْظُهُمَا
+* It does not tire Him
+- It does not return to Him
+- It does not promise Him
+- It does not escape Him
+! From Ayat al-Kursi, 2:255: guarding the heavens and the earth is no burden to Him.
+?4 What does the last word mean?
+a: {78:9}
+* Rest, a pause
+- A covering
+- A sign
+- A short dream
+! Subāt is rest, a cutting off from activity (78:9). It shares a root with sabt, the Sabbath.
+?5 What does the last word mean?
+a: {100:6}
+* Very ungrateful
+- Very hasty
+- Very fearful
+- Very quarrelsome
+! Kanūd is one who is deeply ungrateful to his Lord (100:6).
+?5 What does the last word mean?
+a: {53:22}
+* Unfair
+- Final
+- Generous
+- Hidden
+! Qismatun ḍīzā is a crooked, unjust division (53:22). The word appears only here.
+?5 What does this one-word ayah describe?
+a: {55:64}
+* Two gardens of deep, dark green
+- Two springs that gush
+- Two seas that meet
+- Two shades that stretch over the river
+! Mudhāmmatān: so green they look almost black (55:64).
+
+# nouns | Nouns and their endings | Madinah Book 1: the noun sentence, prepositions and iḍāfah | Diptotes, numbers and the five nouns in Qur'anic lines
+?1 Which one says "The book is new"?
+* الكِتَابُ جَدِيدٌ
+- الكِتَابُ الجَدِيدُ
+- كِتَابٌ جَدِيدٌ
+- كِتَابُ الجَدِيدِ
+! A definite noun followed by an indefinite adjective makes a full sentence. With al- on both, it is only "the new book".
+?2 Why does the last word end in a kasra?
+a: فِي البَيْتِ
+* A preposition comes before it
+- It is the doer of an action
+- It has al- on it
+- It is a feminine noun
+! Prepositions put the noun after them into jarr, the genitive.
+?2 In "rasūlu Allāhi", the messenger of Allah, why does rasūl have no al- and no tanwīn?
+a: رَسُولُ ٱللَّهِ
+* It is the first part of an iḍāfah
+- It is a proper name
+- It is a plural
+- It comes straight after a preposition
+! The muḍāf, the possessed noun, drops both al- and tanwīn.
+?3 Which is correct for "Two men came"?
+* جَاءَ رَجُلَانِ
+- جَاءَ رَجُلَيْنِ
+- جَاءَا رَجُلَيْنِ
+- جَاءَ رِجَالٌ
+! The doer is marfūʿ, and a dual shows that with alif: rajulāni.
+?3 Out of context, which cases could the ending of this word show?
+a: ٱلْمُؤْمِنِينَ
+* Naṣb or jarr
+- Only rafʿ
+- Rafʿ or naṣb
+- Only jazm
+! The sound masculine plural takes -ūna for rafʿ and -īna for both naṣb and jarr.
+?3 Which of these is a diptote (mamnūʿ min aṣ-ṣarf), so it never takes tanwīn?
+* مَسَاجِد
+- كِتَاب
+- رَجُل
+- مُسْلِم
+! Plurals on the pattern mafāʿil, like masājid, are diptotes.
+?4 Which is correct for "I saw your father"?
+* رَأَيْتُ أَبَاكَ
+- رَأَيْتُ أَبُوكَ
+- رَأَيْتُ أَبِيكَ
+- رَأَيْتُ أَبَكَ
+! Ab is one of the five nouns: wāw for rafʿ, alif for naṣb, yā' for jarr. Here it is the object.
+?4 Which is correct for "three books"?
+* ثَلَاثَةُ كُتُبٍ
+- ثَلَاثُ كُتُبٍ
+- ثَلَاثَةُ كِتَابٍ
+- ثَلَاثَةُ كُتُبًا
+! From 3 to 10 the number takes the opposite gender of the counted noun, which is plural and majrūr.
+?5 Why is the last word manṣūb?
+a: {12:4@7-10}
+* It is tamyīz, specifying the number
+- It is ḥāl, describing a state
+- It is a second object
+- It is the predicate of a hidden kāna
+! After 11 to 99 the counted noun is singular and manṣūb, as tamyīz (12:4).
+
+# verbs | Verbs and roots | Past, present and command, then the ten verb forms | Weak and doubled verbs, the way the Qur'an uses them
+?1 Which means "they wrote", for a group of men?
+* كَتَبُوا
+- كَتَبْتُمْ
+- كَتَبْنَ
+- كَتَبَتْ
+! The wāw at the end marks "they", masculine plural.
+?2 Which means "she writes"?
+* تَكْتُبُ
+- يَكْتُبُ
+- كَتَبَتْ
+- نَكْتُبُ
+! The present tense for "she" begins with tā'. It is the same shape as "you write" to one man.
+?2 What kind of word is this?
+a: مَكْتُوب
+* The thing the action is done to
+- The one who always does the action
+- The place of the action
+- The tool of the action
+! Mafʿūl is the passive participle: something written.
+?3 What does the first word tell you?
+a: {4:28@6-8}
+* Man was created
+- Man created
+- Man will create
+- Man's creation
+! Khuliqa, with ḍammah then kasra, is the past passive (4:28).
+?3 Which verb form is this?
+a: أَرْسَلَ
+* Form IV
+- Form II
+- Form III
+- Form VIII
+! Afʿala is Form IV. It often makes a verb act on something else.
+?3 What does the pattern add to the root gh-f-r here?
+a: ٱسْتَغْفَرَ
+* Seeking: he asked for forgiveness
+- Intensity: he forgave again and again
+- Sharing: they forgave each other
+- Pretending: he acted as if he forgave
+! Form X, istafʿala, often means seeking the thing the root names.
+?4 What are the root letters?
+a: قُلْ
+* ق و ل
+- ق ل ل
+- ق ل و
+- ق ي ل
+! Qul comes from qāla, yaqūlu. The wāw dropped because two sukūns met.
+?4 What are the root letters?
+a: يَعِدُ
+* و ع د
+- ع و د
+- ع د د
+- ع د و
+! Yaʿidu, he promises, is from waʿada. A first-letter wāw drops in this present tense.
+?5 In "hunna yadʿūna", the women call, what is the wāw?
+a: هُنَّ يَدْعُونَ
+* The last root letter of the verb
+- The pronoun "they"
+- A sign of rafʿ
+- An extra letter for lengthening
+! The root is d-ʿ-w. For women the wāw belongs to the root and the nūn is the pronoun. For men, the same shape has the wāw as the pronoun.
+?5 What are the root letters?
+a: ٱتَّقَىٰ
+* و ق ي
+- ت ق ي
+- ت ق ق
+- ق و ي
+! It is Form VIII of waqā, to guard. The wāw turned into tā' and merged.
+?5 What is the first word?
+a: {97:4@1-3}
+* Present tense, with one tā' dropped
+- Past tense, for a plural doer
+- Command, with its ending changed
+- Verbal noun, used here as the subject
+! Tanazzalu was tatanazzalu, Form V. The final ḍammah shows it is present tense (97:4).
+
+# particles | Small words that change endings | Madinah Book 2: kāna, inna, lam, lan and conditions | Restriction, emphasis and the many jobs of mā and lā
+?2 Why does the word "ghafūr" end in a fatḥah sound here?
+a: {4:96@5-7}
+* It is the predicate of kāna
+- It is the subject of kāna
+- It is an object
+- It follows a preposition
+! Kāna leaves its subject marfūʿ and makes its predicate manṣūb.
+?2 Which sentence is correct?
+* إِنَّ زَيْدًا قَائِمٌ
+- إِنَّ زَيْدٌ قَائِمٌ
+- إِنَّ زَيْدٌ قَائِمًا
+- إِنَّ زَيْدًا قَائِمًا
+! Inna is the mirror of kāna: its subject is manṣūb and its predicate marfūʿ.
+?3 What does lam do to the meaning here?
+a: {112:3@1-2}
+* Negates the past: He did not beget
+- Negates the future: He will not beget
+- Forbids: let Him not beget
+- Asks: did He not beget?
+! Lam comes before a present verb, makes it majzūm, and gives it a negated past meaning (112:3).
+?3 What does lan do to the meaning here?
+a: {3:92@1-3}
+* Negates the future: you will not attain
+- Negates the past: you did not attain
+- Forbids: do not attain
+- Emphasises: you will most surely attain
+! Lan negates the future and makes the verb manṣūb (3:92).
+?4 The verb was "tanālūna". Why did it lose its nūn?
+a: {3:92@1-2}
+* Naṣb of the five verbs drops the nūn
+- The next word begins with al-
+- It is a command
+- It is the first part of an iḍāfah here
+! The five verbs keep their nūn in rafʿ and drop it in naṣb and jazm.
+?4 Why does "yanṣur" have a sukūn before "kum"?
+a: {47:7@4-7}
+* It answers a condition
+- It is a command
+- It follows lam
+- It is a past verb
+! After in, both the condition and its answer are majzūm (47:7).
+?4 What kind of lā is this?
+a: {2:2@3-4}
+* The lā that denies the whole category
+- The lā that forbids
+- The lā that joins two nouns
+- An extra lā, there only for emphasis
+! Lā an-nāfiyah lil-jins: no doubt of any kind. That is why rayba has one fatḥah and no tanwīn.
+?5 Inna makes its subject manṣūb. Why is "al-mu'minūna" marfūʿ here?
+a: {49:10@1-3}
+* The attached mā stops inna from acting
+- It is a plural, so it does not change
+- It is the predicate, brought forward
+- Inna acts only on proper names
+! Mā al-kāffah holds inna back, and innamā then restricts: the believers are nothing but brothers (49:10).
+?5 Why is the last word manṣūb?
+a: مَا هَٰذَا بَشَرًا
+* Mā is working like laysa
+- It is ḥāl
+- It is the object of a hidden verb
+- It is tamyīz
+! This is the Ḥijāzī mā (12:31): it takes a marfūʿ subject and a manṣūb predicate.
+
+# irab | Parsing the Qur'an | Finding the doer, the object and the reason for each ending | Full iʿrāb of short surahs, following al-Ajurrumiyyah and beyond
+?3 What is the job of the last word?
+a: {29:44@1-3}
+* The object, with a kasra standing in for fatḥah
+- The second part of an iḍāfah, so its kasra is jarr
+- A noun after a hidden preposition
+- The doer
+! The sound feminine plural takes kasra in naṣb, so as-samāwāti is the object (29:44).
+?3 Who tested whom?
+a: {2:124@2-4}
+* His Lord tested Ibrahim
+- Ibrahim tested his Lord
+- Ibrahim was tested by his people
+- Ibrahim and his Lord made a pact
+! Rabbuhū is marfūʿ, so He is the doer, even though He is mentioned second (2:124).
+?3 What does putting "iyyāka" first do?
+a: {1:5@1-2}
+* Restricts: You alone we worship
+- Asks a question
+- Makes the sentence past tense
+- Softens the statement
+! Iyyāka is the object brought forward, and that gives exclusivity (1:5).
+?4 What is the job of the last word?
+a: {110:2@2-7}
+* Ḥāl: in what state they enter
+- Tamyīz: what kind of people they are
+- Object: what they enter
+- Adjective of "religion"
+! Afwājan, in crowds, describes the state of the people as they enter (110:2).
+?4 What is the job of the last word?
+a: {73:4@4-6}
+* A verbal noun that strengthens the verb
+- The reason for the action
+- The time of the action
+- The second object of the same verb, "recite"
+! Tartīlan is mafʿūl muṭlaq: recite it with true tartīl (73:4).
+?5 What is the job of "ḥadhara"?
+a: {2:19@9-16}
+* It gives the reason for the action
+- It describes their fingers
+- It is a second object
+- It is a warning, with its verb left out
+! It is mafʿūl li-ajlih: they do it out of fear of death (2:19).
+?5 What is the job of the last word?
+a: {19:4@7-9}
+* Tamyīz: the head blazed with greyness
+- Object: the head lit up a fire
+- Ḥāl: the head blazed as an old man
+- Subject, delayed to fit the rhyme
+! The meaning is "the greyness of the head blazed". Turning the doer into tamyīz spreads the fire over the whole head (19:4).
+?5 In the recitation of Ḥafṣ, why is "al-birra" manṣūb?
+a: {2:177@1-6}
+* It is the predicate of laysa, brought forward
+- It is the subject of laysa, in its usual place
+- It is the object of "turn", brought forward
+- It follows a hidden inna
+! "That you turn your faces" is the subject, and al-birra is the predicate placed first (2:177).
+
+# balagha | Reading and rhetoric | Short unvowelled texts, a few lines a day | Balāghah: why this word and why in this order
+?3 What does this sentence say?
+a: ذهب الطالب إلى المكتبة ليقرأ كتابا عن تاريخ الأندلس
+* The student went to the library to read a book on the history of al-Andalus
+- The student left the library after reading a book on the history of al-Andalus
+- The writer went to the bookshop to sell a book on the history of al-Andalus
+- The students go to the library to write a book on the history of al-Andalus
+! Dhahaba, he went; li-yaqra'a, in order to read.
+?4 Who was ill?
+a: لم يحضر المعلم لأن ابنه كان مريضا
+* The teacher's son
+- The teacher
+- The student
+- The teacher's father
+! "The teacher did not come because his son was ill."
+?4 What is this question really doing?
+a: {55:60}
+* Denying: it can be nothing else
+- Asking the listener for information
+- Expressing doubt
+- Giving a command
+! Hal followed by illā is a negation dressed as a question (55:60).
+?4 What is "the wing of humility" here?
+a: {17:24@1-4}
+* A metaphor (istiʿārah)
+- A simile that states its particle
+- An oath
+- A literal description
+! Istiʿārah: humility is pictured as a bird lowering its wing (17:24).
+?5 Al-Fātiḥah speaks about Allah as "He", then turns to "You". What is this shift called?
+* Iltifāt
+- Ījāz
+- Jinās
+- Tawriyah
+! Iltifāt is a change of person that wakes the listener. After praising from afar, the servant now stands face to face.
+?5 The angels say "salāman" and Ibrahim answers "salāmun". What do many scholars of balāghah hear in his reply?
+a: {51:25@4-7}
+* A stronger greeting, because a noun sentence suggests permanence
+- A weaker greeting, because he was afraid
+- A question about who they were
+- No difference in meaning, only two dialects of the same phrase
+! Theirs implies a verb, "we greet you with peace". His is a noun sentence, "peace upon you", which suggests something lasting, so he returned a better greeting (51:25).

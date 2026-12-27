@@ -1,0 +1,186 @@
+{
+ "n": 1,
+ "title": "How this course works",
+ "sub": "Three tools that make a year of learning stay: retrieval, spacing, and the minimum viable day.",
+ "arabic": {
+  "intro": "Five small words that hold sentences together. You will meet them on almost every page of the Qur’an, so today we make friends with them.",
+  "words": [
+   {
+    "ar": "مِنْ",
+    "tr": "min",
+    "en": "from",
+    "ref": "2:4",
+    "ayah": "وَمَآ أُنزِلَ مِن قَبۡلِكَ",
+    "mean": "and what was sent down before you (literally: from before you)",
+    "note": "Think of a starting line. Whatever comes after min is where something begins."
+   },
+   {
+    "ar": "فِي",
+    "tr": "fī",
+    "en": "in",
+    "ref": "2:10",
+    "ayah": "فِي قُلُوبِهِم مَّرَضٞ",
+    "mean": "In their hearts is a sickness",
+    "note": "Think of a container. Whatever comes after fī is holding something inside it."
+   },
+   {
+    "ar": "عَلَىٰ",
+    "tr": "ʿalā",
+    "en": "on, upon",
+    "ref": "2:5",
+    "ayah": "أُوْلَـٰٓئِكَ عَلَىٰ هُدٗى مِّن رَّبِّهِمۡۖ",
+    "mean": "Those are upon guidance from their Lord",
+    "note": "Think of a rider. To be ʿalā guidance is to be carried by it, like someone up on a mount."
+   },
+   {
+    "ar": "لَا",
+    "tr": "lā",
+    "en": "no, not",
+    "ref": "2:2",
+    "ayah": "ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ",
+    "mean": "That is the Book, no doubt in it",
+    "note": "Think of a closed gate. Lā shuts out whatever word follows it."
+   },
+   {
+    "ar": "إِنَّ",
+    "tr": "inna",
+    "en": "indeed, truly",
+    "ref": "2:153",
+    "ayah": "إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
+    "mean": "Indeed, Allah is with the patient",
+    "note": "Think of someone tapping the table before speaking. Inna says: this next part is certain."
+   }
+  ],
+  "shadow": {
+   "surah": 1,
+   "name": "Al-Fatihah",
+   "ayat": [
+    "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+    "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+    "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+    "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+    "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "calendar",
+  "cards": [
+   [
+    "What is retrieval practice?",
+    "Closing the book and pulling the answer out of memory, then checking it."
+   ],
+   [
+    "Why does spacing help?",
+    "A little forgetting makes the next recall take effort, and effort strengthens the memory."
+   ],
+   [
+    "What are the four parts of a minimum viable day?",
+    "10 minutes of audio, due flashcards, 3 quiz questions, 1 spoken sentence."
+   ],
+   [
+    "In Bukhari 5031, who is the one who keeps the Qur’an compared to?",
+    "The owner of tied camels: check on them and you keep them, release them and they go."
+   ],
+   [
+    "Which deeds are most beloved to Allah (Bukhari 6464)?",
+    "The most consistent, even if few."
+   ]
+  ],
+  "book": "Find your copy of Ar-Raheeq al-Makhtum (The Sealed Nectar) and read the first two pages. Two pages is the thread: small enough to hold on any day."
+ },
+ "quiz": [
+  {
+   "q": "You have 20 minutes before work and a chapter you read yesterday. What will help you most a month from now?",
+   "o": [
+    "Reread the chapter slowly",
+    "Highlight the key lines",
+    "Close it, write what you remember, then check",
+    "Listen to a summary of it"
+   ],
+   "a": 2,
+   "why": "Pulling it out first, then checking, builds the path. The other three only show you the hut again."
+  },
+  {
+   "q": "In the 2006 experiment, when did rereading come out ahead?",
+   "o": [
+    "On the test five minutes later",
+    "On the test one week later",
+    "On both tests",
+    "On neither test"
+   ],
+   "a": 0,
+   "why": "Rereading won after five minutes and lost after a week. That early win is what fools us."
+  },
+  {
+   "q": "You try a flashcard and get it wrong. What makes that attempt useful?",
+   "o": [
+    "Nothing, it was wasted",
+    "Moving on quickly so the mistake fades",
+    "Checking the right answer straight afterwards",
+    "Removing the card for a while"
+   ],
+   "a": 2,
+   "why": "Guess first, then look. The gap between your guess and the answer is what teaches."
+  },
+  {
+   "q": "Your final test moves from next week to next year. What should happen to the gap between reviews?",
+   "o": [
+    "It should get shorter",
+    "It should get longer",
+    "It should stay the same",
+    "You should review only once, at the end"
+   ],
+   "a": 1,
+   "why": "The further away the test, the wider the best gap between reviews."
+  },
+  {
+   "q": "You had a terrible day and did nothing at all. What does the course ask of you tomorrow?",
+   "o": [
+    "Two lessons, to catch up",
+    "Restart the week",
+    "Extra flashcards as a penalty",
+    "Pick up the thread and carry on"
+   ],
+   "a": 3,
+   "why": "A missed day is only a missed day. The weekly review is built to absorb it."
+  }
+ ],
+ "recall": [
+  "The first thing I learned",
+  "The second thing",
+  "The third thing"
+ ],
+ "sources": [
+  [
+   "Roediger & Karpicke (2006), Test-enhanced learning",
+   "https://pubmed.ncbi.nlm.nih.gov/16507066/"
+  ],
+  [
+   "Cepeda et al. (2008), Spacing effects in learning",
+   "https://pubmed.ncbi.nlm.nih.gov/19076480/"
+  ],
+  [
+   "Sahih al-Bukhari 5031, the tied camels",
+   "https://sunnah.com/bukhari:5031"
+  ],
+  [
+   "Sahih al-Bukhari 4998, the yearly review with Jibreel",
+   "https://sunnah.com/bukhari:4998"
+  ],
+  [
+   "Sahih al-Bukhari 6464, the most beloved deeds",
+   "https://sunnah.com/bukhari:6464"
+  ],
+  [
+   "Qur’an 17:106",
+   "https://quran.com/17/106"
+  ],
+  [
+   "Qur’an 20:114",
+   "https://quran.com/20/114"
+  ]
+ ]
+}

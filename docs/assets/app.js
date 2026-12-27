@@ -21,8 +21,59 @@ const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).
 /* ---------- progress ---------- */
 const blank = () => ({ days: {}, errors: [] });
 const validState = s => s && typeof s.days === 'object' && s.days && !Array.isArray(s.days) && Array.isArray(s.errors);
-let state = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); return validState(s) ? s : blank(); } catch { return blank(); } })();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { toast('This browser is not saving progress. Private mode may be on.'); } }
+let lastSaved = null;   // what this tab last read or wrote
+let activeDay = null;   // the day open in this tab
+const readDisk = () => { try { const raw = localStorage.getItem(KEY), v = JSON.parse(raw); return validState(v) ? { raw, v } : null; } catch { return null; } };
+let state = (() => { const d = readDisk(); lastSaved = d?.raw ?? null; return d?.v ?? blank(); })();
+const storageWorks = (() => { try { localStorage.setItem(KEY + '.test', '1'); localStorage.removeItem(KEY + '.test'); return true; } catch { return false; } })();
+// Another tab may have saved since. This tab only owns the day it has open, so take every other day from disk.
+function save(everything = false) {
+  const disk = everything ? null : readDisk();
+  if (disk && disk.raw !== lastSaved) {
+    for (const [d, v] of Object.entries(disk.v.days)) if (+d !== activeDay) state.days[d] = v;
+    const seen = new Set(state.errors.map(e => e.at)); state.errors.push(...disk.v.errors.filter(e => !seen.has(e.at)));
+  }
+  if (activeDay && state.days[activeDay]) state.days[activeDay].at = Date.now();
+  try { lastSaved = JSON.stringify(state); localStorage.setItem(KEY, lastSaved); } catch { toast('This browser is not saving your place. Use “Save and pause” to keep it.'); }
+}
+// Coming back to a tab: pick up whatever was saved elsewhere, and redraw from it.
+function catchUp() {
+  if (document.hidden || (audio && !audio.paused)) return;
+  const disk = readDisk();
+  if (disk && disk.raw !== lastSaved) { state = disk.v; lastSaved = disk.raw; route(); }
+}
+document.addEventListener('visibilitychange', catchUp);
+addEventListener('pageshow', e => e.persisted && catchUp());
+addEventListener('focus', catchUp);
+
+/* A progress link carries everything in the address itself, so it opens in any browser or device. */
+const b64 = { to: u8 => btoa(Array.from(u8, c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), from: t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)) };
+const pipe = async (u8, t) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(t)).arrayBuffer());
+async function progressLink() {
+  const u8 = new TextEncoder().encode(JSON.stringify(state));
+  const code = 'CompressionStream' in window ? 'z' + b64.to(await pipe(u8, new CompressionStream('deflate'))) : 'p' + b64.to(u8);
+  return `${location.origin}${location.pathname}#/resume/${code}`;
+}
+async function readProgress(text) { // a progress link, or the older plain backup
+  text = text.trim();
+  if (text.startsWith('{')) { const v = JSON.parse(text); return validState(v) ? v : null; }
+  const code = text.match(/#\/resume\/([zp][\w-]+)/)?.[1]; if (!code) return null;
+  let u8 = b64.from(code.slice(1)); if (code[0] === 'z') u8 = await pipe(u8, new DecompressionStream('deflate'));
+  const v = JSON.parse(new TextDecoder().decode(u8)); return validState(v) ? v : null;
+}
+// Bringing progress in never removes anything: finished parts and answers from both sides are kept.
+function mergeProgress(other) {
+  const disk = readDisk(); if (disk) state = disk.v;
+  for (const [d, theirs] of Object.entries(other.days)) {
+    const mine = state.days[d]; if (!mine) { state.days[d] = theirs; continue; }
+    const [newer, older] = (theirs.at ?? 0) > (mine.at ?? 0) ? [theirs, mine] : [mine, theirs], both = { ...older, ...newer };
+    for (const k of ['done', 'ans', 'open', 'skip']) if (older[k] || newer[k]) both[k] = { ...older[k], ...newer[k] };
+    if (older.heard || newer.heard) both.heard = [...new Set([...(older.heard ?? []), ...(newer.heard ?? [])])];
+    state.days[d] = both;
+  }
+  const seen = new Set(state.errors.map(e => e.at)); state.errors.push(...other.errors.filter(e => !seen.has(e.at)));
+  save(true);
+}
 const dayState = n => (state.days[n] ??= { done: {} });
 const isDone = (n, id) => !!state.days[n]?.done?.[id];
 const doneCount = n => STEPS.filter(s => isDone(n, s.id)).length;
@@ -38,7 +89,14 @@ const stepOpen = (n, i) => i === 0 || isDone(n, STEPS[i - 1].id);
 const dayOpen = n => n >= 1 && n <= course.published && (n === 1 || kind(n) === 'paper' && kind(n - 1) === 'lesson' || dayDone(n - 1));
 const nextStep = n => STEPS.find(s => !isDone(n, s.id));
 const daysFinished = () => Object.keys(state.days).filter(n => dayDone(n)).length;
-function currentDay() { let n = 1; while (dayDone(n) && n < course.published) n++; return n; }
+const answeredIn = n => kind(n) === 'open' ? new Set([...Object.keys(state.days[n]?.open ?? {}).filter(k => state.days[n].open[k]), ...Object.keys(state.days[n]?.skip ?? {}).filter(k => state.days[n].skip[k])]).size : Object.keys(state.days[n]?.ans ?? {}).length;
+const isStarted = n => !dayDone(n) && (kind(n) === 'lesson' ? doneCount(n) > 0 || state.days[n]?.pos > 1 : answeredIn(n) > 0);
+const course_days = () => Array.from({ length: course.published }, (_, i) => i + 1);
+// The unfinished day touched most recently, or else the first one not done.
+function currentDay() {
+  const open = course_days().filter(isStarted).sort((a, b) => (state.days[b].at ?? 0) - (state.days[a].at ?? 0));
+  return open[0] ?? course_days().find(n => !dayDone(n)) ?? course.published;
+}
 const placementDays = () => course.kinds.map((k, i) => k === 'lesson' ? 0 : i + 1).filter(Boolean);
 const nextTest = () => placementDays().find(n => !dayDone(n));
 function finish(n, id) {
@@ -101,13 +159,13 @@ async function home() {
   const n = currentDay(), k = kind(n), test = nextTest(), finished = dayDone(n), day = k === 'lesson' ? await loadDay(n) : null;
   const paper = k === 'paper' ? await loadPaper(n) : null;
   if (paper) dayState(n).total = countItems(paper);
-  const started = doneCount(n) > 0 || state.days[n]?.pos > 1, answered = Object.keys(state.days[n]?.ans ?? {}).length;
+  const started = isStarted(n), answered = answeredIn(n), total = paper ? countItems(paper) : state.days[n]?.total, testDone = test ? answeredIn(test) : 0;
   const title = finished ? 'Your starting line is drawn' : k === 'lesson' ? day.title : course.week0[n - 1];
   const lead = finished ? 'You have finished the placement. Send your results to Claude, and Week 1 will be built from exactly where you stand.'
-    : k === 'lesson' ? day.sub : `${course.about[n]}${paper ? ` ${countItems(paper)} questions, from easy to very hard.` : ''}`;
+    : k === 'lesson' ? day.sub : started ? (paper ? `You stopped at question ${answered + 1} of ${total}. Everything before it is saved.` : `${answered} of ${total} tasks are saved.`) : `${course.about[n]}${paper ? ` ${countItems(paper)} questions, from easy to very hard.` : ''}`;
   const cta = finished ? '<a class="btn lamp" href="#/level">See my level</a>'
-    : `<a class="btn lamp" href="${dayLink(n)}">${k === 'lesson' ? (started ? `Continue: ${nextStep(n).name}` : `Begin Day ${n}`) : answered || state.days[n]?.open ? 'Continue the placement' : 'Begin this part'}</a>${
-      k === 'lesson' && test ? `<a class="btn ghost" href="${dayLink(test)}">Take the placement first</a>` : ''}`;
+    : `<a class="btn lamp" href="${dayLink(n)}">${k === 'lesson' ? (started ? `Continue: ${nextStep(n).name}` : `Begin Day ${n}`) : started ? (paper ? `Continue from question ${answered + 1}` : 'Continue') : 'Begin this part'}</a>${
+      k === 'lesson' && test ? `<a class="btn ghost" href="${dayLink(test)}">${testDone ? `Continue the placement, question ${testDone + 1}` : 'Take the placement first'}</a>` : k === 'lesson' ? '<a class="btn ghost" href="#/level">Placement done: see my level</a>' : ''}`;
   const first = Math.floor((n - 1) / 7) * 7 + 1;
   main.innerHTML = sky(dawn(n), `${topbar}
     <div class="wrap hero"><p class="where">${finished ? 'Week 0 complete' : k === 'lesson' ? `Week ${Math.floor((n - 1) / 7)}, Day ${n}` : `Placement, part ${placementDays().indexOf(n) + 1} of ${placementDays().length}`}</p>
@@ -119,15 +177,15 @@ async function home() {
       <pattern id="lattice" width="16" height="16" patternUnits="userSpaceOnUse" x="2" y="4"><path d="M8 0l2.3 5.7L16 8l-5.7 2.3L8 16l-2.3-5.7L0 8l5.7-2.3z" fill="none" stroke="#0a1130" stroke-width="2.6"/><path d="M-3 -3l6 6M13 13l6 6M19 -3l-6 6M3 13l-6 6" stroke="#0a1130" stroke-width="2.6"/></pattern></defs></svg>`) + `
   ${day ? `<section class="block wrap"><h2>Today, in five parts</h2><p class="sub">Each part opens when you finish the one before it. Dawn comes up a little with every one.</p>
     <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.about, isDone(n, s.id), stepOpen(n, i))).join('')}</ol></section>` : ''}
-  <section class="block wrap"><h2>The placement</h2><p class="sub">It finds where your knowledge runs out in every subject, so the course can skip what you know and start with what is new. You can stop after any question.</p>
-    <ol class="parts">${placementDays().map(d => partRow(dayLink(d), course.week0[d - 1], course.about[d], dayDone(d), dayOpen(d))).join('')}</ol></section>
+  <section class="block wrap"><h2>The placement</h2><p class="sub">It finds where your knowledge runs out in every subject, so the course can skip what you know and start with what is new. You can stop after any question and carry on later.</p>
+    <ol class="parts">${placementDays().map(d => partRow(dayLink(d), course.week0[d - 1], isStarted(d) ? `Paused. ${answeredIn(d)}${state.days[d].total ? ` of ${state.days[d].total}` : ''} saved` : course.about[d], dayDone(d), dayOpen(d), isStarted(d) && 'Continue')).join('')}</ol></section>
   <section class="block wide"><h2>A lamp for every day</h2><p class="sub">Forty-nine weeks, seven days each. A missed day never puts out a lamp you have already lit.</p>
     <div class="year">${lampsOfTheYear()}<div class="row"><span><strong>${daysFinished()}</strong> of ${course.weeks * 7} lit</span><span><strong>${state.errors.length}</strong> in your error log</span></div></div></section>
-  <footer class="wrap foot">Your progress is saved in this browser only. To move it to another device, copy a backup from the <a href="#/notebook">Notebook</a>.</footer>`;
+  <footer class="wrap foot">Your progress is saved in this browser only. Started somewhere else, or moving to another device? <a href="#/pause">Bring your progress across</a>.</footer>`;
   $$('.door:not([disabled])').forEach(b => b.onclick = () => location.hash = dayLink(+b.dataset.day));
   $$('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
 }
-const partRow = (go, name, about, done, open) => `<li><button data-go="${go}" ${open ? '' : 'disabled'}>${arch(done ? 'done' : open ? 'now' : '')}<span><b>${esc(name)}</b><small>${esc(about)}</small></span><span class="state">${done ? 'Done' : open ? 'Open' : 'Locked'}</span></button></li>`;
+const partRow = (go, name, about, done, open, word) => `<li><button data-go="${go}" ${open ? '' : 'disabled'}>${arch(done ? 'done' : open ? 'now' : '')}<span><b>${esc(name)}</b><small>${esc(about)}</small></span><span class="state">${done ? 'Done' : open ? word || 'Open' : 'Locked'}</span></button></li>`;
 
 /* ---------- lesson shell ---------- */
 const VIEWS = {};
@@ -382,7 +440,7 @@ async function paperView(el, n) {
   if (isDone(n, 'paper')) return paperResult(el, n, paper);
   const intro = () => {
     el.innerHTML = `<h2>Before you start</h2><p class="intro">${items.length} questions in ${paper.topics.length} topics. Each topic climbs from easy to very hard, so meeting things you do not know is expected. That is what the test is looking for.</p>
-      <ul class="rules"><li><b>Do not look anything up.</b> A lucky answer only makes the course start too high.</li><li><b>Say “I don’t know” freely.</b> It is the most useful answer here.</li><li><b>Stop whenever you like.</b> Every answer is saved, and you will return to the same question.</li></ul>
+      <ul class="rules"><li><b>Do not look anything up.</b> A lucky answer only makes the course start too high.</li><li><b>Say “I don’t know” freely.</b> It is the most useful answer here.</li><li><b>Stop whenever you like.</b> Every answer is saved as you tap it. Come back in this same browser and you return to the same question.</li></ul>${browserNote()}
       <p style="margin-top:26px"><button class="btn lamp" id="go">Start</button></p>`;
     $('#go').onclick = ask;
   };
@@ -393,11 +451,11 @@ async function paperView(el, n) {
     const { q, t, i } = items[k]; let choice = q.order ? [] : null;
     const opts = shuffle([...q.o.keys()]);
     el.innerHTML = `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${k}" aria-label="Progress"><i style="width:${k / items.length * 100}%"></i></div>
-      <p class="count"><b>${esc(t.title)}</b><span>${i + 1} of ${t.items.length}</span></p>
+      <p class="count"><b>${esc(t.title)}</b><span>Question ${k + 1} of ${items.length}</span></p>
       <p class="q">${esc(q.q)}</p>${q.ar ? `<p class="ar show" lang="ar">${q.ar}</p>` : ''}${q.play ? `<p class="listen">${hearBtn(q.play, 'Play the ayah')}</p>` : ''}
       <div class="opts">${opts.map(o => `<button data-o="${o}" aria-pressed="false" ${isArabic(q.o[o]) ? 'class="ar" lang="ar"' : ''}>${q.order ? '<i class="num"></i>' : ''}${esc(q.o[o])}</button>`).join('')}</div>
       <div class="commit"><button class="btn" data-sure="1" disabled>I’m sure</button><button class="btn quiet" data-sure="0" disabled>I think so</button><button class="btn quiet" id="dunno">I don’t know</button></div>
-      ${k ? '<button class="undo" id="undo">Change my last answer</button>' : ''}`;
+      <div class="under">${k ? '<button class="undo" id="undo">Change my last answer</button>' : ''}<a class="undo" href="#/pause/${n}">Save and pause</a></div>`;
     wireHear(el);
     const full = () => q.order ? choice.length === q.o.length : choice !== null;
     $$('[data-o]', el).forEach(b => b.onclick = () => {
@@ -419,7 +477,36 @@ async function paperView(el, n) {
     $('#dunno').onclick = () => record(null, 0);
     if ($('#undo')) $('#undo').onclick = () => { delete ans[items[k - 1].q.id]; save(); ask(); };
   }
-  Object.keys(ans).length ? ask() : intro();
+  if (Object.keys(ans).length) { ask(); if (welcomed !== n) toast(`Welcome back. Question ${next() + 1}.`); } else intro();
+  welcomed = n;
+}
+let welcomed = null;
+// Apps such as chat or mail open links in a small browser of their own, which keeps its own separate memory.
+const inApp = /; wv\)|FBAN|FBAV|Instagram/.test(navigator.userAgent) || (/iPhone|iPad|iPod/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent) && !navigator.standalone);
+const browserNote = () => !storageWorks ? '<p class="note bad"><b>This browser will not remember your answers.</b> Private mode may be on. Open the site in a normal window, or keep a progress link when you pause.</p>'
+  : inApp ? '<p class="note bad"><b>You are inside another app’s browser.</b> Open this page in Safari or Chrome first, so you can find your place again.</p>' : '';
+async function pauseView(n) {
+  const d = n && dayOpen(n) ? n : null, k = d && isStarted(d) ? answeredIn(d) : 0, any = course_days().some(x => isStarted(x) || dayDone(x));
+  const total = d && kind(d) === 'paper' ? countItems(await loadPaper(d)) : null;
+  main.innerHTML = sky(d ? dawn(d) : 1, `${topbar}<div class="wrap head"><h1 style="margin-top:26px">${k ? 'Paused' : 'Your progress'}</h1></div>`, 'strip') + `<div class="wrap part">
+    ${k ? `<h2>${esc(course.week0[d - 1])}: ${k}${total ? ` of ${total}` : ''} saved</h2><p class="intro">Close this page whenever you like. ${total ? `When you return, you start at question ${k + 1}.` : 'When you return, everything you wrote is here.'}</p>
+      <p style="margin-top:22px"><a class="btn lamp" href="${dayLink(d)}">Keep going now</a></p>` : ''}${browserNote()}
+    ${any ? `<h3>Keep a progress link</h3><p class="intro">Your answers live in this browser. Safari, a Home Screen icon and the browser inside another app each keep a separate memory. This link carries your place to any of them, or to another device. It includes what you have written, so keep it to yourself.</p>
+      <div class="row" style="margin-top:16px">${navigator.share ? '<button class="btn quiet" id="share">Send it to myself</button>' : ''}<button class="btn quiet" id="copylink">Copy the link</button></div>` : ''}
+    <h3>Bring progress here</h3><p class="intro">Paste a progress link. Nothing already saved here is lost.</p>
+    <textarea id="in" aria-label="Progress link" placeholder="Paste your progress link"></textarea>
+    <p style="margin-top:12px"><button class="btn quiet" id="bring">Bring it in</button></p></div>`;
+  if (any) {
+    const link = await progressLink(); // ready before the tap, because sharing must start straight from it
+    if ($('#share')) $('#share').onclick = () => navigator.share({ title: 'My Bayyinah progress', url: link }).catch(e => { if (e.name !== 'AbortError') copy(link, 'Link copied. Keep it somewhere safe.'); });
+    $('#copylink').onclick = () => copy(link, 'Link copied. Keep it somewhere safe.');
+  }
+  $('#bring').onclick = () => bringIn($('#in').value);
+}
+async function bringIn(text) {
+  let got = null; try { got = await readProgress(text); } catch { /* handled below */ }
+  if (!got) { toast('That link is not complete. Copy the whole of it and try again.'); return false; }
+  mergeProgress(got); toast('Your progress is here'); location.hash = '#/'; return true;
 }
 const VERDICT = { known: 'Known', refresh: 'Refresh', fresh: 'New' };
 function judge(topic, ans) {
@@ -451,7 +538,7 @@ function paperResult(el, n, paper) {
     ${paper.topics.map(t => { const miss = t.items.filter(q => ans[q.id].r < 1); return miss.length ? `<details><summary>${esc(t.title)}, ${miss.length}</summary>${miss.map(q => `<div class="entry"><p><b>${esc(q.q)}</b></p>${q.ar ? `<p class="ar" lang="ar">${q.ar}</p>` : ''}<p class="l">${answer(q, ans[q.id])}</p><p>${q.order ? `<b>${q.o.map(esc).join(', then ')}.</b>` : `<b ${isArabic(q.o[0]) ? 'class="ar" lang="ar"' : ''}>${esc(q.o[0])}</b>`}<br>${esc(q.why)}</p></div>`).join('')}</details>` : ''; }).join('') || '<p class="entry l">Nothing at all.</p>'}`;
 }
 async function openView(el, n) {
-  const { tasks } = await getJSON(`lessons/day-${pad3(n)}/open.json`), st = dayState(n), A = st.open ??= {}, skip = st.skip ??= {};
+  const { tasks } = await getJSON(`lessons/day-${pad3(n)}/open.json`), st = dayState(n), A = st.open ??= {}, skip = st.skip ??= {}; st.total = tasks.length;
   const filled = t => skip[t.id] || (A[t.id] ?? '').trim().length > 0, left = () => tasks.filter(t => !filled(t)).length;
   el.innerHTML = `<h2>Show your work</h2><p class="intro">Nine short tasks. Claude reads these alongside your test results. Everything is saved as you type, and you can skip any of them.</p>
     ${tasks.map((t, i) => `<section class="task" data-t="${t.id}"><h3>${i + 1}. ${esc(t.title)}</h3><p class="intro">${esc(t.intro)}</p>${t.ar ? `<p class="ar show" lang="ar" dir="rtl">${t.ar}</p>` : ''}
@@ -496,7 +583,7 @@ async function level() {
   }
   main.innerHTML = sky(all ? 5 : Math.min(4, done.length), `${topbar}<div class="wrap head"><h1 style="margin-top:26px">My level</h1></div>`, 'strip') + `<div class="wrap part">
     ${all ? `<div class="gate open"><h3>Send your results to Claude</h3><p>Paste them into your Claude chat. Week 1 will be written from them: what you know is skipped, and the lessons begin where it runs out.</p><button class="btn lamp" id="send">Copy my results</button></div>`
-      : `<p class="intro">${done.length ? `${done.length} of ${papers.length} papers done. The picture fills in as you finish the rest.` : 'Nothing here yet. Finish a part of the placement, and your level appears here.'}</p><p style="margin-top:20px"><a class="btn lamp" href="${dayLink(nextTest())}">Continue the placement</a></p>`}
+      : `<p class="intro">${done.length ? `${done.length} of ${papers.length} papers done. ` : ''}${isStarted(nextTest()) ? `${esc(course.week0[nextTest() - 1])} is paused, with ${answeredIn(nextTest())} answers saved. ` : ''}Your level in a subject appears here when you finish its part.</p><p style="margin-top:20px"><a class="btn lamp" href="${dayLink(nextTest())}">${isStarted(nextTest()) || done.length ? 'Continue' : 'Begin'} the placement</a></p>`}
     ${sure.length ? `<p class="calib">When you said you were sure, you were right <b>${sureRight} of ${sure.length}</b> times.${sure.length - sureRight ? ' The others are your blind spots, and the course will visit them first.' : ''}</p>` : ''}
     ${done.length ? legend : ''}
     ${done.map(p => { const ans = state.days[p.n].ans; return `<h3>${esc(p.name)}</h3><p class="intro">${levelText(startLevel(p.paper, ans))}</p><ul class="topics">${p.paper.topics.map(t => topicRow(t, judge(t, ans))).join('')}</ul><p><a href="${dayLink(p.n)}">Review the questions you missed</a></p>`; }).join('')}</div>`;
@@ -510,16 +597,8 @@ async function notebook() {
     <h2>Error log</h2><p class="intro">The most useful page here. Come back to each one after 1, 3, 7 and 21 days.</p>
     ${state.errors.length ? state.errors.slice().reverse().map(e => `<div class="entry"><p><b>${esc(e.q)}</b></p><p class="l">Day ${esc(e.day)}. You said “${esc(e.mine)}”, ${esc(e.sure)}% sure.</p><p>Right answer: ${esc(e.right)}. ${esc(e.why)}</p></div>`).join('') : '<p class="entry l">Empty so far. Missed quiz questions will appear here.</p>'}
     <h3>Recall notes</h3>${notes.length ? notes.map(([n, d]) => `<div class="entry"><p><b>Day ${esc(n)}</b></p>${d.recall.filter(Boolean).map(r => `<p>${esc(r)}</p>`).join('')}</div>`).join('') : '<p class="entry l">Your notes from the Recall part will appear here.</p>'}
-    <h3>Move or back up your progress</h3><p class="intro">Progress lives in this browser. Copy a backup here, then paste it on your other device.</p>
-    <p style="margin-top:16px"><button class="btn quiet" id="out">Copy my backup</button></p>
-    <label class="field">Restore from a backup<textarea id="in" placeholder="Paste a backup here"></textarea></label>
-    <p style="margin-top:12px"><button class="btn quiet" id="restore">Restore</button></p></div>`;
-  $('#out').onclick = () => copy(JSON.stringify(state), 'Backup copied');
-  $('#restore').onclick = () => {
-    let s; try { s = JSON.parse($('#in').value); } catch { /* handled below */ }
-    if (!validState(s)) return toast('That does not look like a backup. Copy the whole text and try again.');
-    if (confirm('Replace the progress in this browser with the backup?')) { state = s; save(); toast('Progress restored'); location.hash = '#/'; }
-  };
+    <h3>Move or back up your progress</h3><p class="intro">Progress lives in this browser. A progress link carries it anywhere.</p>
+    <p style="margin-top:16px"><a class="btn quiet" href="#/pause">Open the progress page</a></p></div>`;
 }
 
 /* ---------- routing ---------- */
@@ -534,7 +613,9 @@ async function route() {
   try {
     course ??= await getJSON('course.json');
     const [, page, n, step] = location.hash.split('/');
-    if (page === 'day') await lesson(+n, step); else if (page === 'notebook') await notebook(); else if (page === 'level') await level(); else await home();
+    activeDay = page === 'day' ? +n : null;
+    if (page === 'resume') { const whole = location.href; history.replaceState(null, '', location.pathname); if (await bringIn(whole)) return; return void await home(); }
+    if (page === 'day') await lesson(+n, step); else if (page === 'notebook') await notebook(); else if (page === 'level') await level(); else if (page === 'pause') await pauseView(+n || null); else await home();
     scrollTo({ top: 0, behavior: 'instant' }); main.focus({ preventScroll: true });
   } catch (e) {
     console.error(e);

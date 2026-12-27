@@ -248,7 +248,8 @@ textarea:focus{border-color:var(--act);outline:0}
 .opts .num{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:12px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:700;font-size:.9rem;vertical-align:middle}
 .opts .pick .num{background:var(--act);border-color:var(--act);color:var(--act-ink)}
 .commit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.commit #dunno{grid-column:1/-1;background:none;border:2px solid var(--line)}
-.undo{display:block;margin:20px auto 0;border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:.95rem}
+.under{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:20px}
+.undo{display:inline-flex;align-items:center;padding:0;border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:.95rem}
 .topics{list-style:none;margin:18px 0 0;padding:0}.topics li{padding:18px 0;border-bottom:1px solid var(--line)}.topics p{color:var(--soft);font-size:.98rem}
 .tr{display:flex;justify-content:space-between;align-items:center;gap:14px}.tr b{font-size:1.08rem}
 .chip{font-weight:650;font-size:.88rem;border-radius:9px;padding:3px 11px;flex:none;background:var(--tint)}
@@ -263,3 +264,5 @@ textarea:focus{border-color:var(--act);outline:0}
 .task textarea{margin-top:16px}
 .skipit{display:inline-flex;gap:10px;align-items:center;margin-top:14px;min-height:40px;color:var(--soft);cursor:pointer}.skipit input{width:20px;height:20px}
 @media(max-width:420px){.top nav a{margin-left:12px;font-size:.95rem}}
+.note{margin-top:24px;padding:16px 18px;border-radius:14px;background:var(--tint)}.note.bad{background:var(--no-soft)}
+#in{min-height:84px;margin-top:16px}

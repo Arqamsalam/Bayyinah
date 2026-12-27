@@ -14,6 +14,9 @@ Day 1 is a lesson. Days 2 to 7 are a placement test: five papers (246 questions,
 - In that message, `verbs7x` means question 7 of the topic `verbs`: x wrong but sure, w wrong and unsure, ? did not know, g right but unsure.
 - Week 1 onwards is written from those results: skip what is Known, start where the knowledge runs out.
 
+## Saving and resuming
+Progress lives in the browser (`localStorage`), saved after every answer. Each tab writes only the day it has open, so an old tab cannot overwrite newer answers. `#/pause` makes a progress link that carries everything to another browser; opening one merges and never removes.
+
 ## Adding the next day
 1. Create `docs/lessons/day-NNN/` with `script.txt` and `day.json` (copy the shape of `day-001`).
 2. Run `tools/build_lesson.py day-NNN` (its header explains the options).

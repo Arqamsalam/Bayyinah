@@ -1,10 +1,11 @@
 # Bayyinah
 
 A year-long daily course as a static website: lecture (text and audio), Arabic, practice, quiz and recall.
-Each part opens when the one before it is finished, and a day is only uploaded after the previous one is complete.
+Each part opens when the one before it is finished. One lesson is uploaded each evening for the next day, and its lecture is sent by email at the same time. If the reader falls more than a day behind, the next one waits.
 
 - `docs/` is the whole site. GitHub Pages serves it as is; there is no build step.
-- `docs/course.json`: `published` is the number of days that are open.
+- `docs/course.json`: `published` is the number of days that are open, and `dates` gives the date of each lesson. Later dates are worked out by the page: one a day, never sooner than tomorrow.
+- `course/daily.md` is the evening routine, step by step.
 - `docs/lessons/day-NNN/`: `script.txt` and `day.json` are written by hand; `lecture.mp3`, `lecture.txt` and `transcript.json` are generated.
 
 ## Week 0: the placement
@@ -20,7 +21,7 @@ Progress lives in the browser (`localStorage`), saved after every answer. Each t
 ## The copy that follows you between devices
 GitHub Pages has no place to keep a reader's answers, so the same site can also be hosted as a private page on Claude, which does.
 - `python3 tools/build_claude.py OUT --sounds CACHE` packages `docs/` for it, with the recitations included as files. Publish every file in `OUT`; the script's header lists the capabilities the page needs.
-- There, each day is one private document (`data/users/<id>/day-N`), plus `log` for the error log. An answer is stored as `[choice, sure, right, time]`; option 0 is always the correct one -1 means "I don't know", and -2 means missed, choice not recorded.
+- There, each day is one private document (`data/users/<id>/day-N`), plus `log` for the error log. An answer is stored as `[choice, sure, right, time]`; option 0 is always the correct one, -1 means "I don't know", and -2 means missed, choice not recorded.
 - Two devices are joined answer by answer, and the later answer wins. Nothing is ever removed.
 - After changing a lesson or the player, publish both places.
 
@@ -28,8 +29,10 @@ GitHub Pages has no place to keep a reader's answers, so the same site can also 
 1. Read `course/plan.md`: what the year covers, why, and how a day is written. Titles for weeks 1 to 12 are in `docs/course.json`.
 2. Create `docs/lessons/day-NNN/` with `script.txt` and `day.json` (copy the shape of `day-008`; `day-001` is the older, longer kind).
 3. Run `tools/build_lesson.py day-NNN` (its header explains the options).
-4. In `docs/course.json`, raise `published` by one and add the day's kind (`lesson`, `paper` or `open`) to `kinds`.
+4. In `docs/course.json`, raise `published` by one, add the day's kind (`lesson`, `paper` or `open`) to `kinds`, and its date to `dates`.
 5. If `app.js` or `app.css` changed, raise the `?v=` number in `docs/index.html` and `app` in `docs/course.json` to the same number. Open tabs notice it and move to the new version by themselves.
+
+6. `tools/check_day.cjs N` walks through the whole day, and `tools/build_email.py day-NNN` makes the email.
 
 Run locally with `python3 -m http.server -d docs`.
 

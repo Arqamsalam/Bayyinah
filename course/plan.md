@@ -23,6 +23,8 @@ Subjects should meet inside a week. Week 1 is held together by one idea, looking
 3. **Weeks 25 to 36, the great discussions.** Why schools differ, hidden defects in chains, four commentators on one passage, how science changes, the first civil war told fairly.
 4. **Weeks 37 to 48, your own work.** One research question, unvowelled classical pages, teaching a short series, and the placement again at the end, to see what moved.
 
+The evening routine that writes, uploads and emails each day is in `daily.md`.
+
 Refine weeks 13 onwards near the end of each part, from the error log and the questions the reader sends.
 
 ## Writing a day

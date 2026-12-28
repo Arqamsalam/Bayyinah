@@ -257,6 +257,21 @@ function currentDay() {
 }
 const weekOf = n => Math.floor((n - 1) / 7);
 const titleOf = n => (weekOf(n) ? course.titles[weekOf(n) - 1] : course.week0)?.[(n - 1) % 7] ?? `Day ${n}`;
+/* The calendar. course.json gives the date of every uploaded lesson. Later ones are expected dates: one a day,
+   and never sooner than tomorrow, so when the reader falls behind the dates move along with them. */
+const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+const daysFrom = (d, k) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + k, 12);
+function dateOf(n) {
+  const fixed = course.dates?.[n]; if (fixed) return new Date(`${fixed}T12:00:00`);
+  const last = course.dates?.[course.published]; if (!last || n <= course.published) return null;
+  const a = new Date(`${last}T12:00:00`), today = midnight(new Date());
+  return daysFrom(a > today ? a : today, n - course.published);
+}
+const longDate = d => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+const shortDate = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+const daysAway = d => Math.round((d - midnight(new Date())) / 864e5);
+const whenIs = n => { const d = dateOf(n), k = d && daysAway(d); return !d ? '' : k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : longDate(d); };
+const dated = n => { const d = dateOf(n); return `Week ${weekOf(n)}, Day ${n}${d ? `<br>${longDate(d)}` : ''}`; };
 const placementDays = () => course.kinds.map((k, i) => k === 'lesson' ? 0 : i + 1).filter(Boolean);
 const nextTest = () => placementDays().find(n => !dayDone(n));
 function finish(n, id) {
@@ -314,6 +329,7 @@ const sky = (dawn, inner, cls = '') => `<div class="sky ${cls}" data-dawn="${daw
 const topbar = () => `<header class="wide top"><a class="brand" href="#/">${STAR}Bayyinah</a><nav>${nextTest() ? '<a href="#/level">My level</a>' : '<a href="#/course">My course</a>'}<a href="#/notebook">Notebook</a></nav></header>`;
 
 /* ---------- home ---------- */
+const MAIL = 'The lecture comes by email the evening before, and its practice and quiz open here.';
 const HOLE = 'M18 180V84C18 54 42 44 50 20C58 44 82 54 82 84V180Z';
 function door(n) {
   const done = dayDone(n), open = dayOpen(n), now = open && !done;
@@ -323,9 +339,9 @@ function door(n) {
       : `<path d="${HOLE}" fill="#0a1130" opacity=".35"/><path d="${HOLE}" fill="url(#lattice)"/>`;
   const word = done ? 'finished' : now ? 'open' : 'locked';
   const title = titleOf(n);
-  return `<div${now ? ' style="z-index:1"' : ''}><button class="door ${now ? 'now' : ''}" data-day="${n}" ${open ? '' : 'disabled'} aria-label="Day ${n}, ${esc(title)}, ${word}">
+  return `<div${now ? ' style="z-index:1"' : ''}><button class="door ${now ? 'now' : ''}" data-day="${n}" ${open ? '' : 'disabled'} aria-label="Day ${n}, ${dateOf(n) ? longDate(dateOf(n)) + ', ' : ''}${esc(title)}, ${word}">
     <svg viewBox="0 0 100 180" aria-hidden="true">${inside}<path class="wall" fill-rule="evenodd" d="M0 0H100V180H0Z${HOLE}"/><path class="rim" d="${HOLE}"/></svg></button>
-    <div class="doorname">${now ? '<i class="spill"></i>' : ''}<b>${n}</b>${esc(title)}</div></div>`;
+    <div class="doorname">${now ? '<i class="spill"></i>' : ''}<b>${n}</b>${dateOf(n) ? `<em>${shortDate(dateOf(n))}</em>` : ''}${esc(title)}</div></div>`;
 }
 function lampsOfTheYear() {
   let out = '';
@@ -341,14 +357,14 @@ async function home() {
   if (paper) dayState(n).total = countItems(paper);
   const started = isStarted(n), answered = answeredIn(n), total = paper ? countItems(paper) : state.days[n]?.total, testDone = test ? answeredIn(test) : 0;
   const title = finished && k === 'lesson' ? 'The sun is up' : finished ? 'Your starting line is drawn' : k === 'lesson' ? day.title : titleOf(n);
-  const lead = finished && k === 'lesson' ? `Day ${n} is complete. Day ${n + 1}, “${titleOf(n + 1)}”, opens when you ask for it.` : finished ? `You have finished the placement. ${HOSTED ? 'Tell Claude you are done' : 'Send your results to Claude'}, and Week 1 will be built from exactly where you stand.`
+  const lead = finished && k === 'lesson' ? dateOf(n + 1) ? `Day ${n} is complete. Day ${n + 1}, “${titleOf(n + 1)}”, is for ${longDate(dateOf(n + 1))}. ${MAIL}` : `Day ${n} is complete. Day ${n + 1}, “${titleOf(n + 1)}”, opens when you ask for it.` : finished ? `You have finished the placement. ${HOSTED ? 'Tell Claude you are done' : 'Send your results to Claude'}, and Week 1 will be built from exactly where you stand.`
     : k === 'lesson' ? day.sub : started ? (paper ? `You stopped at question ${answered + 1} of ${total}. Everything before it is saved.` : `${answered} of ${total} tasks are saved.`) : `${course.about[n]}${paper ? ` ${countItems(paper)} questions, from easy to very hard.` : ''}`;
-  const cta = finished ? (k === 'lesson' ? `<a class="btn lamp" href="#/day/${n}/complete">Ask for Day ${n + 1}</a>` : '<a class="btn lamp" href="#/level">See my level</a>')
+  const cta = finished ? (k === 'lesson' ? (dateOf(n + 1) ? `<a class="btn lamp" href="#/course">See my course</a><a class="btn ghost" href="#/day/${n}/complete">Look back at Day ${n}</a>` : `<a class="btn lamp" href="#/day/${n}/complete">Ask for Day ${n + 1}</a>`) : '<a class="btn lamp" href="#/level">See my level</a>')
     : `<a class="btn lamp" href="${dayLink(n)}">${k === 'lesson' ? (started ? `Continue: ${nextStep(n).name}` : `Begin Day ${n}`) : started ? (paper ? `Continue from question ${answered + 1}` : 'Continue') : 'Begin this part'}</a>${
       k === 'lesson' && test ? `<a class="btn ghost" href="${dayLink(test)}">${testDone ? `Continue the placement, question ${testDone + 1}` : 'Take the placement first'}</a>` : k === 'lesson' ? '<a class="btn ghost" href="#/course">See my course</a>' : ''}`;
-  const first = weekOf(n) * 7 + 1;
+  const first = weekOf(n) * 7 + 1, late = !finished && dateOf(n) && daysAway(dateOf(n)) < 0;
   main.innerHTML = sky(dawn(n), `${topbar()}
-    <div class="wrap hero"><p class="where">${finished && k !== 'lesson' ? 'Week 0 complete' : k === 'lesson' ? `Week ${weekOf(n)}, Day ${n}` : `Placement, part ${placementDays().indexOf(n) + 1} of ${placementDays().length}`}</p>
+    <div class="wrap hero"><p class="where">${finished && k !== 'lesson' ? 'Week 0 complete' : k === 'lesson' ? dated(n) : `Placement, part ${placementDays().indexOf(n) + 1} of ${placementDays().length}`}</p>
       <h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p><div class="ctas">${cta}</div></div>
     <div class="arcade">${Array.from({ length: 7 }, (_, i) => door(first + i)).join('')}</div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -356,8 +372,8 @@ async function home() {
       <radialGradient id="ray" cx=".5" cy="1" r=".75"><stop stop-color="#fff6dc"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient>
       <pattern id="lattice" width="16" height="16" patternUnits="userSpaceOnUse" x="2" y="4"><path d="M8 0l2.3 5.7L16 8l-5.7 2.3L8 16l-2.3-5.7L0 8l5.7-2.3z" fill="none" stroke="#0a1130" stroke-width="2.6"/><path d="M-3 -3l6 6M13 13l6 6M19 -3l-6 6M3 13l-6 6" stroke="#0a1130" stroke-width="2.6"/></pattern></defs></svg>`) + `
   ${test && course.published > 7 ? `<div class="wrap"><p class="note lost"><b>Finished the placement already?</b> Your answers are not ${HOSTED ? 'in your account yet' : 'in this browser'}, so it opens at the beginning. <a href="#/pause">Bring them in</a> and Day ${course.published} opens.</p></div>` : ''}
-  ${day ? `<section class="block wrap"><h2>Today, in five parts</h2><p class="sub">${day.minutes ? `About ${Math.round(day.minutes.reduce((a, b) => a + b) / 5) * 5} minutes in all. ` : ''}Each part opens when you finish the one before it. Dawn comes up a little with every one.</p>
-    <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.about, isDone(n, s.id), stepOpen(n, i), '', day.minutes?.[i])).join('')}</ol></section>` : ''}
+  ${day ? `<section class="block wrap"><h2>${late ? 'Still open' : whenIs(n) || 'Today'}, in five parts</h2><p class="sub">${late ? 'Its date has passed, and that is fine: no new lecture is sent until you have caught up. ' : ''}${day.minutes ? `About ${Math.round(day.minutes.reduce((a, b) => a + b) / 5) * 5} minutes in all. ` : ''}Each part opens when you finish the one before it. Dawn comes up a little with every one.</p>
+    <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.id === 'lecture' && dateOf(n) ? 'In your email, and here too' : s.about, isDone(n, s.id), stepOpen(n, i), '', day.minutes?.[i])).join('')}</ol></section>` : ''}
   ${!test ? `<section class="block wrap"><h2>Built from your placement</h2><p class="sub">What you know is skipped. Lessons begin where your knowledge ran out, and the things you half know come back in the cards and quizzes.</p>
     <ol class="parts">${partRow('#/course', 'Your course, week by week', `Starts with ${course.plan.new.slice(0, 3).join(', ')} and more`, false, true, 'See')}${partRow('#/level', 'Your level in every subject', 'Your results, and the questions you missed', false, true, 'See')}</ol></section>` : `<section class="block wrap"><h2>The placement</h2><p class="sub">It finds where your knowledge runs out in every subject, so the course can skip what you know and start with what is new. You can stop after any question and carry on later.</p>
     <ol class="parts">${placementDays().map(d => partRow(dayLink(d), titleOf(d), isStarted(d) ? `Paused. ${answeredIn(d)}${state.days[d].total ? ` of ${state.days[d].total}` : ''} saved` : course.about[d], dayDone(d), dayOpen(d), isStarted(d) && 'Continue')).join('')}</ol></section>`}
@@ -378,7 +394,7 @@ async function lesson(n, id) {
   const i = STEPS.findIndex(s => s.id === id);
   if (i < 0 || !stepOpen(n, i)) return void (go(`#/day/${n}/${(nextStep(n) ?? STEPS[0]).id}`));
   const day = await loadDay(n);
-  main.innerHTML = sky(doneCount(n), `${topbar()}<div class="wrap head"><p class="where">Week ${weekOf(n)}, Day ${n}</p><h1>${esc(day.title)}</h1></div>`, 'strip') + `
+  main.innerHTML = sky(doneCount(n), `${topbar()}<div class="wrap head"><p class="where">${dated(n)}</p><h1>${esc(day.title)}</h1></div>`, 'strip') + `
     <nav class="steps" aria-label="Parts of today"><ol>${STEPS.map((s, k) => {
       const done = isDone(n, s.id), open = stepOpen(n, k);
       return `<li><button data-go="#/day/${n}/${s.id}" ${open ? '' : 'disabled'} ${s.id === id ? 'aria-current="step"' : ''}>${arch(done ? 'done' : open ? 'now' : '')}${s.name}</button></li>`;
@@ -411,6 +427,7 @@ VIEWS.lecture = async (el, day, n) => {
   const ready = () => isDone(n, 'lecture') || heard.size >= need;
   const waiting = () => `You have heard ${Math.floor(heard.size / need * 100)}% of what you need. Skipping ahead does not count.`;
   el.innerHTML = `<h2>Lecture</h2><p class="intro">${Math.round(t.duration / 60)} minutes, a teacher and a student. The words light up as they are spoken. Tap any sentence to jump to it.</p>
+    ${dateOf(n) && !isDone(n, 'lecture') ? '<div class="mailed"><p><b>Heard it from your email?</b> Then go straight on to the Arabic, practice and quiz.</p><button class="btn lamp" id="mailed">I heard it in my email</button></div>' : ''}
     <div class="files"><a href="${base}lecture.txt" download="Day ${n} lecture.txt">Download the text</a><a href="${base}lecture.mp3" download="Day ${n} lecture.mp3">Download the audio</a></div>
     <div class="script">${t.turns.map(x => x.h ? `<h3>${esc(x.h)}</h3>`
       : x.ar ? `<div class="verse"><p class="ar" lang="ar"${x.t ? ` data-t="${x.t}"` : ''}>${x.ar}</p><a href="https://quran.com/${x.ref.replace(':', '/')}" target="_blank" rel="noopener">Qur’an ${x.ref}</a></div>`
@@ -419,6 +436,7 @@ VIEWS.lecture = async (el, day, n) => {
     ${gate(n, 'lecture', ready(), waiting())}
     ${isDone(n, 'lecture') ? '' : '<p style="margin-top:18px"><button class="hear" id="readit">I read all of it instead</button></p>'}`;
   setGate(n, 'lecture', ready(), waiting());
+  if ($('#mailed')) $('#mailed').onclick = () => finish(n, 'lecture');
   if ($('#readit')) $('#readit').onclick = () => finish(n, 'lecture');
 
   audio = new Audio(); audio.preload = 'metadata'; if (!HOSTED) audio.src = base + 'lecture.mp3';
@@ -639,11 +657,13 @@ VIEWS.recall = async (el, day, n) => {
 async function complete(n) {
   const st = dayState(n), more = n < course.published;
   const day = await loadDay(n), missed = [...new Set(state.errors.filter(e => e.day === n).map(e => e.q))], asked = (st.recall?.[day.recall.length] ?? '').trim();
-  const msg = `Bayyinah: I finished Day ${n} (quiz ${st.score}/5). Please unlock Day ${n + 1}.${missed.length ? `\nI missed: ${missed.join(' / ')}` : ''}${asked ? `\nMy question: ${asked}` : ''}`;
-  main.innerHTML = sky(5, `${topbar()}<div class="wrap hero"><p class="where">Week ${weekOf(n)}, Day ${n}</p><h1>The sun is up</h1>
+  const next = dateOf(n + 1), msg = `Bayyinah: I finished Day ${n} (quiz ${st.score}/5).${next ? '' : ` Please unlock Day ${n + 1}.`}${missed.length ? `\nI missed: ${missed.join(' / ')}` : ''}${asked ? `\nMy question: ${asked}` : ''}`;
+  main.innerHTML = sky(5, `${topbar()}<div class="wrap hero"><p class="where">${dated(n)}</p><h1>The sun is up</h1>
     <p class="lead">Day ${n} is complete. One more lamp is lit, and it stays lit.</p>
     <div class="stats"><div><b>${st.score}/5</b>quiz</div><div><b>${st.words?.length ?? 0}</b>new words</div><div><b>${daysFinished()}</b>${daysFinished() === 1 ? 'day' : 'days'} lit</div></div>
-    ${more ? `<a class="btn lamp" href="${dayLink(n + 1)}">${kind(n + 1) === 'lesson' ? `Open Day ${n + 1}` : 'Begin the placement'}</a>` : `<div class="ask"><p>${n >= 7 ? `Next: Day ${n + 1}, “${esc(titleOf(n + 1))}”. It` : `Day ${n + 1}`} has not been uploaded. To unlock it, send this to Claude:</p><p class="msg">${esc(msg)}</p><button class="btn lamp" id="ask">Copy the message</button></div>`}
+    ${more ? `<a class="btn lamp" href="${dayLink(n + 1)}">${kind(n + 1) === 'lesson' ? `Open Day ${n + 1}` : 'Begin the placement'}</a>` : next ? `<div class="ask"><p><b>Next: Day ${n + 1}, “${esc(titleOf(n + 1))}”</b><br>${longDate(next)}. ${MAIL}</p>${HOSTED ? '<p>Your answers are saved to your account, so the coming lessons can bring back what you missed.</p>'
+        : `<p>Claude cannot see answers kept in this browser. Send it this, so the next lecture comes and can use them:</p><p class="msg">${esc(msg)}</p><button class="btn lamp" id="ask">Copy the message</button>`}</div>`
+      : `<div class="ask"><p>${n >= 7 ? `Next: Day ${n + 1}, “${esc(titleOf(n + 1))}”. It` : `Day ${n + 1}`} has not been uploaded. To unlock it, send this to Claude:</p><p class="msg">${esc(msg)}</p><button class="btn lamp" id="ask">Copy the message</button></div>`}
     <a class="plain" href="#/">Back to the doors</a></div>`, 'finale');
   if ($('#ask')) $('#ask').onclick = () => copy(msg, 'Copied. Paste it into your Claude chat.');
 }
@@ -824,7 +844,7 @@ async function level() {
 /* ---------- my course ---------- */
 function courseView() {
   const P = course.plan, now = weekOf(currentDay()), list = a => esc(a.join(', ').replace(/^./, c => c.toUpperCase())) + '.';
-  const dayRow = n => { const open = dayOpen(n), done = dayDone(n); return `<li><span class="n">${n}</span>${open ? `<a href="${dayLink(n)}">${esc(titleOf(n))}</a>` : `<span>${esc(titleOf(n))}</span>`}<small>${done ? 'Done' : open ? (isStarted(n) ? 'Started' : 'Open') : ''}</small></li>`; };
+  const dayRow = n => { const open = dayOpen(n), done = dayDone(n); return `<li><span class="n">${n}</span>${open ? `<a href="${dayLink(n)}">${esc(titleOf(n))}</a>` : `<span>${esc(titleOf(n))}</span>`}<small>${done ? 'Done' : open ? (isStarted(n) ? 'Started' : 'Open') : ''}</small>${dateOf(n) ? `<em>${longDate(dateOf(n))}</em>` : ''}</li>`; };
   const week = w => `<details class="week" ${w === now ? 'open' : ''}><summary>Week ${w}${w ? '' : ', the placement'}</summary><ol>${Array.from({ length: 7 }, (_, i) => dayRow(w * 7 + i + 1)).join('')}</ol></details>`;
   main.innerHTML = sky(2, `${topbar()}<div class="wrap head"><h1 style="margin-top:26px">My course</h1></div>`, 'strip') + `<div class="wrap part">
     <h2>Built from your placement</h2><p class="intro">Forty-eight weeks, about 20 minutes a day. <a href="#/level">See the results behind it</a>.</p>
@@ -832,7 +852,7 @@ function courseView() {
       <li><div class="tr"><b>Comes back in cards and quizzes</b><span class="chip refresh">Refresh</span></div><p>${list(P.back)}</p></li>
       <li><div class="tr"><b>Skipped, and used as a base</b><span class="chip known">Known</span></div><p>${list(P.skip)}</p></li></ul>
     <h3>Your week</h3><ol class="rhythm">${P.week.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>
-    <h3>The next twelve weeks</h3><p class="intro">Each day is written when you finish the one before it, so it can answer your mistakes and your questions.</p>
+    <h3>The next twelve weeks</h3><p class="intro">One lesson a day. ${MAIL} Each is written the evening before, so it can use your mistakes and your questions. If you fall more than a day behind, the next one waits and the dates move with you.</p>
     ${Array.from({ length: course.titles.length + 1 }, (_, w) => week(w)).join('')}
     <h3>The whole year</h3><ul class="topics">${P.parts.map(([when, name, text]) => `<li><div class="tr"><b>${esc(name)}</b><span class="when">${esc(when)}</span></div><p>${esc(text)}</p></li>`).join('')}</ul></div>`;
 }

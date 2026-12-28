@@ -1,6 +1,9 @@
 {
- "app": 6,
+ "app": 7,
  "published": 8,
+ "dates": {
+  "8": "2026-12-29"
+ },
  "weeks": 49,
  "week0": [
   "How this course works",

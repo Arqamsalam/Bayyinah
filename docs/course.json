@@ -1,5 +1,5 @@
 {
- "published": 7,
+ "published": 8,
  "weeks": 49,
  "week0": [
   "How this course works",
@@ -17,7 +17,8 @@
   "paper",
   "paper",
   "paper",
-  "open"
+  "open",
+  "lesson"
  ],
  "about": {
   "2": "Words, grammar, verbs, parsing and rhetoric.",
@@ -26,5 +27,198 @@
   "5": "Hadith, its grading, the first Caliphs, the Companions and the prophets.",
   "6": "Logic, bias, evidence, science, and how societies and money work.",
   "7": "Writing, parsing, reciting and reading. The things a multiple-choice question cannot see."
+ },
+ "titles": [
+  [
+   "The word “if”",
+   "What comes first",
+   "The hidden nūn",
+   "Five tests of a hadith",
+   "The heart Ibn al-Nafis saw",
+   "A timeline you can walk",
+   "Teach it back"
+  ],
+  [
+   "All, some and none",
+   "The head blazed grey",
+   "The mīm at the lips",
+   "A gap in the chain",
+   "What could prove you wrong",
+   "Madinah, in order",
+   "Teach it back"
+  ],
+  [
+   "Valid, or true?",
+   "Whose pronoun is it?",
+   "Light and heavy: lām and rāʾ",
+   "Whose words are these?",
+   "When science changes its mind",
+   "Qusayy and the House",
+   "Teach it back"
+  ],
+  [
+   "The straw man",
+   "Two men, three books",
+   "How long is long?",
+   "Hasan: one step below",
+   "From Maragha to Copernicus",
+   "The grapes of Addas",
+   "Teach it back"
+  ],
+  [
+   "After is not because",
+   "The wāw that stays",
+   "Six counts",
+   "The quiet word “from”",
+   "The price of an evening",
+   "The road to Makkah, year 8",
+   "Teach it back"
+  ],
+  [
+   "Only two choices?",
+   "Rare words, strong roots",
+   "Where the letters live",
+   "When the trustworthy differ",
+   "Who carries the loss?",
+   "Umar and the land of Iraq",
+   "Teach it back"
+  ],
+  [
+   "Arguments that bite their tail",
+   "Only, and nothing but",
+   "The character of a letter",
+   "One narrator can be enough",
+   "Five things worth guarding",
+   "Mu’adh goes to Yemen",
+   "Teach it back"
+  ],
+  [
+   "The castle and the field",
+   "What was left unsaid",
+   "Where to stop, where to start",
+   "Help from other chains",
+   "How books crossed the sea",
+   "The keeper of the secret",
+   "Teach it back"
+  ],
+  [
+   "What comes to mind first",
+   "A question that is not asking",
+   "Ayat that look alike",
+   "The hidden flaw",
+   "What a p-value says",
+   "Two journeys to Abyssinia",
+   "Teach it back"
+  ],
+  [
+   "The ones who never came back",
+   "When the speaker turns",
+   "Hafs from Asim, and the others",
+   "The narrators of the Forty",
+   "The studies in the drawer",
+   "The treaty that looked like a loss",
+   "Teach it back"
+  ],
+  [
+   "Nine in a hundred",
+   "“The” or “a”",
+   "One page, rule by rule",
+   "Judging the narrators",
+   "Why states rise and tire",
+   "One event, three sources",
+   "Teach it back"
+  ],
+  [
+   "The trend that flips",
+   "A page without vowels",
+   "Recite it to a teacher",
+   "Grade a chain yourself",
+   "Build an argument",
+   "A question of your own",
+   "Teach the whole quarter"
+  ]
+ ],
+ "plan": {
+  "new": [
+   "logic",
+   "grading hadith",
+   "tajwid",
+   "fallacies",
+   "bias and probability",
+   "science and Islamic civilisation"
+  ],
+  "back": [
+   "evidence and studies",
+   "money and society",
+   "Nawawi’s Forty",
+   "the Companions",
+   "the order of events",
+   "rare Qur’anic words",
+   "parsing and rhetoric",
+   "what comes next in a surah"
+  ],
+  "skip": [
+   "verbs and roots",
+   "particles",
+   "the map of the Qur’an",
+   "al-Hujurat, Ya Sin and al-Baqarah",
+   "the commentators",
+   "the story of the Seerah and how we know it",
+   "hadith terms",
+   "the first four Caliphs",
+   "the earlier prophets"
+  ],
+  "week": [
+   [
+    "Clear thinking",
+    "Logic, fallacies, bias and probability, from the first step."
+   ],
+   [
+    "Arabic",
+    "Parsing and rhetoric inside real ayat. No beginner grammar."
+   ],
+   [
+    "Tajwid",
+    "One rule at a time, first by ear, then in your own voice."
+   ],
+   [
+    "Hadith grading",
+    "How a chain is tested, and why experts sometimes differ."
+   ],
+   [
+    "Science and society",
+    "How knowledge moved, and how money and states work."
+   ],
+   [
+    "Seerah, as cases",
+    "You know the story. Now: which came first, who reports it, and what was decided."
+   ],
+   [
+    "Teach it back",
+    "Review, your blind spots first, and two minutes of teaching."
+   ]
+  ],
+  "parts": [
+   [
+    "Weeks 1 to 12",
+    "The tools",
+    "Everything new is taught from its first step. You finish by grading a chain, building an argument and reciting a page rule by rule."
+   ],
+   [
+    "Weeks 13 to 24",
+    "The workshop",
+    "The tools on real cases: disputed reports, whole passages parsed, probability in medicine, hospitals and optics, partnership and waqf."
+   ],
+   [
+    "Weeks 25 to 36",
+    "The great discussions",
+    "Why the schools differ, hidden flaws in chains, four commentators on one passage, and the first civil war told fairly."
+   ],
+   [
+    "Weeks 37 to 48",
+    "Your own work",
+    "A research question of your own, classical pages without vowels, a short series you teach, and the placement again to see what moved."
+   ]
+  ]
  }
 }

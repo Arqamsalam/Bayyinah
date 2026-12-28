@@ -1,0 +1,267 @@
+{
+ "n": 8,
+ "title": "The word “if”",
+ "sub": "One small word, four moves. Two are safe, two are traps, and one ayah shows you the safest way to use it.",
+ "minutes": [
+  10,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words from the two ayat in today’s lecture. You know the vocabulary, so look at what each word is doing.",
+  "words": [
+   {
+    "ar": "لَوْ",
+    "tr": "law",
+    "en": "if, of what is not so",
+    "ref": "21:22",
+    "ayah": "لَوۡ كَانَ فِيهِمَآ ءَالِهَةٌ إِلَّا ٱللَّهُ لَفَسَدَتَاۚ",
+    "mean": "Had there been gods in the two of them besides Allah, both would have been ruined",
+    "note": "The “if” of the unreal. Grammarians call it a particle of prevention because of prevention: the second part did not happen, because the first did not."
+   },
+   {
+    "ar": "إِلَّا ٱللَّهُ",
+    "tr": "illā Allāhu",
+    "en": "other than Allah",
+    "ref": "21:22",
+    "ayah": "فِيهِمَآ ءَالِهَةٌ إِلَّا ٱللَّهُ",
+    "mean": "in the two of them, gods other than Allah",
+    "note": "Why the damma? Here illā has the meaning of ghayr and describes ālihatun, so it follows it in rafʿ. Al-Qurtubi reports this from al-Kisā’ī and Sībawayh. Read as an ordinary exception, the meaning itself would go wrong."
+   },
+   {
+    "ar": "لَفَسَدَتَا",
+    "tr": "la-fasadatā",
+    "en": "both would have been ruined",
+    "ref": "21:22",
+    "ayah": "ءَالِهَةٌ إِلَّا ٱللَّهُ لَفَسَدَتَاۚ",
+    "mean": "gods besides Allah, both would have been ruined",
+    "note": "The lām opens the answer to “law”. The final alif is the dual: the heavens as one, the earth as the other."
+   },
+   {
+    "ar": "إِذَا",
+    "tr": "idhā",
+    "en": "when, as expected",
+    "ref": "7:131",
+    "ayah": "فَإِذَا جَآءَتۡهُمُ ٱلۡحَسَنَةُ قَالُواْ لَنَا هَٰذِهِۦۖ",
+    "mean": "And when good came to them, they said: this is ours by right",
+    "note": "Its partner comes a few words later: “in”, for harm that seldom came. Good also carries al-, while harm is left indefinite: just some harm."
+   },
+   {
+    "ar": "يَطَّيَّرُوا۟",
+    "tr": "yaṭṭayyarū",
+    "en": "they blame a bad omen",
+    "ref": "7:131",
+    "ayah": "وَإِن تُصِبۡهُمۡ سَيِّئَةٞ يَطَّيَّرُواْ بِمُوسَىٰ وَمَن مَّعَهُۥٓۗ",
+    "mean": "and if some harm touches them, they blame it on Musa and those with him, as a bad omen",
+    "note": "From ṭayr, birds, whose flight was once read for omens. It was yataṭayyarūna: the tā’ melted into the ṭā’, and the nūn fell because this is the answer to “in”."
+   }
+  ],
+  "shadow": {
+   "surah": 110,
+   "name": "An-Nasr",
+   "note": "It opens with “idhā”, not “in”. The help of Allah is not an “if ever”. It is a “when”.",
+   "ayat": [
+    "إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ",
+    "وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجٗا",
+    "فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Which way does the arrow point?",
+  "sets": [
+   {
+    "title": "Four new cards",
+    "intro": "Each card has a grade on one side and a chain of narrators on the other. The rule: “If a hadith is graded sahih, its chain is connected.” Which cards must you turn over to catch the rule breaking?",
+    "labels": [
+     "Turn it",
+     "Leave it"
+    ],
+    "items": [
+     {
+      "t": "This side says: sahih",
+      "a": 0,
+      "why": "A broken chain could be hiding behind it, and that would break the rule."
+     },
+     {
+      "t": "This side says: weak",
+      "a": 1,
+      "why": "The rule makes no promise about weak hadiths. Nothing on the back can break it."
+     },
+     {
+      "t": "This side says: connected chain",
+      "a": 1,
+      "why": "The tempting one. Sahih or weak, the rule survives. A connected chain is necessary, not sufficient."
+     },
+     {
+      "t": "This side says: broken chain",
+      "a": 0,
+      "why": "If “sahih” is behind it, the rule is broken. This is today’s number nine."
+     }
+    ]
+   },
+   {
+    "title": "Does it follow?",
+    "intro": "Take the first sentence as true. Then ask only one thing: does the last part have to follow?",
+    "labels": [
+     "It follows",
+     "It does not"
+    ],
+    "items": [
+     {
+      "t": "If a rāʾ carries a kasra, it is read light. This rāʾ is read light. So it carries a kasra.",
+      "a": 1,
+      "why": "Backwards without the NOT. The rāʾ of Firʿawn has a sukūn and is still light, because of the kasra before it."
+     },
+     {
+      "t": "If a rāʾ carries a kasra, it is read light. This rāʾ is read heavy. So it does not carry a kasra.",
+      "a": 0,
+      "why": "Backwards, with NOT on both ends. Safe."
+     },
+     {
+      "t": "If a narrator is known for lying, his report is rejected. This narrator is not known for lying. So his report is accepted.",
+      "a": 1,
+      "why": "The NOT is there, but it drove forwards. He may be honest and have a poor memory. That is Day 11."
+     },
+     {
+      "t": "Had it been from other than Allah, they would have found much contradiction in it. They do not find it. So it is from Allah.",
+      "ar": "وَلَوۡ كَانَ مِنۡ عِندِ غَيۡرِ ٱللَّهِ لَوَجَدُواْ فِيهِ ٱخۡتِلَٰفٗا كَثِيرٗا",
+      "a": 0,
+      "why": "Qur’an 4:82 has the same shape as today’s ayah: backwards, with NOT."
+     },
+     {
+      "t": "If the shop is open, its light is on. The light is on. So the shop is open.",
+      "a": 1,
+      "why": "Somebody may be cleaning. The water truck comes in many colours."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "What is the only thing that can break an “if”?",
+    "The first part true and the second part false."
+   ],
+   [
+    "What is the safe way to go backwards along an “if”?",
+    "Put NOT on both ends: the contrapositive."
+   ],
+   [
+    "Wudu, for the prayer: necessary, sufficient or both?",
+    "Necessary, not sufficient. Without it, or what stands in its place, no valid prayer. With it alone, no prayer yet."
+   ],
+   [
+    "Three words for “if”: law, idhā and in. Which is which?",
+    "Law: what is not so. Idhā: what is expected. In: what is in doubt, or rare."
+   ],
+   [
+    "In 21:22, why is it illā Allāhu, with a damma?",
+    "Illā means ghayr here and describes ālihatun, so it follows it in rafʿ."
+   ]
+  ],
+  "back": [
+   [
+    "In Ayat al-Kursi, what does yaʾūduhu mean?",
+    "It tires Him, or weighs on Him. Lā yaʾūduhu: it does not. The root is hamza, wāw, dāl."
+   ],
+   [
+    "In hunna yadʿūna, the women call, what is the wāw?",
+    "The last root letter, from d-ʿ-w. In hum yadʿūna, the men call, it is the pronoun, and the root wāw has dropped."
+   ],
+   [
+    "Which Companion was trusted with the names of the hypocrites?",
+    "Hudhayfah ibn al-Yaman."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“If a chain has a gap, that chain is weak.” This chain is weak. What follows?",
+   "o": [
+    "It has a gap",
+    "Nothing certain: it may be weak for another reason",
+    "It has no gap",
+    "The rule is false"
+   ],
+   "a": 1,
+   "why": "That is backwards without the NOT. A narrator with a poor memory also makes a chain weak."
+  },
+  {
+   "q": "“If he was in the mosque, he heard the adhan.” Which sentence says exactly the same?",
+   "o": [
+    "If he heard the adhan, he was in the mosque",
+    "If he was not in the mosque, he did not hear it",
+    "If he did not hear the adhan, he was not in the mosque",
+    "He was in the mosque and he heard it"
+   ],
+   "a": 2,
+   "why": "NOT on both ends, driven backwards. Swapping the ends without the NOT is a trap, and so is adding the NOT without swapping."
+  },
+  {
+   "q": "The rule: “If someone is driving, they hold a licence.” You may check four people. Which two?",
+   "o": [
+    "The one driving, and the one with no licence",
+    "The one driving, and the one with a licence",
+    "The passenger, and the one with no licence",
+    "All four, or you cannot know"
+   ],
+   "a": 0,
+   "why": "Only a driver without a licence breaks the rule, so check the driver, and check the one with no licence."
+  },
+  {
+   "q": "A lamp needs oil to burn. In relation to a burning lamp, oil is what?",
+   "o": [
+    "Sufficient, but not necessary",
+    "Both necessary and sufficient",
+    "Neither",
+    "Necessary, but not sufficient"
+   ],
+   "a": 3,
+   "why": "No oil, no light. But a full lamp still waits for a flame."
+  },
+  {
+   "q": "In 7:131, good comes to Pharaoh’s people with “idhā”, and harm with “in”. What does al-Zamakhshari hear in that?",
+   "o": [
+    "Good came often enough to be treated as certain, while harm was rare",
+    "Both were equally doubtful",
+    "Harm was certain and good was only hoped for",
+    "Nothing, the two words mean the same"
+   ],
+   "a": 0,
+   "why": "“Idhā” suits what is expected, and “in” suits what is rare. That makes their complaint sound even worse."
+  }
+ ],
+ "recall": [
+  "The one-way street, in my own words",
+  "One “if” I heard or said today, and which way its arrow points"
+ ],
+ "sources": [
+  [
+   "Qur’an 21:22, with al-Qurtubi on illā",
+   "https://quran.com/21:22/tafsirs/ar-tafseer-al-qurtubi"
+  ],
+  [
+   "Qur’an 7:131: al-Zamakhshari’s explanation, quoted by Ibn ʿAdil (Arabic)",
+   "https://quran-tafsir.net/adel/sura7-aya131.html"
+  ],
+  [
+   "Qur’an 49:6: al-Qurtubi (Arabic)",
+   "https://quran.com/al-hujurat/6/tafsirs/ar-tafseer-al-qurtubi"
+  ],
+  [
+   "Qur’an 49:6: al-Jassas, Ahkam al-Qur’an (Arabic)",
+   "https://www.islamweb.net/ar/library/content/212/1239/"
+  ],
+  [
+   "Al-Ghazali, al-Qistas al-Mustaqim (The Correct Balance), in translation",
+   "https://ghazali.org/works/qastas.htm"
+  ],
+  [
+   "The four-card puzzle and the age rule, Nautilus",
+   "https://nautil.us/the-simple-logical-puzzle-that-shows-how-illogical-people-are-235449/"
+  ]
+ ]
+}

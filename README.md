@@ -25,10 +25,11 @@ GitHub Pages has no place to keep a reader's answers, so the same site can also 
 - After changing a lesson or the player, publish both places.
 
 ## Adding the next day
-1. Create `docs/lessons/day-NNN/` with `script.txt` and `day.json` (copy the shape of `day-001`).
-2. Run `tools/build_lesson.py day-NNN` (its header explains the options).
-3. In `docs/course.json`, raise `published` by one and add the day's kind (`lesson`, `paper` or `open`) to `kinds`.
-4. If `app.js` or `app.css` changed, raise the `?v=` number in `docs/index.html`.
+1. Read `course/plan.md`: what the year covers, why, and how a day is written. Titles for weeks 1 to 12 are in `docs/course.json`.
+2. Create `docs/lessons/day-NNN/` with `script.txt` and `day.json` (copy the shape of `day-008`; `day-001` is the older, longer kind).
+3. Run `tools/build_lesson.py day-NNN` (its header explains the options).
+4. In `docs/course.json`, raise `published` by one and add the day's kind (`lesson`, `paper` or `open`) to `kinds`.
+5. If `app.js` or `app.css` changed, raise the `?v=` number in `docs/index.html`.
 
 Run locally with `python3 -m http.server -d docs`.
 

@@ -4,9 +4,11 @@
 Usage: build_lesson.py day-001 --model kokoro-v1.0.onnx --voices voices-v1.0.bin --quran quran.json
 Needs: pip install kokoro-onnx soundfile, and ffmpeg.
 
-script.txt:  "## Heading", "A: line", "B: line", "AR: surah:ayah" (shown, not spoken; add @-4 for its last 4 words), [pause]
+script.txt:  "## Heading", "A: line", "B: line", "AR: surah:ayah", [pause]
+An AR line is shown, not spoken. Add @-4 for its last 4 words, @8 for its first 8, or " @play" to put
+Shaykh al-Husary's recitation of the whole ayah into the lecture (kept in --sounds).
 """
-import argparse, json, re, subprocess, tempfile, os
+import argparse, json, re, subprocess, tempfile, os, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
@@ -16,7 +18,13 @@ PAUSE = 5.0
 # Spellings the English voice reads correctly. Only the audio uses these.
 SAY = {"Qur'an": "Kur-aan", "Seerah": "Seera", "Bukhari": "Bookhaaree", "Jibreel": "Jibreel",
        "Al-Israa": "al Israa", "Surah": "Soora", "Allah": "Allaah", "hadith": "hadeeth", "Hadith": "Hadeeth",
-       "Roediger": "Roadigger", "Karpicke": "Karpicky", "Ameen": "Ah-meen"}
+       "LAW": "lau", "Hanafi": "Hanafee", "Roediger": "Roadigger", "Karpicke": "Karpicky", "Ameen": "Ah-meen"}
+
+# Names no spelling gets right, given as sounds instead. MARK is a made-up word that holds the place.
+MARK = "zorb"
+SOUND = {"IDHA": "ˈɪðaː", "Al-Anbiyaa": "alambijˈaː", "Al-Hujurat": "alhʊdʒʊɹˈaːt", "Al-Ghazali": "alɡazˈaːli",
+         "Al-Zamakhshari": "azzamaxʃˈaɹi", "Al-Qurtubi": "alqˈʊɹtʊbi", "Al-Jassas": "aldʒasˈaːs", "Musa": "mˈuːsaː"}
+RECITER = "https://everyayah.com/data/Husary_128kbps/"
 
 def spoken(t):
     for k, v in SAY.items():
@@ -38,14 +46,30 @@ def _init(m, v):
 def _tts(job):
     who, text = job
     voice, speed = VOICE[who]
-    a, _ = _k.create(spoken(text), voice=voice, speed=speed, lang="en-gb")
+    names = re.findall("|".join(rf"\b{re.escape(k)}\b" for k in SOUND), text)
+    for k in names: text = re.sub(rf"\b{re.escape(k)}\b", MARK, text)
+    text = spoken(text)
+    if names:                                                 # turn the line into sounds, then put each name in its place
+        sounds = _k.tokenizer.phonemize(text, "en-gb"); places = r"[ˈˌ]?z[ˈˌ]?ɔːb"
+        assert len(re.findall(places, sounds)) == len(names), (text, sounds)
+        for k in names: sounds = re.sub(places, SOUND[k], sounds, count=1)
+        a, _ = _k.create(sounds, voice=voice, speed=speed, lang="en-gb", is_phonemes=True)
+    else: a, _ = _k.create(text, voice=voice, speed=speed, lang="en-gb")
     loud = np.where(np.abs(a) > 0.01)[0]
     return a[max(0, loud[0] - 480): loud[-1] + 1200] if len(loud) else a
+
+def recitation(ref, keep):
+    s, v = map(int, ref.split(":")); name = f"{s:03d}{v:03d}.mp3"; path = os.path.join(keep, name)
+    if not os.path.exists(path):
+        os.makedirs(keep, exist_ok=True); urllib.request.urlretrieve(RECITER + name, path)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("day"); p.add_argument("--model", required=True)
     p.add_argument("--voices", required=True); p.add_argument("--quran", required=True)
+    p.add_argument("--sounds", default="sounds", help="folder for downloaded recitations")
     a = p.parse_args()
     d = os.path.join(os.path.dirname(__file__), "..", "docs", "lessons", a.day)
     quran = {c["id"]: c for c in json.load(open(a.quran, encoding="utf8"))}
@@ -56,10 +80,13 @@ def main():
         if line.startswith("## "): section = line[3:]; turns.append({"h": section}); continue
         who, text = line.split(": ", 1)
         if who == "AR":
-            ref, _, last = text.partition("@-")               # "20:114@-4" shows only the last 4 words
+            play = text.endswith(" @play"); text = text.removesuffix(" @play")
+            ref, _, part = text.partition("@")                # "20:114@-4" shows only the last 4 words, "@4" the first 4
             s, v = map(int, ref.split(":"))
             words = quran[s]["verses"][v - 1]["text"].split()
-            turns.append({"ar": " ".join(words[-int(last):] if last else words), "ref": ref}); continue
+            if part: words = words[int(part):] if part[0] == "-" else words[:int(part)]
+            assert not (part and play), "a recitation is always the whole ayah"
+            turns.append({"ar": " ".join(words), "ref": ref, **({"play": 1} if play else {})}); continue
         t = {"w": who, "s": []}
         for piece in re.split(r"(\[pause\])", text):
             if piece == "[pause]": t["s"].append({"p": 1})
@@ -77,7 +104,9 @@ def main():
     gap(0.4)
     for t in turns:
         if "h" in t: gap(0.9); t["t"] = round(pos, 2); continue
-        if "ar" in t: continue
+        if "ar" in t:
+            if t.pop("play", 0): gap(0.5); t["t"] = round(pos, 2); push(recitation(t["ref"], a.sounds)); gap(0.7)
+            continue
         for s in t["s"]:
             s["t"] = round(pos, 2)
             if "p" in s: gap(PAUSE)

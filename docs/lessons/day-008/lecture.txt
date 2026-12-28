@@ -1,0 +1,134 @@
+Host A: Four cards lie on a table. You can see one side of each. An A... a D... a six... and a nine. Then somebody makes a claim. IF a card has a vowel on one side, it has an even number on the other. Which cards must you turn over, to find out whether the claim is false?
+
+Host B: The A, because it is a vowel. And the six, because it is even.
+
+Host A: That is what most people say. And on puzzles like this one, fewer than one person in ten gets it right. The six is a wasted turn. The card that matters is the one almost nobody picks... the nine.
+
+Host B: The nine? Nobody said anything about odd numbers.
+
+Host A: Hold on to that surprise. There was a puzzle like this in your placement. And everything today hangs on one small word: IF.
+
+Host A: Three things today. One: every IF is a one-way street. Two: there are four ways to drive on it. Two are safe, and two are traps. And three: Arabic has not one word for IF, but three. The Qur'an chooses between them with great care.
+
+Host B: One street, four moves, three words.
+
+Host A: Take a plain sentence. If it rained, the street is wet. Now picture an arrow painted on a road. It runs from RAIN to WET. You may drive from rain to wet. May you drive from wet back to rain?
+
+Host B: The street is wet, so it rained. That sounds right to me.
+
+Host A: And then the water truck comes round the corner.
+
+Host B: Ah. A wet street, and no rain at all.
+
+Host A: The arrow makes one promise only. You will never find rain WITHOUT a wet street. It never said that rain is the only thing that makes a street wet.
+
+Host B: So if I wanted to catch that sentence lying, I would look for rain, and a dry street.
+
+Host A: And that is the secret of the four cards. What would break the claim? A vowel, with an ODD number behind it. So turn the A, in case an odd number is hiding there. And turn the nine, in case a vowel is hiding there. The six cannot hurt the claim, whatever is behind it.
+
+Host B: I looked for the cards that could AGREE. I should have looked for the ones that could BREAK it.
+
+Host A: Keep that sentence. It comes back twice this week, once with hadith and once with science. And here is some comfort. When researchers swapped the letters for a rule from daily life, checking who is old enough to be served alcohol, about three people in four got it right. The mind is not broken. It wants a picture.
+
+Host B: Pause and answer. What is the one thing that can break an IF? [pause]
+
+Host A: The first part true, and the second part false. Rain, and a dry street.
+
+Host A: Now, the four moves. Move one. It rained... so the street is wet. Safe. You are driving with the arrow.
+
+Host A: Move two. The street is DRY... so it did NOT rain.
+
+Host B: But that is going backwards!
+
+Host A: It is. And it is safe. It is the only legal way back: put a NOT on both ends. Not wet, so not rain. Logicians call it the contrapositive. Think of it as the same street, seen in a mirror.
+
+Host B: And the traps?
+
+Host A: Move three. The street is wet, so it rained. Backwards, without the NOT. There is your water truck. Move four. It did not rain, so the street is not wet. You brought the NOT, but you drove forwards. The water truck again.
+
+Host B: So... forwards as it stands, or backwards with NOT. Anything else is a trap.
+
+Host A: Try it on a person. If he is honest, he will return it. He did not return it.
+
+Host B: Backwards, with NOT. Then he is not honest. Safe.
+
+Host A: Good. Now, he DID return it.
+
+Host B: Then he is hon... no. Backwards, without the NOT. Perhaps somebody was watching.
+
+Host A: Beautifully caught. And now one pair of words becomes easy. Wudu is NECESSARY for the prayer. Without it, or what stands in its place, there is no valid prayer. But is it enough by itself?
+
+Host B: No. I can have wudu all morning and not pray at all.
+
+Host A: So it is necessary, but not SUFFICIENT. If the prayer is valid, there was wudu. That is the arrow. Whoever says, I have wudu, so my prayer is valid, is driving the wrong way.
+
+Host B: Pause and answer. If she studied, she passed. She did not study. What follows? [pause]
+
+Host A: Nothing certain. She may have passed anyway. That was move four, the second trap.
+
+Host A: Now, listen to one ayah from Surah Al-Anbiyaa.
+
+Host A: لَوۡ كَانَ فِيهِمَآ ءَالِهَةٌ إِلَّا ٱللَّهُ لَفَسَدَتَاۚ فَسُبۡحَٰنَ ٱللَّهِ رَبِّ ٱلۡعَرۡشِ عَمَّا يَصِفُونَ
+
+Host A: Had there been gods in the heavens and the earth besides Allah, both would have been ruined. And then the ayah declares Allah, Lord of the Throne, far above what they describe. So... which move is this?
+
+Host B: If there were other gods, there would be ruin. I look up. The sky is not in ruins. So there are no other gods. That is move two! Backwards, with NOT.
+
+Host A: And notice who took the second step. The ayah gives you the IF. Your own eyes supply the rest. Imam Al-Ghazali wrote a short book about exactly this. He searched the Qur'an for the scales that weigh a sound argument, and this ayah is one of his examples.
+
+Host A: Arabic goes further. English makes one IF do most of the work. Arabic has three doors. The first is LAW. That is the IF of what is NOT so. Had there been other gods... the word itself signals that there are none.
+
+Host A: The second is IDHA. That is usually the IF of what you expect. It is close to WHEN. And the third is the short one, spelled alif, noon. That is usually the IF of doubt. If it should ever happen. Now watch the last two meet in one ayah, about the people of Pharaoh.
+
+Host A: فَإِذَا جَآءَتۡهُمُ ٱلۡحَسَنَةُ قَالُواْ لَنَا هَٰذِهِۦۖ وَإِن تُصِبۡهُمۡ سَيِّئَةٞ يَطَّيَّرُواْ بِمُوسَىٰ وَمَن مَّعَهُۥٓۗ
+
+Host A: IDHA good came to them, they said: this is ours by right. But IF some harm touched them, they blamed it on Musa and those with him, as a bad omen.
+
+Host B: So good arrives with WHEN, and harm only gets an IF.
+
+Host A: Al-Zamakhshari, who had one of the finest ears for the Qur'an's style, explains it. Good times came so often, and so widely, that they are treated as certain. Harm was rare, and only a little of it. So it gets the word of doubt.
+
+Host B: And that makes their complaint sound even worse.
+
+Host A: It does. Two tiny words, and the whole scene changes colour.
+
+Host B: Pause and answer. Which IF suits the sunrise, and which suits a guest who may never come? [pause]
+
+Host A: IDHA for the sunrise. The short one, alif noon, for the guest.
+
+Host A: Last stop, and this one is for somebody who already knows Surah Al-Hujurat.
+
+Host A: يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِن جَآءَكُمۡ فَاسِقُۢ بِنَبَإٖ فَتَبَيَّنُوٓاْ
+
+Host A: If a wrongdoer brings you news, verify it. So what about news from an UPRIGHT person?
+
+Host B: Then we need not verify... wait. That is move four! I put a NOT on the first part, and drove forwards.
+
+Host A: Well caught, and you are in good company. Al-Qurtubi says this ayah is evidence for accepting the report of one upright person, because the checking was tied to the wrongdoer. But three centuries before him, Al-Jassas, the great Hanafi, had called that step a mistake. Naming one case does not tell you that every other case has the opposite ruling.
+
+Host B: So one of them failed at logic?
+
+Host A: Neither of them. Logic asks what MUST follow from the words. The jurists are asking a second question: what does a wise speaker MEAN by adding a condition? If a mother says, finish your homework and you may go out, you understand something about not finishing, too. How far to trust that hint is where the schools really differ.
+
+Host B: So first I ask, does it follow? And only then, what was meant?
+
+Host A: Two questions. Keep them in two hands.
+
+Host A: Close your eyes, unless you are driving. Three quick ones. What is the only thing that can break an IF? [pause]
+
+Host B: The first part true, and the second part false.
+
+Host A: What is the only safe way to drive backwards? [pause]
+
+Host B: With NOT on both ends.
+
+Host A: And one from the first lesson. When you try to remember, and you get it wrong, what must you do next? [pause]
+
+Host B: Check the answer. Guess first, then look.
+
+Host B: And tomorrow?
+
+Host A: Tomorrow, Arabic. There is an ayah where everybody expects a damma on the word for righteousness, and the Qur'an gives it a fatha. One small vowel, and the whole sentence turns round. Until then, catch ONE if today. In the news, in a meeting, in your own mouth. And ask it: which way does your arrow point?
+
+Host B: Until tomorrow, walk well.
+

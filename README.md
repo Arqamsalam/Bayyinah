@@ -15,12 +15,12 @@ Day 1 is a lesson. Days 2 to 7 are a placement test: five papers (246 questions,
 - Week 1 onwards is written from those results: skip what is Known, start where the knowledge runs out.
 
 ## Saving and resuming
-Progress lives in the browser (`localStorage`), saved after every answer. Each tab writes only the day it has open, so an old tab cannot overwrite newer answers. `#/pause` makes a progress link that carries everything to another browser; opening one merges and never removes.
+Progress lives in the browser (`localStorage`), saved after every answer. Each tab writes only the day it has open, so an old tab cannot overwrite newer answers. `#/pause` makes a progress link that carries everything to another browser; opening one merges and never removes. The same page also accepts the placement results message; answers rebuilt from it have choice -2 where the message does not say what was picked, and any real answer replaces them.
 
 ## The copy that follows you between devices
 GitHub Pages has no place to keep a reader's answers, so the same site can also be hosted as a private page on Claude, which does.
 - `python3 tools/build_claude.py OUT --sounds CACHE` packages `docs/` for it, with the recitations included as files. Publish every file in `OUT`; the script's header lists the capabilities the page needs.
-- There, each day is one private document (`data/users/<id>/day-N`), plus `log` for the error log. An answer is stored as `[choice, sure, right, time]`; option 0 is always the correct one and -1 means "I don't know".
+- There, each day is one private document (`data/users/<id>/day-N`), plus `log` for the error log. An answer is stored as `[choice, sure, right, time]`; option 0 is always the correct one -1 means "I don't know", and -2 means missed, choice not recorded.
 - Two devices are joined answer by answer, and the later answer wins. Nothing is ever removed.
 - After changing a lesson or the player, publish both places.
 
@@ -29,7 +29,7 @@ GitHub Pages has no place to keep a reader's answers, so the same site can also 
 2. Create `docs/lessons/day-NNN/` with `script.txt` and `day.json` (copy the shape of `day-008`; `day-001` is the older, longer kind).
 3. Run `tools/build_lesson.py day-NNN` (its header explains the options).
 4. In `docs/course.json`, raise `published` by one and add the day's kind (`lesson`, `paper` or `open`) to `kinds`.
-5. If `app.js` or `app.css` changed, raise the `?v=` number in `docs/index.html`.
+5. If `app.js` or `app.css` changed, raise the `?v=` number in `docs/index.html` and `app` in `docs/course.json` to the same number. Open tabs notice it and move to the new version by themselves.
 
 Run locally with `python3 -m http.server -d docs`.
 

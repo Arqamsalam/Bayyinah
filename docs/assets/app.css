@@ -289,3 +289,4 @@ textarea:focus{border-color:var(--act);outline:0}
 .week ol{list-style:none;margin:0;padding:0 0 12px}.week li{display:grid;grid-template-columns:38px 1fr auto;gap:8px;padding:8px 0;color:var(--soft)}
 .week a{font-weight:600}.week .n{font-variant-numeric:tabular-nums}.week small{font-size:.92rem;font-weight:600;color:var(--ink)}
 .when{color:var(--soft);font-size:.94rem;flex:none}
+.note.lost{background:var(--lamp-soft);margin-top:32px}

@@ -85,6 +85,25 @@ addEventListener('focus', catchUp);
 addEventListener('pagehide', () => HOSTED && account.soon(0));
 addEventListener('online', () => HOSTED && account.soon(0));
 
+// A tab or a Home Screen icon can stay open for days. On coming back it asks whether the site has moved on.
+// The number is the ?v= in index.html, and course.json names the newest one as `app`.
+const VERSION = +(new URL(import.meta.url).searchParams.get('v') ?? 0);
+let askedAt = 0;
+function renew(c) { // true when the page is on its way to the newer version
+  if (HOSTED || !VERSION || !(c.app > VERSION) || new URLSearchParams(location.search).get('v') === String(c.app)) return false;
+  location.replace(`${location.pathname}?v=${c.app}${location.hash}`); return true;
+}
+async function lookForNews() {
+  if (HOSTED || !course || document.hidden || busyHere() || Date.now() - askedAt < 30000) return;
+  askedAt = Date.now();
+  try {
+    const c = await fetch('course.json', { cache: 'no-cache' }).then(r => r.json());
+    if (busyHere() || renew(c)) return;
+    if (c.published !== course.published) { course = c; delete cache['course.json']; route({ stay: true }); }
+  } catch { /* offline: ask again next time */ }
+}
+for (const e of ['visibilitychange', 'pageshow', 'focus']) (e === 'visibilitychange' ? document : window).addEventListener(e, lookForNews);
+
 /* ---------- the reader's own account, in the copy hosted on Claude ---------- */
 // One private document per day, plus "log" for the error log and playback speed. Only what changed is written.
 const account = (() => {
@@ -178,9 +197,38 @@ async function progressLink() {
 async function readProgress(text) { // a progress link, or the older plain backup
   text = text.trim();
   if (text.startsWith('{')) { const v = JSON.parse(text); return validState(v) ? v : null; }
+  if (text.includes('Bayyinah placement results')) return readResults(text);
   const code = text.match(/#\/resume\/([zp][\w-]+)/)?.[1]; if (!code) return null;
   let u8 = b64.from(code.slice(1)); if (code[0] === 'z') u8 = await pipe(u8, new DecompressionStream('deflate'));
   const v = JSON.parse(new TextDecoder().decode(u8)); return validState(v) ? v : null;
+}
+// The results message can open the course too. It says which questions were missed, not what was picked instead,
+// so those answers are kept with choice -2, and with the oldest possible time: a real answer always replaces them.
+async function readResults(raw) {
+  const plain = x => x.replace(/[’‘]/g, "'"), text = plain(raw), out = blank(); // keyboards curl the apostrophes
+  for (const n of placementDays()) {
+    const d = out.days[n] = { done: { [kind(n)]: Date.now() }, at: 1 };
+    if (kind(n) === 'open') {
+      const { tasks } = await getJSON(`lessons/day-${pad3(n)}/open.json`); d.open = {}; d.skip = {}; d.total = tasks.length;
+      for (const t of tasks) {
+        const from = text.indexOf(`[${plain(t.title)}]`), said = from < 0 ? '' : text.slice(from + t.title.length + 2).split(/\n\[/)[0].trim();
+        if (!said || said === '(skipped)') d.skip[t.id] = true; else d.open[t.id] = said;
+      }
+      continue;
+    }
+    const paper = await loadPaper(n); d.ans = {}; d.total = countItems(paper);
+    for (const t of paper.topics) {
+      const line = text.split('\n').find(l => l.includes(`${plain(t.title)}: `)), told = line?.match(/: (\d+)\/(\d+),/); if (!told) return null;
+      for (const q of t.items) {
+        const mark = line.split(/\s+/).map(w => w.startsWith(q.id) && w.slice(q.id.length)).find(m => /^[xwg?]$/.test(m || '')), right = !mark || mark === 'g';
+        d.ans[q.id] = { c: right ? (q.order ? q.o.map((_, i) => i) : 0) : mark === '?' ? null : -2, s: !mark || mark === 'x' ? 1 : 0, r: right ? 1 : 0, t: 1 };
+      }
+      if (t.items.length !== +told[2] || t.items.filter(q => d.ans[q.id].r).length !== +told[1]) return null; // part of the message is missing
+      // Putting things in order earns part marks. The message does not give them, but its verdict shows whether there were any.
+      if (!line.includes(`, ${VERDICT[judge(t, d.ans).verdict]}.`)) for (const q of t.items) if (q.order && d.ans[q.id].c === -2) d.ans[q.id].r = .5;
+    }
+  }
+  return out;
 }
 const dayState = n => (state.days[n] ??= { done: {} });
 const isDone = (n, id) => !!state.days[n]?.done?.[id];
@@ -307,6 +355,7 @@ async function home() {
       <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#7a5e9e"/><stop offset=".45" stop-color="#ec9884"/><stop offset="1" stop-color="#ffd990"/></linearGradient>
       <radialGradient id="ray" cx=".5" cy="1" r=".75"><stop stop-color="#fff6dc"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient>
       <pattern id="lattice" width="16" height="16" patternUnits="userSpaceOnUse" x="2" y="4"><path d="M8 0l2.3 5.7L16 8l-5.7 2.3L8 16l-2.3-5.7L0 8l5.7-2.3z" fill="none" stroke="#0a1130" stroke-width="2.6"/><path d="M-3 -3l6 6M13 13l6 6M19 -3l-6 6M3 13l-6 6" stroke="#0a1130" stroke-width="2.6"/></pattern></defs></svg>`) + `
+  ${test && course.published > 7 ? `<div class="wrap"><p class="note lost"><b>Finished the placement already?</b> Your answers are not ${HOSTED ? 'in your account yet' : 'in this browser'}, so it opens at the beginning. <a href="#/pause">Bring them in</a> and Day ${course.published} opens.</p></div>` : ''}
   ${day ? `<section class="block wrap"><h2>Today, in five parts</h2><p class="sub">${day.minutes ? `About ${Math.round(day.minutes.reduce((a, b) => a + b) / 5) * 5} minutes in all. ` : ''}Each part opens when you finish the one before it. Dawn comes up a little with every one.</p>
     <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.about, isDone(n, s.id), stepOpen(n, i), '', day.minutes?.[i])).join('')}</ol></section>` : ''}
   ${!test ? `<section class="block wrap"><h2>Built from your placement</h2><p class="sub">What you know is skipped. Lessons begin where your knowledge ran out, and the things you half know come back in the cards and quizzes.</p>
@@ -666,14 +715,14 @@ async function pauseView(n) {
   const d = n && dayOpen(n) ? n : null, k = d && isStarted(d) ? answeredIn(d) : 0, any = course_days().some(x => isStarted(x) || dayDone(x));
   const total = d && kind(d) === 'paper' ? countItems(await loadPaper(d)) : null;
   const bring = (title, text) => `<h3>${title}</h3><p class="intro">${text} Nothing already saved here is lost.</p>
-    <textarea id="in" aria-label="Progress link" placeholder="Paste your progress link"></textarea>
+    <textarea id="in" aria-label="Progress link or results message" placeholder="Paste it here"></textarea>
     <p style="margin-top:12px"><button class="btn quiet" id="bring">Bring it in</button></p>`;
   main.innerHTML = sky(d ? dawn(d) : 1, `${topbar()}<div class="wrap head"><h1 style="margin-top:26px">${k ? 'Paused' : 'Your progress'}</h1></div>`, 'strip') + `<div class="wrap part">
     ${k ? `<h2>${esc(titleOf(d))}: ${k}${total ? ` of ${total}` : ''} saved</h2><p class="intro">Close this page whenever you like. ${total ? `When you return, you start at question ${k + 1}.` : 'When you return, everything you wrote is here.'}</p>
       <p style="margin-top:22px"><a class="btn lamp" href="${dayLink(d)}">Keep going now</a></p>` : ''}${browserNote()}
     ${HOSTED ? `${savedLine}<p class="intro" style="margin-top:10px">Open this page on any phone, tablet or computer where you are signed in to Claude, and you continue from here.</p>` : any ? `<h3>Keep a progress link</h3><p class="intro">Your answers live in this browser. Safari, a Home Screen icon and the browser inside another app each keep a separate memory. This link carries your place to any of them, or to another device. It includes what you have written, so keep it to yourself.</p>
       <div class="row" style="margin-top:16px">${navigator.share ? '<button class="btn quiet" id="share">Send it to myself</button>' : ''}<button class="btn quiet" id="copylink">Copy the link</button></div>` : ''}
-    ${HOSTED ? bring('Bring answers from the GitHub site', 'There, tap “Save and pause”, then “Copy the link”, and paste it below. You only need to do this once.') : bring('Bring progress here', 'Paste a progress link.')}</div>`;
+    ${HOSTED ? bring('Bring answers from the GitHub site', 'Paste a progress link from there, or the results message you copied for Claude. You only need to do this once.') : bring('Bring progress here', 'Paste a progress link, or the results message you copied for Claude.')}</div>`;
   if (any && !HOSTED) {
     const link = await progressLink(); // ready before the tap, because sharing must start straight from it
     if ($('#share')) $('#share').onclick = () => navigator.share({ title: 'My Bayyinah progress', url: link }).catch(e => { if (e.name !== 'AbortError') copy(link, 'Link copied. Keep it somewhere safe.'); });
@@ -683,7 +732,7 @@ async function pauseView(n) {
 }
 async function bringIn(text) {
   let got = null; try { got = await readProgress(text); } catch { /* handled below */ }
-  if (!got) { toast('That link is not complete. Copy the whole of it and try again.'); return false; }
+  if (!got) { toast('That is not complete. Copy the whole of it and try again.'); return false; }
   const disk = readDisk(); if (disk) absorb(disk.v);
   for (const d of Object.values(got.days)) d.at ??= 1;
   absorb(got); before = content(); keep(); if (HOSTED) account.soon(0);
@@ -711,7 +760,7 @@ const topicRow = (t, j) => `<li><div class="tr"><b>${esc(t.title)}</b><span clas
 const legend = '<p class="legend"><i class="a"></i>right and sure <i class="b"></i>right, unsure <i></i>missed</p>';
 function paperResult(el, n, paper) {
   const ans = state.days[n].ans, more = placementDays().find(d => d > n && dayOpen(d) && !dayDone(d));
-  const answer = (q, a) => a.c === null ? 'You said you did not know.' : q.order ? 'Your order was different.' : `You chose: ${esc(q.o[a.c])}${a.s ? ', and you were sure' : ''}.`;
+  const answer = (q, a) => a.c === null ? 'You said you did not know.' : a.c === -2 ? `You missed this one${a.s ? ', and you were sure' : ''}.` : q.order ? 'Your order was different.' : `You chose: ${esc(q.o[a.c])}${a.s ? ', and you were sure' : ''}.`;
   el.innerHTML = `<h2>${levelText(startLevel(paper, ans))}</h2><p class="intro">Each block below is one question.</p>${legend}
     <ul class="topics">${paper.topics.map(t => topicRow(t, judge(t, ans))).join('')}</ul>
     <p style="margin-top:30px">${more ? `<a class="btn lamp" href="${dayLink(more)}">Next part: ${esc(titleOf(more))}</a>` : '<a class="btn lamp" href="#/level">See my level in everything</a>'}</p>
@@ -815,6 +864,7 @@ async function draw({ stay } = {}) {
     if (HOSTED && !course) main.innerHTML = '<p class="boot">Finding your place…</p>';
     if (HOSTED) await account.first;
     course ??= await getJSON('course.json');
+    if (renew(course)) return;
     const [, page, n, step] = here();
     activeDay = page === 'day' ? +n : null; before = content();
     if (page === 'resume' && !HOSTED) { const whole = location.href; history.replaceState(null, '', location.pathname); if (await bringIn(whole)) return; return void await home(); }

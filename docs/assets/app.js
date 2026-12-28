@@ -1,4 +1,7 @@
-// Bayyinah course player. No build step, no account: progress lives in this browser's localStorage.
+// Bayyinah course player. No build step.
+// On GitHub Pages, progress lives in this browser. In the copy hosted on Claude (tools/build_claude.py),
+// it is also saved to the reader's own account, so every device opens at the same place.
+const HOSTED = document.documentElement.dataset.host === 'claude';
 const KEY = 'bayyinah.v1';
 const STEPS = [
   { id: 'lecture', name: 'Lecture', about: 'Listen and follow the words, or read' },
@@ -8,7 +11,7 @@ const STEPS = [
   { id: 'recall', name: 'Recall', about: 'Write what stayed with you' },
 ];
 const HEARD_BUCKET = 5, HEARD_NEEDED = 0.9, PASS = 4;
-const RECITER = 'https://everyayah.com/data/Husary_128kbps/';
+const RECITER = HOSTED ? 'recite/' : 'https://everyayah.com/data/Husary_128kbps/';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -26,25 +29,143 @@ let activeDay = null;   // the day open in this tab
 const readDisk = () => { try { const raw = localStorage.getItem(KEY), v = JSON.parse(raw); return validState(v) ? { raw, v } : null; } catch { return null; } };
 let state = (() => { const d = readDisk(); lastSaved = d?.raw ?? null; return d?.v ?? blank(); })();
 const storageWorks = (() => { try { localStorage.setItem(KEY + '.test', '1'); localStorage.removeItem(KEY + '.test'); return true; } catch { return false; } })();
-// Another tab may have saved since. This tab only owns the day it has open, so take every other day from disk.
-function save(everything = false) {
-  const disk = everything ? null : readDisk();
-  if (disk && disk.raw !== lastSaved) {
-    for (const [d, v] of Object.entries(disk.v.days)) if (+d !== activeDay) state.days[d] = v;
-    const seen = new Set(state.errors.map(e => e.at)); state.errors.push(...disk.v.errors.filter(e => !seen.has(e.at)));
+// Joins another copy of the progress into this one, in place, so that nothing answered on either side is lost.
+// Answers and written tasks carry their own time, and the later one wins.
+const later = { ans: (d, id) => d.ans[id].t ?? 0, open: (d, id) => d.openAt?.[id] ?? 0, skip: (d, id) => d.openAt?.[id] ?? 0, done: (d, id) => -d.done[id] };
+function joinDay(a, b) {
+  const bNewer = (b.at ?? 0) > (a.at ?? 0), times = { ...a.openAt };
+  for (const k of ['done', 'ans', 'open', 'skip']) for (const id in b[k] ?? {}) {
+    const mine = a[k] ??= {}, gap = id in mine ? later[k](b, id) - later[k](a, id) : 1;
+    if (gap > 0 || (gap === 0 && bNewer)) mine[id] = b[k][id];
   }
-  if (activeDay && state.days[activeDay]) state.days[activeDay].at = Date.now();
-  try { lastSaved = JSON.stringify(state); localStorage.setItem(KEY, lastSaved); } catch { toast('This browser is not saving your place. Use “Save and pause” to keep it.'); }
+  for (const id in b.openAt ?? {}) times[id] = Math.max(times[id] ?? 0, b.openAt[id]);
+  if (Object.keys(times).length) a.openAt = times;
+  for (const k of ['heard', 'words']) if (a[k] || b[k]) a[k] = [...new Set([...(a[k] ?? []), ...(b[k] ?? [])])].sort((x, y) => x - y);
+  for (const k of ['plan', 'recall']) if (b[k]) a[k] = Array.from({ length: Math.max(a[k]?.length ?? 0, b[k].length) }, (_, i) => (bNewer ? b[k][i] || a[k]?.[i] : a[k]?.[i] || b[k][i]) || (k === 'plan' ? null : ''));
+  for (const k of ['score', 'tries']) if (b[k] !== undefined) a[k] = Math.max(a[k] ?? 0, b[k]);
+  if (b.matched) a.matched = true;
+  for (const k of ['pos', 'shadowed', 'book', 'total']) if (b[k] !== undefined && (bNewer || a[k] === undefined)) a[k] = b[k];
+  a.at = Math.max(a.at ?? 0, b.at ?? 0);
 }
-// Coming back to a tab: pick up whatever was saved elsewhere, and redraw from it.
+function absorb(other) { // true when something here changed
+  const was = JSON.stringify(state);
+  for (const [d, theirs] of Object.entries(other.days)) { if (theirs && typeof theirs === 'object') joinDay(state.days[d] ??= { done: {} }, theirs); }
+  const seen = new Set(state.errors.map(e => e.at)); state.errors.push(...other.errors.filter(e => !seen.has(e.at))); state.errors.sort((x, y) => x.at - y.at);
+  if (other.speed && (other.speedAt ?? 0) >= (state.speedAt ?? 0)) { state.speed = other.speed; state.speedAt = other.speedAt ?? 0; }
+  return JSON.stringify(state) !== was;
+}
+// A day's time moves only when something in it really changed, so merely opening it on an old device wins nothing.
+let before = '';
+const content = () => { const { at, ...rest } = state.days[activeDay] ?? {}; return JSON.stringify(rest); };
+const keep = () => { try { lastSaved = JSON.stringify(state); localStorage.setItem(KEY, lastSaved); return true; } catch { return false; } };
+function save(gently = false) { // gently: the lecture's position, which need not reach the account at once
+  if (activeDay && state.days[activeDay] && content() !== before) state.days[activeDay].at = Date.now();
+  const disk = readDisk(); if (disk && disk.raw !== lastSaved) absorb(disk.v);
+  before = content();
+  if (!keep() && !HOSTED) toast('This browser is not saving your place. Use “Save and pause” to keep it.');
+  if (HOSTED) account.soon(gently ? 20000 : 400);
+}
+// Something arrived from another tab or device. Redraw, unless that would interrupt what is being done here.
+let stale = false, whenJoined = null;
+const busyHere = () => (audio && !audio.paused) || document.activeElement?.matches('textarea,input') || /quiz/.test(location.hash);
+function refresh() {
+  before = content(); whenJoined?.();
+  if (document.hidden || busyHere()) { stale = true; return; }
+  stale = false; route({ stay: true });
+}
 function catchUp() {
-  if (document.hidden || (audio && !audio.paused)) return;
-  const disk = readDisk();
-  if (disk && disk.raw !== lastSaved) { state = disk.v; lastSaved = disk.raw; route(); }
+  if (document.hidden) return void (HOSTED && account.soon(0));
+  const disk = readDisk(), changed = disk && disk.raw !== lastSaved && absorb(disk.v);
+  if (changed) keep();
+  if ((changed || stale) && !busyHere()) refresh();
 }
 document.addEventListener('visibilitychange', catchUp);
 addEventListener('pageshow', e => e.persisted && catchUp());
 addEventListener('focus', catchUp);
+addEventListener('pagehide', () => HOSTED && account.soon(0));
+addEventListener('online', () => HOSTED && account.soon(0));
+
+/* ---------- the reader's own account, in the copy hosted on Claude ---------- */
+// One private document per day, plus "log" for the error log and playback speed. Only what changed is written.
+const account = (() => {
+  const plain = v => v && typeof v === 'object' && !Array.isArray(v);
+  const same = (a, b) => a === b || (!!a && !!b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)
+    && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => same(a[k], b[k])));
+  const changes = (now, was) => { const out = {}; for (const k in now) if (!same(now[k], was[k])) { const c = plain(now[k]) && plain(was[k]) ? changes(now[k], was[k]) : now[k]; if (!plain(c) || Object.keys(c).length || !plain(was[k])) out[k] = c; } return out; };
+  const patch = (was, diff) => { const out = { ...was }; for (const k in diff) out[k] = plain(diff[k]) && plain(was[k]) ? patch(was[k], diff[k]) : diff[k]; return out; };
+  // An answer is stored as the text [choice, sure, right, time], where choice -1 is "I don't know".
+  function toDocs() {
+    const docs = {};
+    for (const [n, d] of Object.entries(state.days)) {
+      const o = { ...d }; if (!o.at) continue;
+      if (d.ans) o.ans = Object.fromEntries(Object.entries(d.ans).map(([id, a]) => [id, JSON.stringify([a.c ?? -1, a.s, a.r, a.t ?? 0])]));
+      if (d.plan) o.plan = d.plan.map(x => x ?? '');
+      docs[`day-${n}`] = JSON.parse(JSON.stringify(o));
+    }
+    if (state.errors.length || state.speedAt) docs.log = { errors: Object.fromEntries(state.errors.map(e => ['e' + e.at, JSON.stringify(e)])), ...(state.speedAt ? { speed: state.speed, speedAt: state.speedAt } : {}) };
+    return docs;
+  }
+  function fromDoc(id, data) {
+    const out = blank(), n = id.match(/^day-(\d+)$/)?.[1], d = JSON.parse(JSON.stringify(data));
+    if (id === 'log') { out.errors = Object.values(d.errors ?? {}).map(e => JSON.parse(e)); if (d.speed) { out.speed = d.speed; out.speedAt = d.speedAt; } return out; }
+    if (!n) return null;
+    if (d.ans) for (const k in d.ans) { const [c, s, r, t] = JSON.parse(d.ans[k]); d.ans[k] = { c: c === -1 ? null : c, s, r, t }; }
+    out.days[n] = { done: {}, ...d }; return out;
+  }
+  let col = null, known = false, busy = false, again = false, timer = 0, due = Infinity, fails = 0, word = 'wait', opened;
+  const seen = {}, first = new Promise(r => opened = r);
+  const WORDS = { wait: 'Not connected to your account yet. Your answers are kept on this device until it answers.', saving: 'Saving…', saved: 'Saved to your account', off: 'You are not signed in to Claude, so this is saved on this device only.', stuck: 'Saving to your account has stopped. Your answers are still kept on this device. Close this page and open it again.' };
+  const show = w => { if (w) word = w; $$('[data-saved]').forEach(el => { el.textContent = WORDS[word]; el.classList.toggle('bad', !/sav/.test(word)); }); };
+  function soon(ms) {
+    if (!known || word === 'stuck') return;
+    if (busy) { again = true; return; }
+    const at = Date.now() + ms; if (timer && at >= due) return;
+    clearTimeout(timer); due = at; timer = setTimeout(push, ms);
+  }
+  async function push() {
+    clearTimeout(timer); timer = 0; if (busy || !known) return;
+    busy = true; again = false;
+    try {
+      const docs = toDocs();
+      for (const id in docs) {
+        const was = seen[id], diff = was ? changes(docs[id], was) : docs[id];
+        if (was && !Object.keys(diff).length) continue;
+        show('saving');
+        try { await (was ? col.doc(id).update(diff) : col.doc(id).set(docs[id])); }
+        catch (e) { if (e?.code !== 'invalid_argument' || !was) throw e; await col.doc(id).set(docs[id]); } // it was removed meanwhile
+        seen[id] = was ? patch(was, diff) : docs[id];
+      }
+      fails = 0; show('saved');
+    } catch (e) {
+      console.error('Saving to the account failed', e?.code, e?.message);
+      if (['quota_exceeded', 'revoked', 'not_granted', 'capability_disabled', 'capability_removed'].includes(e?.code)) show('stuck');
+      else { show('wait'); again = false; busy = false; return soon(Math.min(30000, 1000 * 2 ** ++fails) + Math.random() * 500); }
+    } finally { busy = false; }
+    if (again) soon(400);
+  }
+  async function start() {
+    const late = setTimeout(() => { show('wait'); opened(); }, 10000);
+    try {
+      const [db, user] = await Promise.all([window.claude?.use('db'), window.claude?.use('user')]), id = await user?.id();
+      if (!db || !id) { show('off'); clearTimeout(late); return opened(); }
+      col = db.collection(`data/users/${id}`);
+      col.onSnapshot(snap => {
+        let changed = false;
+        for (const doc of snap.docs) try { const part = fromDoc(doc.id, doc.data()); if (part) changed = absorb(part) || changed; } catch (e) { console.error('Skipped a saved document', doc.id, e); }
+        if (changed) keep();
+        if (!snap.metadata.fromCache) { // only the account's own answer says what it holds
+          for (const k in seen) delete seen[k];
+          for (const doc of snap.docs) seen[doc.id] = JSON.parse(JSON.stringify(doc.data()));
+          const wasKnown = known; known = true; clearTimeout(late);
+          if (!wasKnown) { show('saved'); opened(); }
+          soon(wasKnown ? 1500 : 0);
+        }
+        if (changed && course) refresh();
+      }, e => { console.error('The account stopped answering', e?.code); clearTimeout(late); known = false; show('stuck'); opened(); });
+    } catch (e) { console.error(e); clearTimeout(late); show('off'); opened(); }
+  }
+  return { start, soon, show, first };
+})();
 
 /* A progress link carries everything in the address itself, so it opens in any browser or device. */
 const b64 = { to: u8 => btoa(Array.from(u8, c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), from: t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)) };
@@ -60,19 +181,6 @@ async function readProgress(text) { // a progress link, or the older plain backu
   const code = text.match(/#\/resume\/([zp][\w-]+)/)?.[1]; if (!code) return null;
   let u8 = b64.from(code.slice(1)); if (code[0] === 'z') u8 = await pipe(u8, new DecompressionStream('deflate'));
   const v = JSON.parse(new TextDecoder().decode(u8)); return validState(v) ? v : null;
-}
-// Bringing progress in never removes anything: finished parts and answers from both sides are kept.
-function mergeProgress(other) {
-  const disk = readDisk(); if (disk) state = disk.v;
-  for (const [d, theirs] of Object.entries(other.days)) {
-    const mine = state.days[d]; if (!mine) { state.days[d] = theirs; continue; }
-    const [newer, older] = (theirs.at ?? 0) > (mine.at ?? 0) ? [theirs, mine] : [mine, theirs], both = { ...older, ...newer };
-    for (const k of ['done', 'ans', 'open', 'skip']) if (older[k] || newer[k]) both[k] = { ...older[k], ...newer[k] };
-    if (older.heard || newer.heard) both.heard = [...new Set([...(older.heard ?? []), ...(newer.heard ?? [])])];
-    state.days[d] = both;
-  }
-  const seen = new Set(state.errors.map(e => e.at)); state.errors.push(...other.errors.filter(e => !seen.has(e.at)));
-  save(true);
 }
 const dayState = n => (state.days[n] ??= { done: {} });
 const isDone = (n, id) => !!state.days[n]?.done?.[id];
@@ -102,22 +210,42 @@ const nextTest = () => placementDays().find(n => !dayDone(n));
 function finish(n, id) {
   const first = !isDone(n, id);
   if (first) { dayState(n).done[id] = Date.now(); save(); }
-  if (dayDone(n)) location.hash = `#/day/${n}/complete`;
+  if (dayDone(n)) go(`#/day/${n}/complete`);
   else {
     const next = nextStep(n);
     if (first) toast(`${next.name} is open`);
-    location.hash = `#/day/${n}/${next.id}`;
+    go(`#/day/${n}/${next.id}`);
   }
 }
 
 /* ---------- small pieces ---------- */
+// A page on Claude may only use a plain #name, so there #/day/2/test is written #day-2-test.
+function go(path) { location.hash = HOSTED ? path.slice(2).replaceAll('/', '-') : path; }
+const here = () => HOSTED ? ['', ...location.hash.slice(1).split('-')] : location.hash.split('/');
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a'), to = a?.getAttribute('href') ?? '';
+  if (to === '#main') { e.preventDefault(); main.focus(); }
+  else if (HOSTED && to.startsWith('#/')) { e.preventDefault(); go(to); }
+  else if (HOSTED && a?.hasAttribute('download')) { e.preventDefault(); a.setAttribute('aria-busy', 'true'); fetch(to).then(r => r.blob()).then(b => saveFile(a.download, b)).catch(() => toast('The file did not load. Check your connection.')).finally(() => a.removeAttribute('aria-busy')); }
+});
+async function saveFile(filename, data) {
+  const files = await window.claude?.use('downloads');
+  if (!files) return toast('Files cannot be saved from this view.');
+  try { await files.save({ filename, data }); } catch (e) { if (e?.code !== 'declined') toast('The file could not be saved here.'); }
+}
 let toastTimer;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600); }
 async function copy(text, ok) {
   try { await navigator.clipboard.writeText(text); toast(ok); }
-  catch { prompt('Copy this text:', text); }
+  catch {
+    const box = document.createElement('dialog'); box.className = 'copybox';
+    box.innerHTML = '<p>Copying was blocked. Select the text and copy it yourself.</p><textarea readonly rows="8" aria-label="Text to copy"></textarea><button class="btn">Close</button>';
+    $('textarea', box).value = text; $('button', box).onclick = () => box.close(); box.onclose = () => box.remove();
+    document.body.append(box); box.showModal(); $('textarea', box).select();
+  }
 }
 function download(name, text) {
+  if (HOSTED) return void saveFile(name, text);
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -161,7 +289,7 @@ async function home() {
   if (paper) dayState(n).total = countItems(paper);
   const started = isStarted(n), answered = answeredIn(n), total = paper ? countItems(paper) : state.days[n]?.total, testDone = test ? answeredIn(test) : 0;
   const title = finished ? 'Your starting line is drawn' : k === 'lesson' ? day.title : course.week0[n - 1];
-  const lead = finished ? 'You have finished the placement. Send your results to Claude, and Week 1 will be built from exactly where you stand.'
+  const lead = finished ? `You have finished the placement. ${HOSTED ? 'Tell Claude you are done' : 'Send your results to Claude'}, and Week 1 will be built from exactly where you stand.`
     : k === 'lesson' ? day.sub : started ? (paper ? `You stopped at question ${answered + 1} of ${total}. Everything before it is saved.` : `${answered} of ${total} tasks are saved.`) : `${course.about[n]}${paper ? ` ${countItems(paper)} questions, from easy to very hard.` : ''}`;
   const cta = finished ? '<a class="btn lamp" href="#/level">See my level</a>'
     : `<a class="btn lamp" href="${dayLink(n)}">${k === 'lesson' ? (started ? `Continue: ${nextStep(n).name}` : `Begin Day ${n}`) : started ? (paper ? `Continue from question ${answered + 1}` : 'Continue') : 'Begin this part'}</a>${
@@ -181,27 +309,27 @@ async function home() {
     <ol class="parts">${placementDays().map(d => partRow(dayLink(d), course.week0[d - 1], isStarted(d) ? `Paused. ${answeredIn(d)}${state.days[d].total ? ` of ${state.days[d].total}` : ''} saved` : course.about[d], dayDone(d), dayOpen(d), isStarted(d) && 'Continue')).join('')}</ol></section>
   <section class="block wide"><h2>A lamp for every day</h2><p class="sub">Forty-nine weeks, seven days each. A missed day never puts out a lamp you have already lit.</p>
     <div class="year">${lampsOfTheYear()}<div class="row"><span><strong>${daysFinished()}</strong> of ${course.weeks * 7} lit</span><span><strong>${state.errors.length}</strong> in your error log</span></div></div></section>
-  <footer class="wrap foot">Your progress is saved in this browser only. Started somewhere else, or moving to another device? <a href="#/pause">Bring your progress across</a>.</footer>`;
-  $$('.door:not([disabled])').forEach(b => b.onclick = () => location.hash = dayLink(+b.dataset.day));
-  $$('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+  <footer class="wrap foot">${HOSTED ? `${savedLine}<p>Every device where you are signed in to Claude opens at your last question. Answered some on the GitHub site already? <a href="#/pause">Bring them here</a>.</p>` : `Your progress is saved in this browser only. Started somewhere else, or moving to another device? <a href="#/pause">Bring your progress across</a>.`}</footer>`;
+  $$('.door:not([disabled])').forEach(b => b.onclick = () => go(dayLink(+b.dataset.day)));
+  $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
 const partRow = (go, name, about, done, open, word) => `<li><button data-go="${go}" ${open ? '' : 'disabled'}>${arch(done ? 'done' : open ? 'now' : '')}<span><b>${esc(name)}</b><small>${esc(about)}</small></span><span class="state">${done ? 'Done' : open ? word || 'Open' : 'Locked'}</span></button></li>`;
 
 /* ---------- lesson shell ---------- */
 const VIEWS = {};
 async function lesson(n, id) {
-  if (!dayOpen(n)) return void (location.hash = '#/');
+  if (!dayOpen(n)) return void (go('#/'));
   if (kind(n) !== 'lesson') return placement(n);
-  if (id === 'complete') return dayDone(n) ? complete(n) : void (location.hash = '#/');
+  if (id === 'complete') return dayDone(n) ? complete(n) : void (go('#/'));
   const i = STEPS.findIndex(s => s.id === id);
-  if (i < 0 || !stepOpen(n, i)) return void (location.hash = `#/day/${n}/${(nextStep(n) ?? STEPS[0]).id}`);
+  if (i < 0 || !stepOpen(n, i)) return void (go(`#/day/${n}/${(nextStep(n) ?? STEPS[0]).id}`));
   const day = await loadDay(n);
   main.innerHTML = sky(doneCount(n), `${topbar}<div class="wrap head"><p class="where">Week ${Math.floor((n - 1) / 7)}, Day ${n}</p><h1>${esc(day.title)}</h1></div>`, 'strip') + `
     <nav class="steps" aria-label="Parts of today"><ol>${STEPS.map((s, k) => {
       const done = isDone(n, s.id), open = stepOpen(n, k);
       return `<li><button data-go="#/day/${n}/${s.id}" ${open ? '' : 'disabled'} ${s.id === id ? 'aria-current="step"' : ''}>${arch(done ? 'done' : open ? 'now' : '')}${s.name}</button></li>`;
     }).join('')}</ol></nav><div class="wrap part" id="part"></div>`;
-  $$('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+  $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   await VIEWS[id]($('#part'), day, n);
 }
 // The card at the end of a part. `ready` decides whether it is open.
@@ -239,7 +367,7 @@ VIEWS.lecture = async (el, day, n) => {
   setGate(n, 'lecture', ready(), waiting());
   if ($('#readit')) $('#readit').onclick = () => finish(n, 'lecture');
 
-  audio = new Audio(base + 'lecture.mp3'); audio.preload = 'metadata';
+  audio = new Audio(); audio.preload = 'metadata'; if (!HOSTED) audio.src = base + 'lecture.mp3';
   const a = audio, marks = $$('[data-t]', el), times = marks.map(m => +m.dataset.t);
   playerBox.hidden = false; document.body.classList.add('playing-room');
   playerBox.innerHTML = `<div class="wrap pl"><div class="btns"><button data-skip="-15" aria-label="Back 15 seconds">−15</button><button class="play" aria-label="Play">${ICON.play}</button><button data-skip="15" aria-label="Forward 15 seconds">+15</button></div>
@@ -247,13 +375,18 @@ VIEWS.lecture = async (el, day, n) => {
     <button class="speed" aria-label="Playback speed">1×</button></div>`;
   const play = $('.play', playerBox), bar = $('input', playerBox), now = $('.time span', playerBox), speed = $('.speed', playerBox);
   const speeds = [1, 1.25, 1.5, 1.75, 0.85];
-  const setSpeed = v => { a.defaultPlaybackRate = a.playbackRate = v; speed.textContent = v + '×'; state.speed = v; };
+  const setSpeed = v => { a.defaultPlaybackRate = a.playbackRate = v; speed.textContent = v + '×'; };
   setSpeed(state.speed ?? 1);
-  speed.onclick = () => { setSpeed(speeds[(speeds.indexOf(a.playbackRate) + 1) % speeds.length]); save(); };
+  speed.onclick = () => { setSpeed(speeds[(speeds.indexOf(a.playbackRate) + 1) % speeds.length]); state.speed = a.playbackRate; state.speedAt = Date.now(); save(); };
   const toggle = () => a.paused ? a.play().catch(() => toast('The audio could not start. Check your connection and try again.')) : a.pause();
   const jump = s => { a.currentTime = Math.max(0, Math.min(t.duration - .5, s)); };
   if (st.pos > 1 && st.pos < t.duration - 5) { a.addEventListener('loadedmetadata', () => jump(st.pos), { once: true }); bar.value = st.pos; now.textContent = clock(st.pos); }
   play.onclick = toggle;
+  if (HOSTED) { // fetched whole, so that jumping about works on every phone
+    play.disabled = true; now.textContent = 'Loading';
+    clip(base + 'lecture.mp3', p => { if (audio === a && play.disabled) now.textContent = `Loading ${p}%`; }).then(u => { a.src = u; }, () => { a.src = base + 'lecture.mp3'; })
+      .finally(() => { play.disabled = false; now.textContent = clock(st.pos > 1 ? st.pos : 0); setSpeed(state.speed ?? 1); });
+  }
   $$('[data-skip]', playerBox).forEach(b => b.onclick = () => jump(a.currentTime + +b.dataset.skip));
   bar.oninput = () => jump(+bar.value);
   marks.forEach(m => m.onclick = () => { jump(+m.dataset.t); if (a.paused) toggle(); });
@@ -273,10 +406,10 @@ VIEWS.lecture = async (el, day, n) => {
     if (a.paused || a.seeking) return;
     const was = ready(), before = heard.size; heard.add(Math.floor(s / HEARD_BUCKET));
     if (heard.size !== before) { if (!isDone(n, 'lecture')) setGate(n, 'lecture', ready(), waiting()); if (!was && ready()) toast('Arabic is ready to open'); }
-    if (Date.now() - savedAt > 4000) { savedAt = Date.now(); st.pos = s; st.heard = [...heard]; save(); }
+    if (Date.now() - savedAt > 4000) { savedAt = Date.now(); st.pos = s; st.heard = [...new Set([...(st.heard ?? []), ...heard])]; save(true); }
   };
   a.onseeked = () => { st.pos = a.currentTime; save(); };
-  a.onended = () => { st.pos = 0; st.heard = [...heard]; save(); };
+  a.onended = () => { st.pos = 0; st.heard = [...new Set([...(st.heard ?? []), ...heard])]; save(); };
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: day.title, artist: 'Bayyinah', album: `Day ${n}`, artwork: [{ src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] });
     const act = (k, f) => { try { navigator.mediaSession.setActionHandler(k, f); } catch { /* unsupported */ } };
@@ -287,11 +420,23 @@ VIEWS.lecture = async (el, day, n) => {
 
 /* ---------- 2. arabic ---------- */
 let reciter = null, reciterBtn = null;
+const clips = {};
+function clip(url, onProgress) { // a sound file as one local address, fetched once
+  return clips[url] ??= (async () => {
+    const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    const size = +r.headers.get('content-length') || 5.8e6, parts = []; let got = 0;
+    for (const rd = r.body.getReader();;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress?.(Math.min(99, Math.round(got / size * 100))); }
+    return clips[url].ready = URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));
+  })().catch(e => { delete clips[url]; throw e; });
+}
+const ayahFile = ref => { const [s, v] = ref.split(':'); return `${RECITER}${pad3(s)}${pad3(v)}.mp3`; };
+// Phones only start sound straight from a tap, so the hosted copy has each ayah ready beforehand.
+const readyClips = el => HOSTED && $$('[data-ref]', el).forEach(b => clip(ayahFile(b.dataset.ref)).catch(() => {}));
 function stopReciter() { reciter?.pause(); reciter = null; if (reciterBtn) { reciterBtn.classList.remove('on'); reciterBtn.textContent = reciterBtn.dataset.label; reciterBtn = null; } }
 function recite(btn, ref) {
   const same = reciterBtn === btn; stopReciter(); if (same) return;
-  const [s, v] = ref.split(':');
-  reciter = new Audio(`${RECITER}${pad3(s)}${pad3(v)}.mp3`); reciterBtn = btn;
+  const file = ayahFile(ref); if (HOSTED && !clips[file]) clip(file).catch(() => {});
+  reciter = new Audio(clips[file]?.ready ?? file); reciterBtn = btn;
   btn.dataset.label ??= btn.textContent; btn.classList.add('on'); btn.textContent = 'Stop';
   const mine = reciter, fail = () => { if (reciter === mine) { stopReciter(); toast('The recitation did not load. It needs an internet connection.'); } };
   mine.onended = () => { if (reciter === mine) stopReciter(); };
@@ -301,7 +446,7 @@ VIEWS.arabic = async (el, day, n) => {
   const st = dayState(n), A = day.arabic; st.words ??= [];
   const ready = () => isDone(n, 'arabic') || (st.words.length === A.words.length && st.matched && st.shadowed);
   const waiting = () => [st.words.length < A.words.length && 'open every word', !st.matched && 'finish the matching', !st.shadowed && 'recite Al-Fatihah along with the reciter'].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()) + '.';
-  const refresh = () => { save(); setGate(n, 'arabic', ready(), waiting()); };
+  const update = () => { save(); readyClips(el); setGate(n, 'arabic', ready(), waiting()); };
   const words = () => A.words.map((w, i) => `<div class="word"><button data-w="${i}" aria-expanded="${st.words.includes(i)}"><span class="ar" lang="ar">${w.ar}</span>${
     st.words.includes(i) ? `<span class="mean">${esc(w.en)}</span><br>${esc(w.tr)}` : '<span class="hint">Guess first, then tap</span>'}</button>${
     st.words.includes(i) ? `<div class="more"><p class="ar" lang="ar">${w.ayah}</p><p>${esc(w.mean)} <a href="https://quran.com/${w.ref.replace(':', '/')}" target="_blank" rel="noopener">${w.ref}</a></p><p class="note">${esc(w.note)}</p><button class="hear" data-ref="${w.ref}">Hear the full ayah</button></div>` : ''}</div>`).join('');
@@ -313,10 +458,10 @@ VIEWS.arabic = async (el, day, n) => {
     ${gate(n, 'arabic', false, '')}`;
   const drawWords = () => {
     $('.words', el).innerHTML = words();
-    $$('[data-w]', el).forEach(b => b.onclick = () => { const i = +b.dataset.w; if (!st.words.includes(i)) { st.words.push(i); stopReciter(); drawWords(); $(`[data-w="${i}"]`, el).focus({ preventScroll: true }); refresh(); } });
+    $$('[data-w]', el).forEach(b => b.onclick = () => { const i = +b.dataset.w; if (!st.words.includes(i)) { st.words.push(i); stopReciter(); drawWords(); $(`[data-w="${i}"]`, el).focus({ preventScroll: true }); update(); } });
     $$('[data-ref]', el).forEach(b => b.onclick = () => recite(b, b.dataset.ref));
   };
-  drawWords(); refresh();
+  drawWords(); update(); readyClips(el);
   let pick = null, left = A.words.length;
   $$('.match button', el).forEach(b => {
     if (st.matched) { b.classList.add('ok'); b.disabled = true; return; }
@@ -325,10 +470,10 @@ VIEWS.arabic = async (el, day, n) => {
       const other = pick; pick = null; other.classList.remove('pick');
       const good = other.dataset.i === b.dataset.i;
       [other, b].forEach(x => { x.classList.add(good ? 'ok' : 'bad'); if (good) x.disabled = true; else setTimeout(() => x.classList.remove('bad'), 400); });
-      if (good && --left === 0) { st.matched = true; toast('All five matched'); refresh(); }
+      if (good && --left === 0) { st.matched = true; toast('All five matched'); update(); }
     };
   });
-  $('#shadow').onchange = e => { st.shadowed = e.target.checked; refresh(); };
+  $('#shadow').onchange = e => { st.shadowed = e.target.checked; update(); };
 };
 
 /* ---------- 3. practice ---------- */
@@ -405,7 +550,7 @@ VIEWS.quiz = async (el, day, n) => {
 VIEWS.recall = async (el, day, n) => {
   const st = dayState(n), fields = [...day.recall, 'One question I still have', 'One link to something I already knew']; st.recall ??= [];
   const ready = () => fields.every((_, i) => (st.recall[i] ?? '').trim().length > 2);
-  el.innerHTML = `<h2>Recall</h2><p class="intro">Without looking back. Short and clumsy is fine: the effort is the point. Your words stay in this browser and go into your Notebook.</p>
+  el.innerHTML = `<h2>Recall</h2><p class="intro">Without looking back. Short and clumsy is fine: the effort is the point. ${HOSTED ? 'Your words are saved privately to your account and go into your Notebook.' : 'Your words stay in this browser and go into your Notebook.'}</p>
     ${fields.map((f, i) => `<label class="field">${esc(f)}<textarea data-f="${i}" rows="2">${esc(st.recall[i])}</textarea></label>`).join('')}${gate(n, 'recall', false, '')}`;
   const upd = () => setGate(n, 'recall', ready(), 'Write a few words in each box.');
   $$('textarea', el).forEach(t => t.oninput = () => { st.recall[+t.dataset.f] = t.value; save(); upd(); });
@@ -428,7 +573,7 @@ async function complete(n) {
 // Each answer is saved as { c: option picked (null = "I don't know"), s: 1 if sure, r: 0 to 1 how right }.
 const isArabic = t => /[\u0600-\u06ff]/.test(t);
 const hearBtn = (ref, label) => `<button class="hear" data-ref="${ref}">${label}</button>`;
-const wireHear = el => $$('[data-ref]', el).forEach(b => b.onclick = () => recite(b, b.dataset.ref));
+const wireHear = el => { readyClips(el); $$('[data-ref]', el).forEach(b => b.onclick = () => recite(b, b.dataset.ref)); };
 async function placement(n) {
   main.innerHTML = sky(dawn(n), `${topbar}<div class="wrap head"><p class="where">Placement, part ${placementDays().indexOf(n) + 1} of ${placementDays().length}</p><h1>${esc(course.week0[n - 1])}</h1></div>`, 'strip') + '<div class="wrap part" id="part"></div>';
   await (kind(n) === 'paper' ? paperView : openView)($('#part'), n);
@@ -436,18 +581,19 @@ async function placement(n) {
 async function paperView(el, n) {
   const paper = await loadPaper(n), st = dayState(n), ans = st.ans ??= {};
   const items = paper.topics.flatMap(t => t.items.map((q, i) => ({ q, t, i }))); st.total = items.length;
-  const next = () => items.findIndex(x => !(x.q.id in ans));
+  let reopened = -1; // an earlier question being answered again; its old answer stays until then
+  const next = () => reopened >= 0 ? reopened : items.findIndex(x => !(x.q.id in ans));
   if (isDone(n, 'paper')) return paperResult(el, n, paper);
   const intro = () => {
     el.innerHTML = `<h2>Before you start</h2><p class="intro">${items.length} questions in ${paper.topics.length} topics. Each topic climbs from easy to very hard, so meeting things you do not know is expected. That is what the test is looking for.</p>
-      <ul class="rules"><li><b>Do not look anything up.</b> A lucky answer only makes the course start too high.</li><li><b>Say “I don’t know” freely.</b> It is the most useful answer here.</li><li><b>Stop whenever you like.</b> Every answer is saved as you tap it. Come back in this same browser and you return to the same question.</li></ul>${browserNote()}
+      <ul class="rules"><li><b>Do not look anything up.</b> A lucky answer only makes the course start too high.</li><li><b>Say “I don’t know” freely.</b> It is the most useful answer here.</li><li><b>Stop whenever you like.</b> Every answer is saved as you tap it. ${HOSTED ? 'Open this page on any device' : 'Come back in this same browser'} and you return to the same question.</li></ul>${browserNote()}
       <p style="margin-top:26px"><button class="btn lamp" id="go">Start</button></p>`;
     $('#go').onclick = ask;
   };
   function ask() {
     stopReciter();
     const k = next();
-    if (k < 0) { st.done.paper = Date.now(); save(); return placement(n).then(() => scrollTo(0, 0)); }
+    if (k < 0) { (st.done ??= {}).paper = Date.now(); save(); return placement(n).then(() => scrollTo(0, 0)); }
     const { q, t, i } = items[k]; let choice = q.order ? [] : null;
     const opts = shuffle([...q.o.keys()]);
     el.innerHTML = `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${k}" aria-label="Progress"><i style="width:${k / items.length * 100}%"></i></div>
@@ -455,8 +601,8 @@ async function paperView(el, n) {
       <p class="q">${esc(q.q)}</p>${q.ar ? `<p class="ar show" lang="ar">${q.ar}</p>` : ''}${q.play ? `<p class="listen">${hearBtn(q.play, 'Play the ayah')}</p>` : ''}
       <div class="opts">${opts.map(o => `<button data-o="${o}" aria-pressed="false" ${isArabic(q.o[o]) ? 'class="ar" lang="ar"' : ''}>${q.order ? '<i class="num"></i>' : ''}${esc(q.o[o])}</button>`).join('')}</div>
       <div class="commit"><button class="btn" data-sure="1" disabled>I’m sure</button><button class="btn quiet" data-sure="0" disabled>I think so</button><button class="btn quiet" id="dunno">I don’t know</button></div>
-      <div class="under">${k ? '<button class="undo" id="undo">Change my last answer</button>' : ''}<a class="undo" href="#/pause/${n}">Save and pause</a></div>`;
-    wireHear(el);
+      <div class="under">${k ? '<button class="undo" id="undo">Change my last answer</button>' : ''}<a class="undo" href="#/pause/${n}">Save and pause</a></div>${savedLine}`;
+    wireHear(el); account.show();
     const full = () => q.order ? choice.length === q.o.length : choice !== null;
     $$('[data-o]', el).forEach(b => b.onclick = () => {
       const o = +b.dataset.o;
@@ -471,32 +617,34 @@ async function paperView(el, n) {
       let r = 0;
       if (c !== null && !q.order) r = c === 0 ? 1 : 0;
       if (c !== null && q.order) { let good = 0, all = 0; c.forEach((x, a) => c.slice(a + 1).forEach(y => { all++; if (x < y) good++; })); r = good === all ? 1 : Math.max(0, Math.round((good / all * 2 - 1) * 80) / 100); }
-      ans[q.id] = { c, s, r }; st.last = q.id; save(); ask(); scrollTo({ top: el.offsetTop - 8, behavior: 'instant' }); $('.q', el)?.focus?.();
+      ans[q.id] = { c, s, r, t: Date.now() }; reopened = -1; save(); ask(); scrollTo({ top: el.offsetTop - 8, behavior: 'instant' }); $('.q', el)?.focus?.();
     };
     $$('[data-sure]', el).forEach(b => b.onclick = () => record(choice, +b.dataset.sure));
     $('#dunno').onclick = () => record(null, 0);
-    if ($('#undo')) $('#undo').onclick = () => { delete ans[items[k - 1].q.id]; save(); ask(); };
+    if ($('#undo')) $('#undo').onclick = () => { reopened = k - 1; ask(); };
   }
   if (Object.keys(ans).length) { ask(); if (welcomed !== n) toast(`Welcome back. Question ${next() + 1}.`); } else intro();
   welcomed = n;
 }
 let welcomed = null;
+const savedLine = HOSTED ? '<p class="saved" data-saved role="status"></p>' : '';
 // Apps such as chat or mail open links in a small browser of their own, which keeps its own separate memory.
 const inApp = /; wv\)|FBAN|FBAV|Instagram/.test(navigator.userAgent) || (/iPhone|iPad|iPod/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent) && !navigator.standalone);
-const browserNote = () => !storageWorks ? '<p class="note bad"><b>This browser will not remember your answers.</b> Private mode may be on. Open the site in a normal window, or keep a progress link when you pause.</p>'
+const browserNote = () => HOSTED ? '' : !storageWorks ? '<p class="note bad"><b>This browser will not remember your answers.</b> Private mode may be on. Open the site in a normal window, or keep a progress link when you pause.</p>'
   : inApp ? '<p class="note bad"><b>You are inside another app’s browser.</b> Open this page in Safari or Chrome first, so you can find your place again.</p>' : '';
 async function pauseView(n) {
   const d = n && dayOpen(n) ? n : null, k = d && isStarted(d) ? answeredIn(d) : 0, any = course_days().some(x => isStarted(x) || dayDone(x));
   const total = d && kind(d) === 'paper' ? countItems(await loadPaper(d)) : null;
+  const bring = (title, text) => `<h3>${title}</h3><p class="intro">${text} Nothing already saved here is lost.</p>
+    <textarea id="in" aria-label="Progress link" placeholder="Paste your progress link"></textarea>
+    <p style="margin-top:12px"><button class="btn quiet" id="bring">Bring it in</button></p>`;
   main.innerHTML = sky(d ? dawn(d) : 1, `${topbar}<div class="wrap head"><h1 style="margin-top:26px">${k ? 'Paused' : 'Your progress'}</h1></div>`, 'strip') + `<div class="wrap part">
     ${k ? `<h2>${esc(course.week0[d - 1])}: ${k}${total ? ` of ${total}` : ''} saved</h2><p class="intro">Close this page whenever you like. ${total ? `When you return, you start at question ${k + 1}.` : 'When you return, everything you wrote is here.'}</p>
       <p style="margin-top:22px"><a class="btn lamp" href="${dayLink(d)}">Keep going now</a></p>` : ''}${browserNote()}
-    ${any ? `<h3>Keep a progress link</h3><p class="intro">Your answers live in this browser. Safari, a Home Screen icon and the browser inside another app each keep a separate memory. This link carries your place to any of them, or to another device. It includes what you have written, so keep it to yourself.</p>
+    ${HOSTED ? `${savedLine}<p class="intro" style="margin-top:10px">Open this page on any phone, tablet or computer where you are signed in to Claude, and you continue from here.</p>` : any ? `<h3>Keep a progress link</h3><p class="intro">Your answers live in this browser. Safari, a Home Screen icon and the browser inside another app each keep a separate memory. This link carries your place to any of them, or to another device. It includes what you have written, so keep it to yourself.</p>
       <div class="row" style="margin-top:16px">${navigator.share ? '<button class="btn quiet" id="share">Send it to myself</button>' : ''}<button class="btn quiet" id="copylink">Copy the link</button></div>` : ''}
-    <h3>Bring progress here</h3><p class="intro">Paste a progress link. Nothing already saved here is lost.</p>
-    <textarea id="in" aria-label="Progress link" placeholder="Paste your progress link"></textarea>
-    <p style="margin-top:12px"><button class="btn quiet" id="bring">Bring it in</button></p></div>`;
-  if (any) {
+    ${HOSTED ? bring('Bring answers from the GitHub site', 'There, tap “Save and pause”, then “Copy the link”, and paste it below. You only need to do this once.') : bring('Bring progress here', 'Paste a progress link.')}</div>`;
+  if (any && !HOSTED) {
     const link = await progressLink(); // ready before the tap, because sharing must start straight from it
     if ($('#share')) $('#share').onclick = () => navigator.share({ title: 'My Bayyinah progress', url: link }).catch(e => { if (e.name !== 'AbortError') copy(link, 'Link copied. Keep it somewhere safe.'); });
     $('#copylink').onclick = () => copy(link, 'Link copied. Keep it somewhere safe.');
@@ -506,7 +654,10 @@ async function pauseView(n) {
 async function bringIn(text) {
   let got = null; try { got = await readProgress(text); } catch { /* handled below */ }
   if (!got) { toast('That link is not complete. Copy the whole of it and try again.'); return false; }
-  mergeProgress(got); toast('Your progress is here'); location.hash = '#/'; return true;
+  const disk = readDisk(); if (disk) absorb(disk.v);
+  for (const d of Object.values(got.days)) d.at ??= 1;
+  absorb(got); before = content(); keep(); if (HOSTED) account.soon(0);
+  toast('Your progress is here'); go('#/'); return true;
 }
 const VERDICT = { known: 'Known', refresh: 'Refresh', fresh: 'New' };
 function judge(topic, ans) {
@@ -547,18 +698,19 @@ async function openView(el, n) {
       ${t.type === 'choice' ? `<div class="opts" style="margin-top:16px">${t.options.map(o => `<button data-pick="${esc(o)}" class="${A[t.id] === o ? 'pick' : ''}" aria-pressed="${A[t.id] === o}">${esc(o)}</button>`).join('')}</div>`
         : `<textarea rows="${t.rows}" aria-label="${esc(t.title)}">${esc(A[t.id])}</textarea>`}
       <label class="skipit"><input type="checkbox" ${skip[t.id] ? 'checked' : ''}> Skip this one</label></section>`).join('')}
-    <div class="gate" id="fin"></div>`;
+    <div class="gate" id="fin"></div>${savedLine}`;
   wireHear(el);
+  whenJoined = () => $$('.task', el).forEach(x => { const ta = $('textarea', x); if (ta && ta !== document.activeElement) ta.value = A[x.dataset.t] ?? ''; });
   const upd = () => {
     save(); const k = left(), g = $('#fin'); g.className = `gate ${k ? '' : 'open'}`;
     g.innerHTML = `<h3>${k ? `${k} still to do` : 'That is everything'}</h3><p>${k ? 'Answer or skip each one.' : 'Now see where you stand.'}</p><button class="btn ${k ? '' : 'lamp'}" ${k ? 'disabled' : ''}>Finish the placement</button>`;
-    $('button', g).onclick = () => { st.done.open = Date.now(); save(); location.hash = '#/level'; };
+    $('button', g).onclick = () => { st.done.open = Date.now(); save(); go('#/level'); };
   };
   $$('.task', el).forEach(x => {
     const id = x.dataset.t, ta = $('textarea', x);
-    if (ta) ta.oninput = () => { A[id] = ta.value; upd(); };
-    $$('[data-pick]', x).forEach(b => b.onclick = () => { A[id] = b.dataset.pick; $$('[data-pick]', x).forEach(y => { y.classList.toggle('pick', y === b); y.setAttribute('aria-pressed', y === b); }); upd(); });
-    $('.skipit input', x).onchange = e => { skip[id] = e.target.checked; upd(); };
+    if (ta) ta.oninput = () => { A[id] = ta.value; (st.openAt ??= {})[id] = Date.now(); upd(); };
+    $$('[data-pick]', x).forEach(b => b.onclick = () => { A[id] = b.dataset.pick; (st.openAt ??= {})[id] = Date.now(); $$('[data-pick]', x).forEach(y => { y.classList.toggle('pick', y === b); y.setAttribute('aria-pressed', y === b); }); upd(); });
+    $('.skipit input', x).onchange = e => { skip[id] = e.target.checked; (st.openAt ??= {})[id] = Date.now(); upd(); };
     const tm = $('[data-timer]', x);
     if (tm) tm.onclick = () => {
       const end = Date.now() + tm.dataset.timer * 60000; tm.disabled = true; tm.classList.add('on');
@@ -582,7 +734,7 @@ async function level() {
       + `\n\nWhen sure, right ${sureRight} of ${sure.length} times.\n\nIN MY OWN WORDS\n` + tasks.map(t => `[${t.title}] ${o.skip?.[t.id] ? '(skipped)' : o.open?.[t.id] ?? ''}`).join('\n');
   }
   main.innerHTML = sky(all ? 5 : Math.min(4, done.length), `${topbar}<div class="wrap head"><h1 style="margin-top:26px">My level</h1></div>`, 'strip') + `<div class="wrap part">
-    ${all ? `<div class="gate open"><h3>Send your results to Claude</h3><p>Paste them into your Claude chat. Week 1 will be written from them: what you know is skipped, and the lessons begin where it runs out.</p><button class="btn lamp" id="send">Copy my results</button></div>`
+    ${all ? `<div class="gate open"><h3>${HOSTED ? 'Tell Claude you have finished' : 'Send your results to Claude'}</h3><p>${HOSTED ? 'Your results are saved in your account, and Claude can read them from there when you ask it to. You can also copy them.' : 'Paste them into your Claude chat.'} Week 1 will be written from them: what you know is skipped, and the lessons begin where it runs out.</p><button class="btn lamp" id="send">Copy my results</button></div>`
       : `<p class="intro">${done.length ? `${done.length} of ${papers.length} papers done. ` : ''}${isStarted(nextTest()) ? `${esc(course.week0[nextTest() - 1])} is paused, with ${answeredIn(nextTest())} answers saved. ` : ''}Your level in a subject appears here when you finish its part.</p><p style="margin-top:20px"><a class="btn lamp" href="${dayLink(nextTest())}">${isStarted(nextTest()) || done.length ? 'Continue' : 'Begin'} the placement</a></p>`}
     ${sure.length ? `<p class="calib">When you said you were sure, you were right <b>${sureRight} of ${sure.length}</b> times.${sure.length - sureRight ? ' The others are your blind spots, and the course will visit them first.' : ''}</p>` : ''}
     ${done.length ? legend : ''}
@@ -597,30 +749,37 @@ async function notebook() {
     <h2>Error log</h2><p class="intro">The most useful page here. Come back to each one after 1, 3, 7 and 21 days.</p>
     ${state.errors.length ? state.errors.slice().reverse().map(e => `<div class="entry"><p><b>${esc(e.q)}</b></p><p class="l">Day ${esc(e.day)}. You said “${esc(e.mine)}”, ${esc(e.sure)}% sure.</p><p>Right answer: ${esc(e.right)}. ${esc(e.why)}</p></div>`).join('') : '<p class="entry l">Empty so far. Missed quiz questions will appear here.</p>'}
     <h3>Recall notes</h3>${notes.length ? notes.map(([n, d]) => `<div class="entry"><p><b>Day ${esc(n)}</b></p>${d.recall.filter(Boolean).map(r => `<p>${esc(r)}</p>`).join('')}</div>`).join('') : '<p class="entry l">Your notes from the Recall part will appear here.</p>'}
-    <h3>Move or back up your progress</h3><p class="intro">Progress lives in this browser. A progress link carries it anywhere.</p>
+    <h3>${HOSTED ? 'Your progress' : 'Move or back up your progress'}</h3>${HOSTED ? savedLine : '<p class="intro">Progress lives in this browser. A progress link carries it anywhere.</p>'}
     <p style="margin-top:16px"><a class="btn quiet" href="#/pause">Open the progress page</a></p></div>`;
 }
 
 /* ---------- routing ---------- */
 const cache = {};
-async function getJSON(u) { return cache[u] ??= await fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }); }
+async function getJSON(u) { return cache[u] ??= await fetch(u, { cache: HOSTED ? 'default' : 'no-cache', signal: AbortSignal.timeout?.(20000) }).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }); }
 const loadPaper = n => getJSON(`lessons/day-${pad3(n)}/paper.json`);
 const countItems = p => p.topics.reduce((c, t) => c + t.items.length, 0);
 const loadDay = n => getJSON(`lessons/day-${pad3(n)}/day.json`);
 let course;
-async function route() {
-  stopAudio();
+// One page is drawn at a time, so a slow one can never land on top of the page opened after it.
+let drawing = Promise.resolve();
+const route = opts => drawing = drawing.then(() => draw(opts));
+async function draw({ stay } = {}) {
+  stopAudio(); whenJoined = null;
   try {
+    if (HOSTED && !course) main.innerHTML = '<p class="boot">Finding your place…</p>';
+    if (HOSTED) await account.first;
     course ??= await getJSON('course.json');
-    const [, page, n, step] = location.hash.split('/');
-    activeDay = page === 'day' ? +n : null;
-    if (page === 'resume') { const whole = location.href; history.replaceState(null, '', location.pathname); if (await bringIn(whole)) return; return void await home(); }
+    const [, page, n, step] = here();
+    activeDay = page === 'day' ? +n : null; before = content();
+    if (page === 'resume' && !HOSTED) { const whole = location.href; history.replaceState(null, '', location.pathname); if (await bringIn(whole)) return; return void await home(); }
     if (page === 'day') await lesson(+n, step); else if (page === 'notebook') await notebook(); else if (page === 'level') await level(); else if (page === 'pause') await pauseView(+n || null); else await home();
+    account.show(); if (stay) return;
     scrollTo({ top: 0, behavior: 'instant' }); main.focus({ preventScroll: true });
   } catch (e) {
     console.error(e);
-    main.innerHTML = '<p class="boot">The lesson did not load. Check your connection.<br><br><button class="btn" onclick="location.reload()">Try again</button></p>';
+    main.innerHTML = '<p class="boot">The lesson did not load. Check your connection.<br><br><button class="btn">Try again</button></p>'; $('.btn').onclick = () => route();
   }
 }
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => route());
+if (HOSTED) account.start();
 route();

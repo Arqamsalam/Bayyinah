@@ -16,7 +16,7 @@ INDEX = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bayyinah</title>
+<title>Bayyinah course and placement</title>
 <meta name="claude:search" content="A daily course in Seerah, Arabic, Qur'an, hadith and clear thinking, with a placement test. Each part opens when the one before it is finished: an audio lecture with its words lighting up, Arabic words, practice, a quiz and written recall. Night-sky design with seven lattice doors that open to dawn. Also: online course, learning app, study tracker, placement exam.">
 <link rel="stylesheet" href="assets/app.css">
 </head>

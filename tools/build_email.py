@@ -11,7 +11,7 @@ passed in, never written here, because that page is private.
 
 checks that the last draft or email made in that chat holds exactly email.html.
 """
-import argparse, datetime, hashlib, html, json, pathlib, shutil, sys
+import argparse, datetime, hashlib, html, json, pathlib, shutil, sys, unicodedata
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
 long = lambda d: f'{d:%A}, {d:%B} {d.day}'
@@ -61,7 +61,8 @@ def check(out, chat):
         for x in c if isinstance(c, list) else []:
             if x.get('type') == 'tool_use' and x['name'] in ('mcp__Gmail__create_draft', 'mcp__Gmail__send_message') and 'htmlBody' in x['input']: last = x['input']
     if not last: sys.exit('no email found in that chat')
-    got, want = last['htmlBody'].strip().split('\n'), (out / 'email.html').read_text().strip().split('\n')
+    same = lambda t: unicodedata.normalize('NFC', t).strip().split('\n')   # one letter with its mark can be stored in two equal ways
+    got, want = same(last['htmlBody']), same((out / 'email.html').read_text())
     diff = [(i, g, w) for i, (g, w) in enumerate(zip(got, want), 1) if g != w]
     for i, g, w in diff[:5]: print(f'line {i}\n  got  {g[:300]}\n  want {w[:300]}')
     if diff or len(got) != len(want): sys.exit(f'not the same: {len(diff)} lines differ, {len(got)} lines for {len(want)}')

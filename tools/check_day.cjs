@@ -17,8 +17,10 @@ ok(date && Object.keys(C.dates).every(k => +k === 8 || C.dates[k] > C.dates[k - 
 ok(day.n === n && day.title === title, `title is the planned one: ${title}`);
 ok([...read('index.html').matchAll(/\?v=(\d+)/g)].every(m => +m[1] === C.app), 'index.html and course.json name the same version');
 const words = script.replace(/^(##.*|AR:.*)$/gm, '').replace(/^[AB]: /gm, '').split(/\s+/).filter(Boolean).length;
-ok(words >= 1000 && words <= 1650 && tr.duration > 400 && tr.duration < 800, `lecture: ${words} words, ${(tr.duration / 60).toFixed(1)} minutes`);
-ok(day.minutes.length === 5 && day.minutes.reduce((a, b) => a + b) <= 25, `minutes: ${day.minutes}`);
+ok(words >= 1000 && tr.duration > 400 && tr.duration <= 1830, `lecture: ${words} words, ${(tr.duration / 60).toFixed(1)} minutes, 30 at most`);
+if (n > 8 && tr.duration < 1320) console.log('NOTE it is under 22 minutes. Fine if the subject is done, but check that nothing was left thin.');
+const size = fs.statSync(D + L + 'lecture.mp3').size / 1e6; ok(size < 17, `audio fits in an email: ${size.toFixed(1)} MB`);
+ok(day.minutes.length === 5 && day.minutes.reduce((a, b) => a + b) <= 45 && Math.abs(day.minutes[0] - tr.duration / 60) < 1.5, `minutes: ${day.minutes}`);
 ok(day.quiz.length === 5 && day.quiz.every(q => q.o.length === 4 && new Set(q.o).size === 4 && q.o[q.a] && q.why), 'five questions, four options each, a reason for each');
 ok(!day.quiz.some(q => /\b(first|second|third|last) (one|option|answer)\b|all of the above/i.test(q.why + q.o.join(' '))), 'no question leans on the order of its options');
 ok(new Set(day.quiz.map(q => q.a)).size > 1, 'right answers sit in different places');
@@ -42,6 +44,9 @@ const seed = last => { const days = {}; for (let k = 2; k <= last; k++) { const 
     const link = s => U + (where === 'hosted' ? '#' + s.replaceAll('/', '-') : '#/' + s), open = async (id, sel) => { await p.click('#gate button'); await p.waitForSelector(sel); await wide(p, `${where} ${id}`); await shot(p, `${where}-${id}`); };
     await p.goto(link(`day/${n}/lecture`)); await p.waitForSelector('#mailed'); await wide(p, where + ' lecture'); await shot(p, where + '-lecture');
     ok((await p.innerText('.where')).includes(long(date)), where + ': the lesson carries its date');
+    await p.click('.chapters summary'); await wide(p, where + ' chapters'); await shot(p, where + '-chapters');
+    await p.waitForFunction(() => !document.querySelector('.play').disabled); const third = tr.turns.filter(t => t.h)[2]; await p.locator('.chapters button').nth(2).click();
+    ok(await p.waitForFunction(t => Math.abs(+document.querySelector('#player input').value - t) < 5, third.t, { timeout: 8000 }).catch(() => null), `${where}: a chapter jumps to its place`);
     await p.click('#mailed'); await p.waitForSelector('.words'); await wide(p, where + ' arabic');
     for (let i = 0; i < 5; i++) await p.click(`[data-w="${i}"]`);
     for (let i = 0; i < 5; i++) { await p.click(`[data-side=ar][data-i="${i}"]`); await p.click(`[data-side=en][data-i="${i}"]`); }

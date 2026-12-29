@@ -429,6 +429,7 @@ VIEWS.lecture = async (el, day, n) => {
   el.innerHTML = `<h2>Lecture</h2><p class="intro">${Math.round(t.duration / 60)} minutes, a teacher and a student. The words light up as they are spoken. Tap any sentence to jump to it.</p>
     ${dateOf(n) && !isDone(n, 'lecture') ? '<div class="mailed"><p><b>Heard it from your email?</b> Then go straight on to the Arabic, practice and quiz.</p><button class="btn lamp" id="mailed">I heard it in my email</button></div>' : ''}
     <div class="files"><a href="${base}lecture.txt" download="Day ${n} lecture.txt">Download the text</a><a href="${base}lecture.mp3" download="Day ${n} lecture.mp3">Download the audio</a></div>
+    <details class="week chapters"><summary>Chapters</summary><ol>${t.turns.filter(x => x.h && x.t != null).map(x => `<li><button data-at="${x.t}"><span>${clock(x.t)}</span>${esc(x.h)}</button></li>`).join('')}</ol></details>
     <div class="script">${t.turns.map(x => x.h ? `<h3>${esc(x.h)}</h3>`
       : x.ar ? `<div class="verse"><p class="ar" lang="ar"${x.t ? ` data-t="${x.t}"` : ''}>${x.ar}</p><a href="https://quran.com/${x.ref.replace(':', '/')}" target="_blank" rel="noopener">Qur’an ${x.ref}</a></div>`
       : `<div class="turn ${x.w}"><div class="who">${x.w === 'A' ? 'Teacher' : 'Student'}</div><p>${x.s.map(s => s.p ? `<span class="yours" data-t="${s.t}">Your turn: answer aloud</span>` : `<span class="say" data-t="${s.t}">${esc(s.x)}</span>`).join(' ')}</p></div>`).join('')}</div>
@@ -462,6 +463,7 @@ VIEWS.lecture = async (el, day, n) => {
   $$('[data-skip]', playerBox).forEach(b => b.onclick = () => jump(a.currentTime + +b.dataset.skip));
   bar.oninput = () => jump(+bar.value);
   marks.forEach(m => m.onclick = () => { jump(+m.dataset.t); if (a.paused) toggle(); });
+  $$('[data-at]', el).forEach(b => b.onclick = () => { jump(+b.dataset.at); if (a.paused) toggle(); });
 
   let lit = -1, savedAt = 0, userScrolled = 0;
   const scrolled = () => userScrolled = Date.now();
@@ -847,7 +849,7 @@ function courseView() {
   const dayRow = n => { const open = dayOpen(n), done = dayDone(n); return `<li><span class="n">${n}</span>${open ? `<a href="${dayLink(n)}">${esc(titleOf(n))}</a>` : `<span>${esc(titleOf(n))}</span>`}<small>${done ? 'Done' : open ? (isStarted(n) ? 'Started' : 'Open') : ''}</small>${dateOf(n) ? `<em>${longDate(dateOf(n))}</em>` : ''}</li>`; };
   const week = w => `<details class="week" ${w === now ? 'open' : ''}><summary>Week ${w}${w ? '' : ', the placement'}</summary><ol>${Array.from({ length: 7 }, (_, i) => dayRow(w * 7 + i + 1)).join('')}</ol></details>`;
   main.innerHTML = sky(2, `${topbar()}<div class="wrap head"><h1 style="margin-top:26px">My course</h1></div>`, 'strip') + `<div class="wrap part">
-    <h2>Built from your placement</h2><p class="intro">Forty-eight weeks, about 20 minutes a day. <a href="#/level">See the results behind it</a>.</p>
+    <h2>Built from your placement</h2><p class="intro">Forty-eight weeks. Up to 30 minutes of listening a day, and about 10 of doing. <a href="#/level">See the results behind it</a>.</p>
     <ul class="topics"><li><div class="tr"><b>Taught from the first step</b><span class="chip fresh">New</span></div><p>${list(P.new)}</p></li>
       <li><div class="tr"><b>Comes back in cards and quizzes</b><span class="chip refresh">Refresh</span></div><p>${list(P.back)}</p></li>
       <li><div class="tr"><b>Skipped, and used as a base</b><span class="chip known">Known</span></div><p>${list(P.skip)}</p></li></ul>

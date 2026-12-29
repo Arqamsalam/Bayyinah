@@ -5,7 +5,7 @@ One lesson a day. In the evening the lecture goes out by email for the next day,
 Words used here: **today** is the date in America/Chicago. **N** is `published` + 1 in `docs/course.json`. A lesson is **finished** when all five of its parts are in `done`, or when the reader says so in the chat.
 
 ## 1. Decide
-1. If a lesson dated tomorrow is already uploaded, tonight's upload is done. Search the mail for its first words, `"Day N | Week W D"`. Sent already: stop. Not sent: do step 5 only.
+1. If a lesson dated tomorrow is already uploaded, tonight's upload is done. Search the mail for `subject:"Daily Lecture" newer_than:3d` and look at the first words of each result for `Day N |` and its date. (Do not search for those words themselves: Gmail finds nothing when a search holds `|`.) Sent already: stop. Not sent: do step 5 only.
 2. Read the reader's saved days and error log.
 3. **Go on** if every lesson dated before today is finished. Today's own lesson may still be open: evenings are for studying.
 4. **Otherwise wait.** Upload nothing. On the first evening of a wait, send one short, kind email (same subject) that names the open lesson and links to it. On later evenings, send nothing. The next lesson takes the date after the evening it is sent, so the dates move by themselves.

@@ -117,7 +117,7 @@ def main():
     with tempfile.NamedTemporaryFile(suffix=".wav") as f:
         sf.write(f.name, np.concatenate(out), SR)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f.name, "-af", "loudnorm=I=-17:TP=-1.5:LRA=11",
-                        "-ar", "44100", "-ac", "1", "-b:a", "64k", os.path.join(d, "lecture.mp3")], check=True)
+                        "-ar", "24000", "-ac", "1", "-b:a", "48k", os.path.join(d, "lecture.mp3")], check=True)
     json.dump({"duration": round(pos, 2), "turns": turns}, open(os.path.join(d, "transcript.json"), "w", encoding="utf8"),
               ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(d, "lecture.txt"), "w", encoding="utf8") as f:

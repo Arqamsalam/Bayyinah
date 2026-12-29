@@ -20,7 +20,7 @@ Follow `course/plan.md`. The title is in `docs/course.json`. Read yesterday's `s
 - Near the end of week 12, write the titles for the next twelve weeks first.
 
 ## 4. Build, check, upload
-1. `WORK/v/bin/python tools/build_lesson.py day-NNN …` (about three minutes: run it in the background and write `day.json` meanwhile), then `tools/check_audio.py day-NNN WORK`.
+1. `WORK/v/bin/python tools/build_lesson.py day-NNN …` (five to six minutes for a 30-minute lecture: run it in the background and write `day.json` meanwhile), then `tools/check_audio.py day-NNN WORK`.
 2. In `docs/course.json`: raise `published`, add the day to `kinds`, and give it tomorrow's date in `dates`.
 3. `tools/build_claude.py OUT --sounds WORK/sounds`, then `node tools/check_day.cjs N OUT SHOTS`. Look at the screenshots. Everything must pass.
 4. Commit and push. Publish the new and changed files to the private copy. Wait until the public site serves the new `course.json`.
@@ -30,6 +30,11 @@ Follow `course/plan.md`. The title is in `docs/course.json`. Read yesterday's `s
 2. Make a Gmail **draft** with `email.html` as the HTML body, copied exactly, and both files attached. The subject is always `Daily Lecture`.
 3. `build_email.py day-NNN OUT --sent CHAT.jsonl` compares the draft with the file, letter by letter, Qur'an text included. If it differs, delete the draft and make it again.
 4. Send the draft.
+
+## Room
+An email carries about 7.5 MB of files. `build_email.py` makes a smaller copy of the audio when it needs to, and 30 minutes is the most that fits. If Gmail still refuses the size, do not send the lecture without its audio: follow the last section.
+
+On the site a 30-minute lecture is about 11 MB. When `docs/` passes 700 MB, tell the reader, and ask before removing `lecture.mp3` from the oldest lessons. Their words would stay, and the audio is also in the emails.
 
 ## If something goes wrong
 Never upload or send half a lesson. Try the failed step once more. If it still fails, put `docs/` back as it was and send one short email that says tonight's lecture is not ready and will come tomorrow evening.

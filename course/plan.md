@@ -1,6 +1,6 @@
 # The course after the placement
 
-Rebuilt from the placement results: what is known is skipped, lessons start where the knowledge runs out, and half-known things come back in cards and quizzes. About 20 minutes a day. The week-by-week titles are in `docs/course.json` (`titles`) and what the site shows about the plan is under `plan` there. This file holds the reasons and the writing rules.
+Rebuilt from the placement results: what is known is skipped, lessons start where the knowledge runs out, and half-known things come back in cards and quizzes. The lecture can be up to 30 minutes, and the parts on the site take about 10. The week-by-week titles are in `docs/course.json` (`titles`) and what the site shows about the plan is under `plan` there. This file holds the reasons and the writing rules.
 
 ## Seven days, seven subjects
 | Day | Subject | Level |
@@ -28,12 +28,14 @@ The evening routine that writes, uploads and emails each day is in `daily.md`.
 Refine weeks 13 onwards near the end of each part, from the error log and the questions the reader sends.
 
 ## Writing a day
-- A lecture of 8 to 11 minutes, 1,150 to 1,450 words, two voices. Open with a scene or a puzzle, then "three things today", then segments that each end with "Pause and answer".
+- A lecture of 25 to 30 minutes, about 3,400 to 4,000 words, two voices. Never over 30 minutes, and shorter when the subject is done: the length is there for depth, not for filling. Open with a scene or a puzzle, then "three things today", then five or six chapters of 4 to 6 minutes that each end with "Pause and answer". (Day 8 was written before this and is shorter.)
+- What the extra time is for: a second and harder example worked aloud, the story of who found this out and how, the strongest objection and its answer, the same idea met in another subject, and one place where the student gets it wrong in a sensible way and is put right.
+- For busy days, put everything the quiz needs in the first half, and say so at the middle: "If this is all the time you have, stop here. You are ready for the quiz." The second half goes deeper.
 - One picture per idea, kept all the way through (Day 8: the one-way street). Simplify the words, never the claim.
 - "Gather it up" asks three questions: two from today and one from an earlier day.
 - Practice is `sort`: short items, two or three labels, a reason after each tap. Mix in things from other subjects.
 - `back` holds three cards from the placement's blind spots or the error log. Bring each back after about 3, 7 and 21 days.
 - Quiz: five questions that apply the idea to new cases, with wrong answers that a careful person could choose. Options are shuffled, so never write "the first one".
 - Recall: two prompts, one of them a small task for the day.
-- `minutes` is an honest estimate for each of the five parts, about 20 in all.
+- `minutes` is an honest estimate for each of the five parts: up to 30 for the lecture, about 10 for the rest together.
 - Qur'an text comes from the package, never typed. Hadith carry collection and number. Name the scholar for each view, show both sides of a real difference, and give no rulings.

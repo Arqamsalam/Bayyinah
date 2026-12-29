@@ -17,9 +17,8 @@ ok(date && Object.keys(C.dates).every(k => +k === 8 || C.dates[k] > C.dates[k - 
 ok(day.n === n && day.title === title, `title is the planned one: ${title}`);
 ok([...read('index.html').matchAll(/\?v=(\d+)/g)].every(m => +m[1] === C.app), 'index.html and course.json name the same version');
 const words = script.replace(/^(##.*|AR:.*)$/gm, '').replace(/^[AB]: /gm, '').split(/\s+/).filter(Boolean).length;
-ok(words >= 1000 && tr.duration > 400 && tr.duration <= 1830, `lecture: ${words} words, ${(tr.duration / 60).toFixed(1)} minutes, 30 at most`);
+ok(words >= 1000 && tr.duration > 400 && tr.duration <= 1800, `lecture: ${words} words, ${(tr.duration / 60).toFixed(1)} minutes, 30 at most`);
 if (n > 8 && tr.duration < 1320) console.log('NOTE it is under 22 minutes. Fine if the subject is done, but check that nothing was left thin.');
-const size = fs.statSync(D + L + 'lecture.mp3').size / 1e6; ok(size < 17, `audio fits in an email: ${size.toFixed(1)} MB`);
 ok(day.minutes.length === 5 && day.minutes.reduce((a, b) => a + b) <= 45 && Math.abs(day.minutes[0] - tr.duration / 60) < 1.5, `minutes: ${day.minutes}`);
 ok(day.quiz.length === 5 && day.quiz.every(q => q.o.length === 4 && new Set(q.o).size === 4 && q.o[q.a] && q.why), 'five questions, four options each, a reason for each');
 ok(!day.quiz.some(q => /\b(first|second|third|last) (one|option|answer)\b|all of the above/i.test(q.why + q.o.join(' '))), 'no question leans on the order of its options');

@@ -1,6 +1,7 @@
 {
- "app": 8,
+ "app": 9,
  "published": 8,
+ "placed": true,
  "dates": {
   "8": "2026-12-29"
  },

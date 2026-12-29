@@ -4,7 +4,7 @@ A year-long daily course as a static website: lecture (text and audio), Arabic, 
 Each part opens when the one before it is finished. One lesson is uploaded each evening for the next day, and its lecture is sent by email at the same time. If the reader falls more than a day behind, the next one waits.
 
 - `docs/` is the whole site. GitHub Pages serves it as is; there is no build step.
-- `docs/course.json`: `published` is the number of days that are open, and `dates` gives the date of each lesson. Later dates are worked out by the page: one a day, never sooner than tomorrow.
+- `docs/course.json`: `published` is the number of days that are open, and `dates` gives the date of each lesson. `placed` says the placement is over, so no browser asks for it again. Later dates are worked out by the page: one a day, never sooner than tomorrow.
 - `course/daily.md` is the evening routine, step by step.
 - `docs/lessons/day-NNN/`: `script.txt` and `day.json` are written by hand; `lecture.mp3`, `lecture.txt` and `transcript.json` are generated.
 

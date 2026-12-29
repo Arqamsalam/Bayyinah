@@ -59,6 +59,13 @@ const seed = last => { const days = {}; for (let k = 2; k <= last; k++) { const 
     await p.goto(link('course')); await p.waitForSelector('.week[open]'); ok((await p.innerText('.week[open]')).includes(long(date)), where + ': the course page has the dates'); await wide(p, where + ' course'); await shot(p, where + '-course');
   }
   const U = 'http://localhost:8141/', eve = plus(date, -1) + 'T20:30:00-06:00', on = date + 'T09:00:00-06:00', late = plus(date, 2) + 'T09:00:00-06:00', sub = async p => (await p.innerText('.block h2')) + ' | ' + (await p.innerText('.block .sub'));
+  if (C.placed) {
+    const first = C.kinds.indexOf('lesson', 1) + 1, f = await page(U, { at: eve }), text = () => f.locator('#main, main').first().innerText();
+    ok((await f.innerText('h1')) === JSON.parse(read(`lessons/day-${String(first).padStart(3, '0')}/day.json`)).title && !/placement already|Take the placement/.test(await text()), `a browser with nothing saved opens at Day ${first}, and asks for no placement`);
+    await shot(f, 'fresh-home');
+    for (const h of ['level', 'day/3/test', 'day/7/test']) { await f.goto(U + '#/' + h); await f.waitForSelector('text=nothing to do here'); ok(!/undefined|NaN/.test(await text()), `fresh browser: ${h} explains itself`); }
+    await shot(f, 'fresh-level'); await f.goto(U + '#/pause'); await f.waitForSelector('#in'); ok(await f.locator('#copylink').count() === 0, 'fresh browser: no empty progress link'); await wide(f, 'fresh pause'); await shot(f, 'fresh-pause');
+  }
   const e = await page(U, { at: eve, state: seed(n - 1) }); ok((await e.innerText('h1')) === title && /^Tomorrow, in five/.test(await sub(e)), 'the evening before, it says Tomorrow');
   const o = await page(U, { at: on, state: seed(n - 1) }); ok(/^Today, in five/.test(await sub(o)) && (await o.innerText('.doorname >> nth=' + (n - 1) % 7)).includes(new Date(date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })), 'on the day, it says Today, and the door shows the date'); await wide(o, 'home'); await shot(o, 'home');
   const l = await page(U, { at: late, state: seed(n - 1) }); ok(/^Still open.*no new lecture is sent/.test(await sub(l)), 'two days later it is still open, and says so kindly');

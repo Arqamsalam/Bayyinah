@@ -234,7 +234,10 @@ const dayState = n => (state.days[n] ??= { done: {} });
 const isDone = (n, id) => !!state.days[n]?.done?.[id];
 const doneCount = n => STEPS.filter(s => isDone(n, s.id)).length;
 const kind = n => course.kinds[n - 1] ?? 'lesson';
-const dayDone = n => kind(n) === 'lesson' ? doneCount(n) === STEPS.length : isDone(n, kind(n));
+// `placed` in course.json says that the placement is over and the course is built from it. Then no browser asks for it
+// again, whether or not the answers are kept there. `mine` is what this browser really holds.
+const mine = n => kind(n) === 'lesson' ? doneCount(n) === STEPS.length : isDone(n, kind(n));
+const dayDone = n => mine(n) || kind(n) !== 'lesson' && !!course.placed;
 const dawn = n => { // 0 to 5: how far the sun has come up
   if (kind(n) === 'lesson') return doneCount(n);
   if (dayDone(n)) return 5;
@@ -244,7 +247,7 @@ const dayLink = n => kind(n) !== 'lesson' ? `#/day/${n}/test` : `#/day/${n}/${(n
 const stepOpen = (n, i) => i === 0 || isDone(n, STEPS[i - 1].id);
 const dayOpen = n => n >= 1 && n <= course.published && (n === 1 || kind(n) === 'paper' && kind(n - 1) === 'lesson' || dayDone(n - 1));
 const nextStep = n => STEPS.find(s => !isDone(n, s.id));
-const daysFinished = () => Object.keys(state.days).filter(n => dayDone(n)).length;
+const daysFinished = () => course_days().filter(dayDone).length;
 const answeredIn = n => kind(n) === 'open' ? new Set([...Object.keys(state.days[n]?.open ?? {}).filter(k => state.days[n].open[k]), ...Object.keys(state.days[n]?.skip ?? {}).filter(k => state.days[n].skip[k])]).size : Object.keys(state.days[n]?.ans ?? {}).length;
 const isStarted = n => !dayDone(n) && (kind(n) === 'lesson' ? doneCount(n) > 0 || state.days[n]?.pos > 1 : answeredIn(n) > 0);
 const course_days = () => Array.from({ length: course.published }, (_, i) => i + 1);
@@ -677,8 +680,11 @@ const hearBtn = (ref, label) => `<button class="hear" data-ref="${ref}">${label}
 const wireHear = el => { readyClips(el); $$('[data-ref]', el).forEach(b => b.onclick = () => recite(b, b.dataset.ref)); };
 async function placement(n) {
   main.innerHTML = sky(dawn(n), `${topbar()}<div class="wrap head"><p class="where">Placement, part ${placementDays().indexOf(n) + 1} of ${placementDays().length}</p><h1>${esc(titleOf(n))}</h1></div>`, 'strip') + '<div class="wrap part" id="part"></div>';
+  if (course.placed && !mine(n)) return void ($('#part').innerHTML = `<h2>This part is finished</h2>${elsewhere()}`);
   await (kind(n) === 'paper' ? paperView : openView)($('#part'), n);
 }
+const elsewhere = () => `<p class="intro">Your placement is done and the course is already built from it, so there is nothing to do here. ${HOSTED ? 'The answers are not in your account.' : 'The answers themselves stay in the browser where you gave them.'}</p>
+  <p style="margin-top:20px"><a class="btn lamp" href="#/">Go to today’s lesson</a></p><p style="margin-top:18px"><a href="#/pause">See them here too</a></p>`;
 async function paperView(el, n) {
   const paper = await loadPaper(n), st = dayState(n), ans = st.ans ??= {};
   const items = paper.topics.flatMap(t => t.items.map((q, i) => ({ q, t, i }))); st.total = items.length;
@@ -734,7 +740,7 @@ const inApp = /; wv\)|FBAN|FBAV|Instagram/.test(navigator.userAgent) || (/iPhone
 const browserNote = () => HOSTED ? '' : !storageWorks ? '<p class="note bad"><b>This browser will not remember your answers.</b> Private mode may be on. Open the site in a normal window, or keep a progress link when you pause.</p>'
   : inApp ? '<p class="note bad"><b>You are inside another app’s browser.</b> Open this page in Safari or Chrome first, so you can find your place again.</p>' : '';
 async function pauseView(n) {
-  const d = n && dayOpen(n) ? n : null, k = d && isStarted(d) ? answeredIn(d) : 0, any = course_days().some(x => isStarted(x) || dayDone(x));
+  const d = n && dayOpen(n) ? n : null, k = d && isStarted(d) ? answeredIn(d) : 0, any = course_days().some(x => isStarted(x) || mine(x));
   const total = d && kind(d) === 'paper' ? countItems(await loadPaper(d)) : null;
   const bring = (title, text) => `<h3>${title}</h3><p class="intro">${text} Nothing already saved here is lost.</p>
     <textarea id="in" aria-label="Progress link or results message" placeholder="Paste it here"></textarea>
@@ -744,7 +750,7 @@ async function pauseView(n) {
       <p style="margin-top:22px"><a class="btn lamp" href="${dayLink(d)}">Keep going now</a></p>` : ''}${browserNote()}
     ${HOSTED ? `${savedLine}<p class="intro" style="margin-top:10px">Open this page on any phone, tablet or computer where you are signed in to Claude, and you continue from here.</p>` : any ? `<h3>Keep a progress link</h3><p class="intro">Your answers live in this browser. Safari, a Home Screen icon and the browser inside another app each keep a separate memory. This link carries your place to any of them, or to another device. It includes what you have written, so keep it to yourself.</p>
       <div class="row" style="margin-top:16px">${navigator.share ? '<button class="btn quiet" id="share">Send it to myself</button>' : ''}<button class="btn quiet" id="copylink">Copy the link</button></div>` : ''}
-    ${HOSTED ? bring('Bring answers from the GitHub site', 'Paste a progress link from there, or the results message you copied for Claude. You only need to do this once.') : bring('Bring progress here', 'Paste a progress link, or the results message you copied for Claude.')}</div>`;
+    ${HOSTED ? bring('Bring answers from the GitHub site', 'Paste a progress link from there, or the results message you copied for Claude. You only need to do this once.') : bring('Bring progress here', 'Only needed if you did lessons in another browser. There, open Notebook, then the progress page, and tap “Copy the link”. Paste that link here. The results message you copied for Claude works too.')}</div>`;
   if (any && !HOSTED) {
     const link = await progressLink(); // ready before the tap, because sharing must start straight from it
     if ($('#share')) $('#share').onclick = () => navigator.share({ title: 'My Bayyinah progress', url: link }).catch(e => { if (e.name !== 'AbortError') copy(link, 'Link copied. Keep it somewhere safe.'); });
@@ -824,7 +830,7 @@ async function openView(el, n) {
 /* ---------- my level ---------- */
 async function level() {
   const papers = await Promise.all(placementDays().filter(n => kind(n) === 'paper').map(async n => ({ n, name: titleOf(n), paper: await loadPaper(n) })));
-  const done = papers.filter(p => dayDone(p.n)), all = !nextTest(), openDay = placementDays().find(n => kind(n) === 'open');
+  const done = papers.filter(p => mine(p.n)), all = placementDays().every(mine), openDay = placementDays().find(n => kind(n) === 'open');
   const got = done.flatMap(p => Object.values(state.days[p.n].ans)), sure = got.filter(a => a.s), sureRight = sure.filter(a => a.r === 1).length;
   let msg = '';
   if (all) {
@@ -835,7 +841,7 @@ async function level() {
       + `\n\nWhen sure, right ${sureRight} of ${sure.length} times.\n\nIN MY OWN WORDS\n` + tasks.map(t => `[${t.title}] ${o.skip?.[t.id] ? '(skipped)' : o.open?.[t.id] ?? ''}`).join('\n');
   }
   main.innerHTML = sky(all ? 5 : Math.min(4, done.length), `${topbar()}<div class="wrap head"><h1 style="margin-top:26px">My level</h1></div>`, 'strip') + `<div class="wrap part">
-    ${all && course.published > 7 ? `<div class="gate open"><h3>Your course is built from these results</h3><p>What you know is skipped, and the lessons begin where it runs out.</p><a class="btn lamp" href="#/course">See my course</a></div><p style="margin-top:14px"><button class="hear" id="send">Copy my results</button></p>` : all ? `<div class="gate open"><h3>${HOSTED ? 'Tell Claude you have finished' : 'Send your results to Claude'}</h3><p>${HOSTED ? 'Your results are saved in your account, and Claude can read them from there when you ask it to. You can also copy them.' : 'Paste them into your Claude chat.'} Week 1 will be written from them: what you know is skipped, and the lessons begin where it runs out.</p><button class="btn lamp" id="send">Copy my results</button></div>`
+    ${!all && course.placed ? elsewhere() : all && course.published > 7 ? `<div class="gate open"><h3>Your course is built from these results</h3><p>What you know is skipped, and the lessons begin where it runs out.</p><a class="btn lamp" href="#/course">See my course</a></div><p style="margin-top:14px"><button class="hear" id="send">Copy my results</button></p>` : all ? `<div class="gate open"><h3>${HOSTED ? 'Tell Claude you have finished' : 'Send your results to Claude'}</h3><p>${HOSTED ? 'Your results are saved in your account, and Claude can read them from there when you ask it to. You can also copy them.' : 'Paste them into your Claude chat.'} Week 1 will be written from them: what you know is skipped, and the lessons begin where it runs out.</p><button class="btn lamp" id="send">Copy my results</button></div>`
       : `<p class="intro">${done.length ? `${done.length} of ${papers.length} papers done. ` : ''}${isStarted(nextTest()) ? `${esc(titleOf(nextTest()))} is paused, with ${answeredIn(nextTest())} answers saved. ` : ''}Your level in a subject appears here when you finish its part.</p><p style="margin-top:20px"><a class="btn lamp" href="${dayLink(nextTest())}">${isStarted(nextTest()) || done.length ? 'Continue' : 'Begin'} the placement</a></p>`}
     ${sure.length ? `<p class="calib">When you said you were sure, you were right <b>${sureRight} of ${sure.length}</b> times.${sure.length - sureRight ? ' The others are your blind spots, and the course will visit them first.' : ''}</p>` : ''}
     ${done.length ? legend : ''}

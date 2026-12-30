@@ -1,0 +1,271 @@
+{
+ "n": 9,
+ "title": "What comes first",
+ "sub": "One vowel on al-birr shows that a word has moved. Then ask why the speaker put it first.",
+ "minutes": [
+  25,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words from today’s lecture. Look at what each word’s ending and position are doing.",
+  "words": [
+   {
+    "ar": "ٱلۡبِرَّ",
+    "tr": "al-birra",
+    "en": "righteousness, as predicate",
+    "ref": "2:177",
+    "ayah": "۞لَّيۡسَ ٱلۡبِرَّ أَن تُوَلُّواْ",
+    "mean": "Righteousness is not that you turn",
+    "note": "Manṣūb as the predicate of laysa, brought forward, in the reading of Ḥafṣ and Ḥamzah. The others read it marfūʿ, as the subject."
+   },
+   {
+    "ar": "ٱلۡبِرُّ",
+    "tr": "al-birru",
+    "en": "righteousness, as subject",
+    "ref": "2:189",
+    "ayah": "وَلَيۡسَ ٱلۡبِرُّ بِأَن تَأۡتُواْ",
+    "mean": "And righteousness is not that you come",
+    "note": "Marfūʿ for all the readers: the bāʾ on the second part marks that part as the predicate."
+   },
+   {
+    "ar": "ٱلۡعُلَمَـٰٓؤُاْۗ",
+    "tr": "al-ʿulamāʾu",
+    "en": "the people of knowledge",
+    "ref": "35:28",
+    "ayah": "إِنَّمَا يَخۡشَى ٱللَّهَ مِنۡ عِبَادِهِ ٱلۡعُلَمَـٰٓؤُاْۗ",
+    "mean": "Only those of His servants who have knowledge fear Allah",
+    "note": "The damma marks them as the ones fearing, though they come last. Innamā holds them back to the end."
+   },
+   {
+    "ar": "فِيهَا",
+    "tr": "fīhā",
+    "en": "in it, brought forward",
+    "ref": "37:47",
+    "ayah": "لَا فِيهَا غَوۡلٞ وَلَا هُمۡ عَنۡهَا يُنزَفُونَ",
+    "mean": "No harm is in it, and they are not made drunk by it",
+    "note": "Put first, al-Zamakhshari says, to set this drink apart from the drink of this world."
+   },
+   {
+    "ar": "إِيَّاكَ",
+    "tr": "iyyāka",
+    "en": "You (alone)",
+    "ref": "1:5",
+    "ayah": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+    "mean": "You we worship, and You we ask for help",
+    "note": "The object stands before its verb. Al-Zamakhshari reads restriction; Abū Ḥayyān reads attention and importance."
+   }
+  ],
+  "shadow": {
+   "surah": 1,
+   "name": "Al-Fatihah",
+   "note": "Listen for iyyāka at the front of both halves of ayah 5.",
+   "ayat": [
+    "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+    "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+    "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+    "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+    "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+    "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Job first, then reason",
+  "sets": [
+   {
+    "title": "Who is doing it?",
+    "intro": "Read the endings, not the order. Which job does the word in the question have?",
+    "labels": [
+     "Doer or subject",
+     "Done to, or predicate"
+    ],
+    "items": [
+     {
+      "t": "Who is rabbuhu here? (his Lord)",
+      "a": 0,
+      "why": "Damma: the Lord does the testing.",
+      "ar": "ٱبۡتَلَىٰٓ إِبۡرَٰهِـۧمَ رَبُّهُۥ"
+     },
+     {
+      "t": "And Ibrāhīma, in the same words?",
+      "a": 1,
+      "why": "Fatha: Ibrahim is tested, though he comes first.",
+      "ar": "ٱبۡتَلَىٰٓ إِبۡرَٰهِـۧمَ رَبُّهُۥ"
+     },
+     {
+      "t": "al-ʿulamāʾu, at the end",
+      "a": 0,
+      "why": "Damma: they are the ones who fear.",
+      "ar": "إِنَّمَا يَخۡشَى ٱللَّهَ مِنۡ عِبَادِهِ ٱلۡعُلَمَـٰٓؤُاْۗ"
+     },
+     {
+      "t": "al-birra in Ḥafṣ, right after laysa",
+      "a": 1,
+      "why": "Fatha: predicate of laysa, brought forward.",
+      "ar": "۞لَّيۡسَ ٱلۡبِرَّ أَن"
+     },
+     {
+      "t": "al-birra after lākinna",
+      "a": 0,
+      "why": "Lākinna puts a fatha on its subject. Same vowel, different job.",
+      "ar": "وَلَٰكِنَّ ٱلۡبِرَّ مَنۡ"
+     }
+    ]
+   },
+   {
+    "title": "Does it shut the door?",
+    "intro": "Is the claim a fair one, or too strong?",
+    "labels": [
+     "Fair",
+     "Too strong"
+    ],
+    "items": [
+     {
+      "t": "“A fronted word draws attention to it.”",
+      "a": 0,
+      "why": "Both Abū Ḥayyān and those who read restriction accept this much."
+     },
+     {
+      "t": "“A fronted object, by grammar alone, always means only.”",
+      "a": 1,
+      "why": "Abū Ḥayyān and Ibn al-Ḥājib dispute exactly this. The setting has to help."
+     },
+     {
+      "t": "“In the Ṣāffāt ayah, putting fīhā first sets this drink apart.”",
+      "a": 0,
+      "why": "That is al-Zamakhshari’s explanation."
+     },
+     {
+      "t": "“If a rule says IF rain THEN wet, a wet street proves rain.”",
+      "a": 1,
+      "why": "Day 8: that is backwards without the NOT."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "What tells you a word’s job when it has moved?",
+    "Its ending, together with the word that governs it."
+   ],
+   [
+    "In Ḥafṣ, why al-birra with a fatha in 2:177?",
+    "It is the predicate of laysa, brought forward; the subject is “that you turn your faces”."
+   ],
+   [
+    "Why does 2:189 have al-birru with a damma for all readers?",
+    "The bāʾ on the second part makes that part the predicate, so al-birr is the subject."
+   ],
+   [
+    "Sibawayh, as al-Jurjani quotes him: what do they put first?",
+    "What they most need to make clear, and care about more."
+   ],
+   [
+    "Why not “in it” first in 2:2, according to al-Zamakhshari?",
+    "It would suggest that some other book has the doubt, which is not the point."
+   ]
+  ],
+  "back": [
+   [
+    "“Two men came.” Why rajulāni and not rajulayni?",
+    "The doer is marfūʿ, and a dual shows that with an alif."
+   ],
+   [
+    "In wa-shtaʿala r-raʾsu shayban, what job does shayban do?",
+    "Tamyīz. “The head blazed with greyness”, spreading the fire over the whole head (19:4)."
+   ],
+   [
+    "“The teacher did not come because his son was ill.” Who was ill?",
+    "The teacher’s son: ابنه means “his son”."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "In a sentence of laysa, you find the fatha on the first noun after it. What is the best reading?",
+   "o": [
+    "The noun is the subject, with an unusual vowel",
+    "The sentence has two subjects",
+    "The noun is an object of laysa",
+    "The noun is the predicate, brought forward"
+   ],
+   "a": 3,
+   "why": "Laysa gives its predicate the fatha, so a noun with fatha has moved forward from the predicate’s seat."
+  },
+  {
+   "q": "“A rebel troubled the roads. Zayd killed him.” Which order suits people waiting for the news?",
+   "o": [
+    "Killed Zayd the rebel, because the doer must lead",
+    "Either, since order never matters in Arabic",
+    "Killed the rebel, Zayd, because the victim is what they wait for",
+    "Neither, since fronting always means only"
+   ],
+   "a": 2,
+   "why": "Al-Jurjani’s point: put first what the listener most needs to hear."
+  },
+  {
+   "q": "Why is al-birra after lākinna manṣūb?",
+   "o": [
+    "It is the predicate brought forward, as after laysa",
+    "It is praised, like al-ṣābirīna",
+    "It is the subject of lākinna, which takes a fatha",
+    "It is an object of a hidden verb"
+   ],
+   "a": 2,
+   "why": "Same vowel, different governor: lākinna puts a fatha on its subject."
+  },
+  {
+   "q": "Someone says: “The object was fronted, so this proves nothing else is included.” What is the careful reply?",
+   "o": [
+    "Fronting never suggests restriction",
+    "Fronting often suggests it, but the context has to confirm it",
+    "Fronting is only a matter of rhyme",
+    "Only poetry may front objects"
+   ],
+   "a": 1,
+   "why": "Scholars differ on whether grammar alone restricts. A strong signal is not a proof by itself."
+  },
+  {
+   "q": "Why is Ibrāhīma placed before rabbuhu in 2:124?",
+   "o": [
+    "Because the object always comes first",
+    "So that “his” has someone already named to point back to, and the story is about him",
+    "Because the damma cannot follow a verb",
+    "Because Arabic never puts the doer second"
+   ],
+   "a": 1,
+   "why": "The pronoun likes its owner on stage first, and Ibrahim is the one we are waiting to hear about."
+  }
+ ],
+ "recall": [
+  "How I find a moved word’s job, in my own words",
+  "One ayah I know where a word left its usual seat, and why I think it did"
+ ],
+ "sources": [
+  [
+   "Qur’an 2:177, al-Qurtubi on the two readings (Arabic)",
+   "https://quran.ksu.edu.sa/tafseer/qortobi/sura2-aya177.html"
+  ],
+  [
+   "Al-Zamakhshari on 2:2 and 37:47 (Arabic)",
+   "https://tafsir.app/kashaf/2/2"
+  ],
+  [
+   "Al-Jurjani, Dalāʾil al-Iʿjāz, on fronting (Arabic)",
+   "https://ar.wikisource.org/wiki/%D8%AF%D9%84%D8%A7%D8%A6%D9%84_%D8%A7%D9%84%D8%A5%D8%B9%D8%AC%D8%A7%D8%B2_-_%D8%A7%D9%84%D8%AC%D8%B2%D8%A1_%D8%A7%D9%84%D8%A3%D9%88%D9%84"
+  ],
+  [
+   "Abu Hayyan, al-Baḥr al-Muḥīṭ, on 1:5 (Arabic)",
+   "https://quran-tafsir.net/hayyan/sura1-aya5.html"
+  ],
+  [
+   "Ibn Ashur on 1:5 (Arabic)",
+   "https://quran-tafsir.net/ashour/sura1-aya5.html"
+  ]
+ ]
+}

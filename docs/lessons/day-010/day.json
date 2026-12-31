@@ -1,0 +1,277 @@
+{
+ "n": 10,
+ "title": "The hidden nūn",
+ "sub": "A nūn with no vowel looks at the next letter, then chooses one of four paths.",
+ "minutes": [
+  25,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words from today’s lecture. Say each in its phrase, and listen for the nūn.",
+  "words": [
+   {
+    "ar": "مِّن",
+    "tr": "min jūʿin",
+    "en": "from hunger",
+    "ref": "106:4",
+    "ayah": "ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ",
+    "mean": "Who fed them against hunger",
+    "note": "Nūn before jīm: hidden, with a hum of about two counts. The min before khawf, later in the ayah, is clear."
+   },
+   {
+    "ar": "شَرِّ",
+    "tr": "sharri",
+    "en": "the evil of",
+    "ref": "113:2",
+    "ayah": "مِن شَرِّ مَا خَلَقَ",
+    "mean": "From the evil of what He created",
+    "note": "The nūn of min, just before this word, is hidden before the shīn: the tongue goes to the shīn’s place and hums there."
+   },
+   {
+    "ar": "نَارٗا",
+    "tr": "nāran",
+    "en": "a fire",
+    "ref": "111:3",
+    "ayah": "سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ",
+    "mean": "He will enter a fire of blazing flame",
+    "note": "The tanween is a nūn you hear and do not see. Before dhāl it is hidden."
+   },
+   {
+    "ar": "لَيُنۢبَذَنَّ",
+    "tr": "la-yunbadhanna",
+    "en": "he will surely be thrown",
+    "ref": "104:4",
+    "ayah": "كَلَّاۖ لَيُنۢبَذَنَّ فِي ٱلۡحُطَمَةِ",
+    "mean": "No! He will surely be thrown into the Crusher",
+    "note": "Nūn before bāʾ turns into mīm with a hum: iqlāb."
+   },
+   {
+    "ar": "كُفُوًا",
+    "tr": "kufuwan",
+    "en": "an equal",
+    "ref": "112:4",
+    "ayah": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",
+    "mean": "And there is none equal to Him",
+    "note": "The tanween is said clearly, because a hamzah, a throat letter, follows."
+   }
+  ],
+  "shadow": {
+   "surah": 113,
+   "name": "Al-Falaq",
+   "note": "Hum two counts on every hidden nūn. Compare ghāsiqin idhā: that tanween is clear.",
+   "ayat": [
+    "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+    "مِن شَرِّ مَا خَلَقَ",
+    "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+    "وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ",
+    "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Which door?",
+  "sets": [
+   {
+    "title": "Choose the path",
+    "intro": "Look at the letter after the nūn or tanween.",
+    "labels": [
+     "Clear",
+     "Merge",
+     "Mīm",
+     "Hide"
+    ],
+    "items": [
+     {
+      "t": "The first min in this phrase",
+      "a": 3,
+      "why": "Jīm follows: one of the fifteen.",
+      "ar": "مِّن جُوعٖ"
+     },
+     {
+      "t": "The second min, later in the same ayah",
+      "a": 0,
+      "why": "Khāʾ is a throat letter.",
+      "ar": "مِّنۡ خَوۡفِۭ"
+     },
+     {
+      "t": "yakun, before lahū",
+      "a": 1,
+      "why": "Lām: merged, with no hum.",
+      "ar": "يَكُن لَّهُۥ"
+     },
+     {
+      "t": "layunbadhanna",
+      "a": 2,
+      "why": "Bāʾ follows the nūn.",
+      "ar": "لَيُنۢبَذَنَّ"
+     },
+     {
+      "t": "man thaqulat",
+      "a": 3,
+      "why": "Thāʾ is one of the fifteen.",
+      "ar": "مَن ثَقُلَتۡ"
+     },
+     {
+      "t": "faman yaʿmal",
+      "a": 1,
+      "why": "Yāʾ in the next word: merged, with a hum.",
+      "ar": "فَمَن يَعۡمَلۡ"
+     }
+    ]
+   },
+   {
+    "title": "Does it break the rule?",
+    "intro": "The rule: IF a throat letter follows, the nūn is said clearly. Which case is worth checking?",
+    "labels": [
+     "Check it",
+     "No need"
+    ],
+    "items": [
+     {
+      "t": "A nūn with a throat letter after it",
+      "a": 0,
+      "why": "It would break the rule if it were not clear."
+     },
+     {
+      "t": "A nūn you heard hummed, not clear",
+      "a": 0,
+      "why": "It would break the rule if a throat letter followed: the NOT of the second part."
+     },
+     {
+      "t": "A nūn you heard said clearly",
+      "a": 1,
+      "why": "Clear for any reason does not break a rule that only says what throat letters do."
+     },
+     {
+      "t": "A nūn with a jīm after it",
+      "a": 1,
+      "why": "The rule says nothing about jīm."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "Which two things follow these four rules?",
+    "A nūn with sukūn, and tanween."
+   ],
+   [
+    "Where does the tongue go in a hidden nūn?",
+    "To the place of the next letter, while the hum goes through the nose."
+   ],
+   [
+    "Why is dunyā not merged?",
+    "The nūn and yāʾ are inside one word, so the nūn stays clear."
+   ],
+   [
+    "Name the deepest and the lightest hiding.",
+    "Deepest before ṭāʾ, dāl and tāʾ; lightest before qāf and kāf."
+   ],
+   [
+    "Why is man rāq (75:27) not merged in Ḥafṣ?",
+    "There is a saktah, a short silence without breath, between the words, in the common way of reading Ḥafṣ."
+   ]
+  ],
+  "back": [
+   [
+    "“If someone drives, they hold a licence.” You may check two people. Which two?",
+    "The one driving, and the one with no licence. Only a driver without a licence breaks the rule."
+   ],
+   [
+    "A disease affects 1 in 100. A test catches 90% and wrongly flags 9% of the healthy. A positive result means what chance?",
+    "About 9%. Of 1,000 people, 9 true positives and about 89 false ones."
+   ],
+   [
+    "How does a ḥasan hadith differ from a ṣaḥīḥ one?",
+    "Its narrators are a little less precise. It is still accepted as evidence."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "A reciter comes to a tanween followed by ʿayn. What should happen?",
+   "o": [
+    "It is hidden with a hum",
+    "The nūn sound is said clearly",
+    "It turns into mīm",
+    "It merges into the ʿayn"
+   ],
+   "why": "ʿAyn is one of the six throat letters.",
+   "a": 1
+  },
+  {
+   "q": "Someone says qinwān as qiwwān, merging the nūn into the wāw. What is wrong?",
+   "o": [
+    "Wāw is a throat letter",
+    "Wāw always turns nūn into mīm",
+    "Nothing, this is correct for Ḥafṣ",
+    "Merging does not happen inside one word"
+   ],
+   "why": "Inside one word the nūn stays clear: dunyā, bunyān, qinwān, ṣinwān.",
+   "a": 3
+  },
+  {
+   "q": "Before which of these is the hidden nūn closest to merging?",
+   "o": [
+    "Dāl",
+    "Qāf",
+    "Kāf",
+    "Fāʾ"
+   ],
+   "why": "Dāl is made where the nūn is made, so the hiding is deepest. Qāf and kāf are the lightest.",
+   "a": 0
+  },
+  {
+   "q": "You pinch your nose during the hum of min sharri and nothing changes. What does that suggest?",
+   "o": [
+    "The hum is right, because it comes from the throat",
+    "The shīn has no sound",
+    "There was no real hum through the nose",
+    "The nūn has turned into mīm"
+   ],
+   "why": "Ghunnah leaves through the nose, so closing it should stop or spoil the sound.",
+   "a": 2
+  },
+  {
+   "q": "A friend says min khawf with a clear hum on the nūn. What is the careful first response?",
+   "o": [
+    "Tell them it is a clear error",
+    "Ask which reading they learned: Abū Jaʿfar hides the nūn before khāʾ",
+    "Tell them all readings say it clearly",
+    "Say the meaning has changed"
+   ],
+   "why": "In Ḥafṣ the nūn is clear there, but another established reading hides it. Ask before correcting.",
+   "a": 1
+  }
+ ],
+ "recall": [
+  "The four paths of a silent nūn, in my own words",
+  "One min from my prayer, the letter after it, and its path"
+ ],
+ "sources": [
+  [
+   "Tuḥfat al-Aṭfāl, the text (Arabic)",
+   "https://www.alukah.net/sharia/0/57837/"
+  ],
+  [
+   "The date and line count of Tuḥfat al-Aṭfāl (Arabic)",
+   "https://www.alukah.net/sharia/0/94819/"
+  ],
+  [
+   "Levels of ikhfāʾ (Arabic)",
+   "https://www.alukah.net/sharia/0/76607/"
+  ],
+  [
+   "Clear and hidden errors, and the views on them (Arabic)",
+   "https://www.islamweb.net/ar/library/content/231/9/"
+  ],
+  [
+   "Abū Jaʿfar and the nūn before khāʾ and ghayn (Arabic)",
+   "https://archives.ju.edu.jo/index.php/law/article/download/1368/6337/2750"
+  ]
+ ]
+}

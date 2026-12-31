@@ -18,12 +18,12 @@ PAUSE = 5.0
 # Spellings the English voice reads correctly. Only the audio uses these.
 SAY = {"Qur'an": "Kur-aan", "Seerah": "Seera", "Bukhari": "Bookhaaree", "Jibreel": "Jibreel",
        "Al-Israa": "al Israa", "Surah": "Soora", "Allah": "Allaah", "hadith": "hadeeth", "Hadith": "Hadeeth",
-       "LAW": "lau", "laysa": "lay-sa", "Laysa": "Lay-sa", "Zayd": "Zaid", "Hanafi": "Hanafee", "Roediger": "Roadigger", "Karpicke": "Karpicky", "Ameen": "Ah-meen"}
+       "LAW": "lau", "nun": "noon", "Nun": "Noon", "lam": "laam", "Lam": "Laam", "ya": "yaa", "Ya": "Yaa", "ba": "baa", "Ba": "Baa", "ikhfa": "ikh-faa", "izhar": "iz-haar", "Izhar": "Iz-haar", "idgham": "id-ghaam", "Idgham": "Id-ghaam", "iqlab": "iq-laab", "ghunnah": "ghoonna", "laysa": "lay-sa", "Laysa": "Lay-sa", "Zayd": "Zaid", "Hanafi": "Hanafee", "Roediger": "Roadigger", "Karpicke": "Karpicky", "Ameen": "Ah-meen"}
 
 # Names no spelling gets right, given as sounds instead. MARK is a made-up word that holds the place.
 MARK = "zorb"
 SOUND = {"IDHA": "ˈɪðaː", "Al-Anbiyaa": "alambijˈaː", "Al-Hujurat": "alhʊdʒʊɹˈaːt", "Al-Ghazali": "alɡazˈaːli",
-         "Al-Zamakhshari": "azzamaxʃˈaɹi", "Al-Qurtubi": "alqˈʊɹtʊbi", "Al-Jurjani": "aldʒʊrdʒˈaːni", "Sibawayh": "siːbawˈajh", "Hayyan": "hajjˈaːn", "Al-Jassas": "aldʒasˈaːs", "Musa": "mˈuːsaː"}
+         "Al-Zamakhshari": "azzamaxʃˈaɹi", "Al-Qurtubi": "alqˈʊɹtʊbi", "Al-Jurjani": "aldʒʊrdʒˈaːni", "Sibawayh": "siːbawˈajh", "Al-Jamzuri": "aldʒamzˈuːɹi", "dhal": "ðˈaːl", "Hayyan": "hajjˈaːn", "Al-Jassas": "aldʒasˈaːs", "Musa": "mˈuːsaː"}
 RECITER = "https://everyayah.com/data/Husary_128kbps/"
 
 def spoken(t):

@@ -65,6 +65,12 @@ def recitation(ref, keep):
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32)
 
+def plain_arabic(x):
+    """Vowel signs a listening app can read: the same steps as plainArabic in app.js."""
+    x = re.sub("([\u064e-\u0650])[\u06e2\u06ed]", lambda m: chr(ord(m[1]) - 3), x.replace("\u0652", ""))
+    x = x.translate({0x657: 0x64b, 0x65e: 0x64c, 0x656: 0x64d, 0x6e1: 0x652})
+    return " ".join(re.sub("[\u06d6-\u06ed\u0640]", "", x).split())
+
 def write(d, transcript):
     """transcript.json for the page, lecture.txt for a listening app. One voice needs no labels."""
     turns = transcript["turns"]; two = any(t.get("w") == "B" for t in turns)
@@ -72,7 +78,7 @@ def write(d, transcript):
     with open(os.path.join(d, "lecture.txt"), "w", encoding="utf8") as f:
         for t in turns:
             if "h" in t: f.write(t["h"] + ".\n\n")
-            elif "ar" in t: f.write(t["ar"] + "\n\n")
+            elif "ar" in t: f.write(plain_arabic(t["ar"]) + "\n\n")
             else: f.write(({"A": "Teacher: ", "B": "Student: "}[t["w"]] if two else "") + " ".join("... ... ..." if "p" in s else s["x"] for s in t["s"]) + "\n\n")
 
 def main():

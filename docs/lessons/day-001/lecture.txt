@@ -58,7 +58,7 @@ Student: Tied camels... so memory is not a stone you put on a shelf. It is a liv
 
 Teacher: And Bukhari also records that Jibreel would go through the Qur'an with the Prophet once every year. In the final year of his life, they went through it two times. The best of teachers and the best of students still returned to what was already known.
 
-وَقُرۡءَانٗا فَرَقۡنَٰهُ لِتَقۡرَأَهُۥ عَلَى ٱلنَّاسِ عَلَىٰ مُكۡثٖ وَنَزَّلۡنَٰهُ تَنزِيلٗا
+وَقُرْءَانًا فَرَقْنَٰهُ لِتَقْرَأَهُ عَلَى ٱلنَّاسِ عَلَىٰ مُكْثٍ وَنَزَّلْنَٰهُ تَنزِيلًا
 
 Teacher: The Qur'an itself came down in portions. In Surah Al-Israa, Allah says that He sent it in parts, so that it could be recited to the people at intervals. To be fair to the scholars, the purpose there is guidance and firmness of heart. It is not a psychology lesson, and we should not turn it into one. But a pace that respects the human being... that, we can learn from.
 
@@ -142,7 +142,7 @@ Student: And tomorrow?
 
 Teacher: Tomorrow we open the door of Arabic. No studying beforehand, please. We only want to see where you are standing. Until then, ask Allah for the one thing that He told His Messenger to ask to be increased in.
 
-وَقُل رَّبِّ زِدۡنِي عِلۡمٗا
+وَقُل رَّبِّ زِدْنِي عِلْمًا
 
 Student: My Lord, increase me in knowledge.
 

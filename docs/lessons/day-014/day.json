@@ -1,0 +1,267 @@
+{
+ "n": 14,
+ "title": "Teach it back",
+ "sub": "No new subject. You take the chair, and the week comes back out of your own mouth.",
+ "minutes": [
+  16,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words from Surah Al-ʿAṣr. Together they are almost the whole surah.",
+  "words": [
+   {
+    "ar": "وَٱلۡعَصۡرِ",
+    "tr": "wa-l-ʿaṣri",
+    "en": "by time",
+    "ref": "103:1",
+    "ayah": "وَٱلۡعَصۡرِ",
+    "mean": "By time",
+    "note": "The wāw of an oath: it puts the noun after it in the genitive. Some say all of time, some say the late afternoon."
+   },
+   {
+    "ar": "ٱلۡإِنسَٰنَ",
+    "tr": "al-insāna",
+    "en": "the human being",
+    "ref": "103:2",
+    "ayah": "إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ",
+    "mean": "Truly the human being is in loss",
+    "note": "Fatḥah because of inna. The nūn is hidden before the sīn."
+   },
+   {
+    "ar": "خُسۡرٍ",
+    "tr": "khusrin",
+    "en": "loss",
+    "ref": "103:2",
+    "ayah": "إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ",
+    "mean": "Truly the human being is in loss",
+    "note": "What a trader feels when the capital itself is going. When you stop, let the rāʾ be heard."
+   },
+   {
+    "ar": "وَتَوَاصَوۡاْ",
+    "tr": "wa-tawāṣaw",
+    "en": "and urge one another",
+    "ref": "103:3",
+    "ayah": "وَتَوَاصَوۡاْ بِٱلۡحَقِّ",
+    "mean": "And urge one another to the truth",
+    "note": "Form six, with the sense of each other. Root w-ṣ-y, the root of waṣiyyah, a bequest."
+   },
+   {
+    "ar": "بِٱلصَّبۡرِ",
+    "tr": "bi-ṣ-ṣabri",
+    "en": "to patience",
+    "ref": "103:3",
+    "ayah": "وَتَوَاصَوۡاْ بِٱلصَّبۡرِ",
+    "mean": "And urge one another to patience",
+    "note": "The last word. Not only waiting: holding firm."
+   }
+  ],
+  "shadow": {
+   "surah": 103,
+   "name": "Al-ʿAṣr",
+   "note": "Three ayat. Say them once slowly for the sounds, and once for someone you will teach.",
+   "ayat": [
+    "وَٱلۡعَصۡرِ",
+    "إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ",
+    "إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "The whole week, mixed",
+  "sets": [
+   {
+    "title": "Which tool would you reach for?",
+    "intro": "Name the tool that answers the question first.",
+    "labels": [
+     "Logic",
+     "Arabic",
+     "Sound",
+     "Hadith"
+    ],
+    "items": [
+     {
+      "t": "Everyone who passed is happy. He is happy. Did he pass?",
+      "a": 0,
+      "why": "The arrow runs one way."
+     },
+     {
+      "t": "Why does this noun end in a fatḥah?",
+      "a": 1,
+      "why": "First find its job."
+     },
+     {
+      "t": "How do I say the nūn in al-insān?",
+      "a": 2,
+      "why": "Hidden, before the sīn.",
+      "ar": "ٱلۡإِنسَٰنَ"
+     },
+     {
+      "t": "Did these two narrators ever meet?",
+      "a": 3,
+      "why": "The first test: connection."
+     },
+     {
+      "t": "Is the wāw here “and”, or an oath?",
+      "a": 1,
+      "why": "The genitive after it shows the oath.",
+      "ar": "وَٱلۡعَصۡرِ"
+     },
+     {
+      "t": "All the others tell it differently. Who slipped?",
+      "a": 3,
+      "why": "Comparison finds shādh reports and hidden defects."
+     }
+    ]
+   },
+   {
+    "title": "Do you know it, or only recognise it?",
+    "intro": "Which of these shows real knowledge?",
+    "labels": [
+     "Shows it",
+     "Not yet"
+    ],
+    "items": [
+     {
+      "t": "I read it again and it felt easy",
+      "a": 1,
+      "why": "Ease of reading is not memory."
+     },
+     {
+      "t": "I closed the book and said it aloud",
+      "a": 0,
+      "why": "You pulled it out yourself."
+     },
+     {
+      "t": "I can explain it with my own example",
+      "a": 0,
+      "why": "A new example shows that the idea has moved in."
+     },
+     {
+      "t": "I would know the answer if I saw it",
+      "a": 1,
+      "why": "Recognising is the easier half."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "The two safe moves with “if P, then Q”",
+    "P, so Q. Not Q, so not P."
+   ],
+   [
+    "The four paths of a silent nūn",
+    "Clear, merged, turned to mīm, hidden."
+   ],
+   [
+    "The five tests",
+    "Connected, upright, precise, not shādh, no hidden defect."
+   ],
+   [
+    "The ten rooms",
+    "Arrival, Badr, Uhud, Banū al-Naḍīr, Trench, Hudaybiyyah, Khaybar, conquest, Tabuk, Farewell Pilgrimage."
+   ],
+   [
+    "The four qualities in Al-ʿAṣr",
+    "Faith, righteous deeds, urging one another to truth, urging one another to patience."
+   ]
+  ],
+  "back": [
+   [
+    "“The driver holds a licence.” You may check two people. Which two?",
+    "The one driving, and the one with no licence."
+   ],
+   [
+    "In Ayat al-Kursī, what does yaʾūduhu mean?",
+    "It tires Him, or weighs on Him. Lā yaʾūduhu: it does not."
+   ],
+   [
+    "Is a ḥasan hadith accepted?",
+    "Yes. Its narrators are a little less precise than those of a ṣaḥīḥ one."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "You read a page three times and it feels easy. What is the best next step?",
+   "o": [
+    "Read it a fourth time",
+    "Underline the main points",
+    "Move on, since ease means it is learned",
+    "Close it and say what was in it"
+   ],
+   "a": 3,
+   "why": "After a week, practised remembering beat repeated reading, about 61% to 40%."
+  },
+  {
+   "q": "Surah Al-ʿAṣr joins its four qualities with “and”. Someone has faith and good deeds but never urges anyone to truth or patience. What does the wording say?",
+   "o": [
+    "He has not completed the description",
+    "He has completed it, since two are enough",
+    "The last two are only for scholars",
+    "The surah does not say anything about him"
+   ],
+   "a": 0,
+   "why": "“And” asks for all of them. “Or” would ask for one."
+  },
+  {
+   "q": "You want to share the report that Companions recited Al-ʿAṣr before parting. You have not checked it. What is the honest wording?",
+   "o": [
+    "“The Prophet ﷺ commanded it.”",
+    "“It is ṣaḥīḥ, because it is beautiful.”",
+    "“Al-Ṭabarānī records it. I have not checked its grading.”",
+    "Say nothing about where it came from"
+   ],
+   "a": 2,
+   "why": "It is about the Companions’ practice, and it still needs its bridge checked."
+  },
+  {
+   "q": "What do the grammarian, the reciter, the hadith scholar and Ibn al-Nafis share this week?",
+   "o": [
+    "Each avoids disagreement",
+    "Each looks for the place where a claim would fail",
+    "Each trusts the oldest source",
+    "Each needs a microscope"
+   ],
+   "a": 1,
+   "why": "If this were wrong, where would it show?"
+  },
+  {
+   "q": "In wa-l-ʿaṣri, why does the noun end in a kasrah?",
+   "o": [
+    "It is the object of a hidden verb",
+    "It follows inna",
+    "The wāw of an oath makes it genitive",
+    "Every noun after wāw takes a kasrah"
+   ],
+   "a": 2,
+   "why": "The wāw that means “and” does not do this by itself."
+  }
+ ],
+ "recall": [
+  "The picture that made me stop, explained now in my own words",
+  "Who I will teach it to, and which picture"
+ ],
+ "sources": [
+  [
+   "Roediger and Karpicke, Test-Enhanced Learning (2006)",
+   "https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf"
+  ],
+  [
+   "Expecting to teach (2014)",
+   "https://www.researchgate.net/publication/262533649_Expecting_to_teach_enhances_learning_and_organization_of_knowledge_in_free_recall_of_text_passages"
+  ],
+  [
+   "Ibn Kathīr on Surah Al-ʿAṣr",
+   "https://quran.com/103:1/tafsirs/en-tafisr-ibn-kathir"
+  ],
+  [
+   "The views on the word al-ʿaṣr",
+   "https://quran.com/103:1/tafsirs/en-tafsir-maarif-ul-quran"
+  ]
+ ]
+}

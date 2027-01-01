@@ -24,7 +24,7 @@ Teacher: If today is busy, the first half is enough for the quiz. I will tell yo
 
 The sentence that turns round.
 
-۞لَّيۡسَ ٱلۡبِرَّ أَن تُوَلُّواْ وُجُوهَكُمۡ قِبَلَ ٱلۡمَشۡرِقِ وَٱلۡمَغۡرِبِ وَلَٰكِنَّ ٱلۡبِرَّ مَنۡ ءَامَنَ بِٱللَّهِ وَٱلۡيَوۡمِ
+لَّيْسَ ٱلْبِرَّ أَن تُوَلُّوا وُجُوهَكُمْ قِبَلَ ٱلْمَشْرِقِ وَٱلْمَغْرِبِ وَلَٰكِنَّ ٱلْبِرَّ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ
 
 Teacher: These are the opening words of a long ayah in Surah Al-Baqarah. Laysa al-birra an tuwallu wujuhakum. Righteousness is not that you turn your faces toward the east and the west.
 
@@ -56,7 +56,7 @@ Student: So the meaning changes between them?
 
 Teacher: The message is the same: turning east or west is not the whole of goodness. What differs is where the sentence puts its weight. And here is a lovely clue. In the same surah, at ayah 189, we find wa laysa al-birru, bi an ta'tu al-buyut. Righteousness is not that you enter houses from the back.
 
-وَلَيۡسَ ٱلۡبِرُّ بِأَن تَأۡتُواْ ٱلۡبُيُوتَ مِن ظُهُورِهَا وَلَٰكِنَّ ٱلۡبِرَّ مَنِ ٱتَّقَىٰۗ وَأۡتُواْ ٱلۡبُيُوتَ مِنۡ أَبۡوَٰبِهَاۚ وَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تُفۡلِحُونَ
+وَلَيْسَ ٱلْبِرُّ بِأَن تَأْتُوا ٱلْبُيُوتَ مِن ظُهُورِهَا وَلَٰكِنَّ ٱلْبِرَّ مَنِ ٱتَّقَىٰ وَأْتُوا ٱلْبُيُوتَ مِنْ أَبْوَٰبِهَا وَٱتَّقُوا ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ
 
 Student: There it is al-birru. Damma.
 
@@ -144,7 +144,7 @@ Who fears, and who tests.
 
 Teacher: Let us see the badges save a meaning. Listen.
 
-وَمِنَ ٱلنَّاسِ وَٱلدَّوَآبِّ وَٱلۡأَنۡعَٰمِ مُخۡتَلِفٌ أَلۡوَٰنُهُۥ كَذَٰلِكَۗ إِنَّمَا يَخۡشَى ٱللَّهَ مِنۡ عِبَادِهِ ٱلۡعُلَمَـٰٓؤُاْۗ إِنَّ ٱللَّهَ عَزِيزٌ غَفُورٌ
+وَمِنَ ٱلنَّاسِ وَٱلدَّوَآبِّ وَٱلْأَنْعَٰمِ مُخْتَلِفٌ أَلْوَٰنُهُ كَذَٰلِكَ إِنَّمَا يَخْشَى ٱللَّهَ مِنْ عِبَادِهِ ٱلْعُلَمَٰٓؤُا إِنَّ ٱللَّهَ عَزِيزٌ غَفُورٌ
 
 Teacher: The part we want says: innama yakhsha Allaha min ibadihi al-ulama. The verb, then the name of Allah with a fatha, and at the very end, al-ulama, the people of knowledge, with a damma.
 
@@ -176,11 +176,11 @@ In it, or not in it.
 
 Teacher: Now for one of the most elegant questions ever asked about word order. Here are two ayat. First, the second ayah of Al-Baqarah.
 
-ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ هُدٗى لِّلۡمُتَّقِينَ
+ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ فِيهِ هُدًى لِّلْمُتَّقِينَ
 
 Teacher: La rayba fihi. No doubt in it. Now, Surah Al-Saffat, about the drink of paradise.
 
-لَا فِيهَا غَوۡلٞ وَلَا هُمۡ عَنۡهَا يُنزَفُونَ
+لَا فِيهَا غَوْلٌ وَلَا هُمْ عَنْهَا يُنزَفُونَ
 
 Teacher: La fiha ghawl. Not in it any harm. Do you see the difference?
 
@@ -212,7 +212,7 @@ Only You, and an objection.
 
 Teacher: Now the most familiar example of all, which you recite every day.
 
-إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ
+إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
 
 Teacher: Iyyaka na'budu. The ordinary order would be na'buduka, we worship You, with You attached at the end. Instead the pronoun steps out to the front and stands alone.
 

@@ -1,0 +1,278 @@
+{
+ "n": 11,
+ "title": "Five tests of a hadith",
+ "sub": "A report crosses a bridge of people. Learn the five places where it can break.",
+ "minutes": [
+  18,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words about news and how we treat it. Notice how many carry the root of finding out.",
+  "words": [
+   {
+    "ar": "فَاسِقُۢ",
+    "tr": "fāsiqun",
+    "en": "someone unreliable, openly disobedient",
+    "ref": "49:6",
+    "ayah": "إِن جَآءَكُمۡ فَاسِقُۢ بِنَبَإٖ",
+    "mean": "If an unreliable person comes to you with news",
+    "note": "The opposite of the second test, uprightness. The tanween turns into a mīm before the bāʾ."
+   },
+   {
+    "ar": "بِنَبَإٖ",
+    "tr": "bi-nabaʾin",
+    "en": "with news",
+    "ref": "49:6",
+    "ayah": "إِن جَآءَكُمۡ فَاسِقُۢ بِنَبَإٖ",
+    "mean": "If an unreliable person comes to you with news",
+    "note": "Nabaʾ is news that matters. From the same root comes nabī, a prophet, in the common view."
+   },
+   {
+    "ar": "فَتَبَيَّنُوٓاْ",
+    "tr": "fa-tabayyanū",
+    "en": "then make it clear, look into it",
+    "ref": "49:6",
+    "ayah": "فَتَبَيَّنُوٓاْ أَن تُصِيبُواْ قَوۡمَۢا بِجَهَٰلَةٖ",
+    "mean": "Look into it, so that you do not harm people unknowingly",
+    "note": "Root b-y-n, to be clear: the root of the name of this course. Another established reading is fa-tathabbatū, hold steady."
+   },
+   {
+    "ar": "نَٰدِمِينَ",
+    "tr": "nādimīn",
+    "en": "full of regret",
+    "ref": "49:6",
+    "ayah": "فَتُصۡبِحُواْ عَلَىٰ مَا فَعَلۡتُمۡ نَٰدِمِينَ",
+    "mean": "And then become regretful over what you did",
+    "note": "The price of not checking, named in the same ayah."
+   },
+   {
+    "ar": "تُحَدِّثُ",
+    "tr": "tuḥaddithu",
+    "en": "she will tell",
+    "ref": "99:4",
+    "ayah": "يَوۡمَئِذٖ تُحَدِّثُ أَخۡبَارَهَا",
+    "mean": "On that day she will tell her news",
+    "note": "The same root as ḥadīth, ḥ-d-th. “She” is the earth."
+   }
+  ],
+  "shadow": {
+   "surah": 99,
+   "name": "Az-Zalzalah",
+   "note": "The earth reports everything done on it. Listen for tuḥaddithu in the fourth ayah.",
+   "ayat": [
+    "إِذَا زُلۡزِلَتِ ٱلۡأَرۡضُ زِلۡزَالَهَا",
+    "وَأَخۡرَجَتِ ٱلۡأَرۡضُ أَثۡقَالَهَا",
+    "وَقَالَ ٱلۡإِنسَٰنُ مَا لَهَا",
+    "يَوۡمَئِذٖ تُحَدِّثُ أَخۡبَارَهَا",
+    "بِأَنَّ رَبَّكَ أَوۡحَىٰ لَهَا",
+    "يَوۡمَئِذٖ يَصۡدُرُ ٱلنَّاسُ أَشۡتَاتٗا لِّيُرَوۡاْ أَعۡمَٰلَهُمۡ",
+    "فَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٍ خَيۡرٗا يَرَهُۥ",
+    "وَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٖ شَرّٗا يَرَهُۥ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Inspect the bridge",
+  "sets": [
+   {
+    "title": "Which test is in trouble?",
+    "intro": "Read each case and say what breaks.",
+    "labels": [
+     "Gap",
+     "Honesty",
+     "Memory",
+     "Conflict"
+    ],
+    "items": [
+     {
+      "t": "He narrates from a man who died before he was born",
+      "a": 0,
+      "why": "They never met, so a pillar is missing between them."
+     },
+     {
+      "t": "He is known to invent reports",
+      "a": 1,
+      "why": "This is about character: uprightness."
+     },
+     {
+      "t": "He is a great worshipper who muddles names",
+      "a": 2,
+      "why": "His honesty is fine. His precision is not."
+     },
+     {
+      "t": "A reliable man says one thing, and many stronger narrators say another",
+      "a": 3,
+      "why": "Alone and against stronger witnesses: shādh."
+     },
+     {
+      "t": "He became confused in old age, and this was heard from him then",
+      "a": 2,
+      "why": "His precision had gone by that time."
+     },
+     {
+      "t": "“I was told that al-Zuhrī said”, with no name given",
+      "a": 0,
+      "why": "Somebody stands between them and we do not know who."
+     }
+    ]
+   },
+   {
+    "title": "Is it a fair conclusion?",
+    "intro": "Look at what the grading really says.",
+    "labels": [
+     "Fair",
+     "Too far"
+    ],
+    "items": [
+     {
+      "t": "The chain is weak, so this route has not proved it",
+      "a": 0,
+      "why": "That is exactly what weak means."
+     },
+     {
+      "t": "The chain is weak, so he certainly never said it",
+      "a": 1,
+      "why": "Unproved is not the same as disproved."
+     },
+     {
+      "t": "Only one man narrated it, so it is shādh",
+      "a": 1,
+      "why": "It must also go against stronger narrators."
+     },
+     {
+      "t": "“Its chain is ṣaḥīḥ” may leave two tests open",
+      "a": 0,
+      "why": "The last two tests need comparison with other chains."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "Name the five conditions of a ṣaḥīḥ hadith.",
+    "Connected chain, upright narrators, precise narrators, not shādh, no hidden defect."
+   ],
+   [
+    "ʿAdālah and ḍabṭ: what does each one ask?",
+    "ʿAdālah: would he lie? Ḍabṭ: could he slip?"
+   ],
+   [
+    "Why is “Actions are by intentions” not shādh?",
+    "It is alone in its early steps, but it goes against no one stronger."
+   ],
+   [
+    "What is an ʿillah?",
+    "A hidden defect that harms a report which looks sound. It shows when all the routes are compared."
+   ],
+   [
+    "Who wrote the famous definition of ṣaḥīḥ?",
+    "Ibn al-Ṣalāḥ, who died in 643 AH."
+   ]
+  ],
+  "back": [
+   [
+    "In 2:177, why does al-birra carry a fatha?",
+    "It is the predicate of laysa, brought to the front."
+   ],
+   [
+    "“If a hadith is mass-transmitted, it is accepted.” This one is accepted. So?",
+    "Nothing follows about mass transmission. The street runs one way."
+   ],
+   [
+    "The nūn in min baʿd: which path?",
+    "It turns into a mīm with a hum, because of the bāʾ."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "A pious, truthful narrator often confuses who said what. Which condition does he fail?",
+   "o": [
+    "Uprightness",
+    "Connection",
+    "Precision",
+    "Freedom from conflict"
+   ],
+   "a": 2,
+   "why": "His character is sound. It is his ability to carry the report exactly that fails."
+  },
+  {
+   "q": "Six strong students end a chain at a Companion. One honest student carries it up to the Prophet ﷺ. What do you suspect?",
+   "o": [
+    "A hidden defect: he took the chain one step too far",
+    "He is a liar, so all his reports are rejected",
+    "Nothing, because his own chain is connected",
+    "The other six forgot the last step"
+   ],
+   "a": 0,
+   "why": "Comparing the routes shows the slip. No accusation of lying is needed."
+  },
+  {
+   "q": "Which of these reports is shādh?",
+   "o": [
+    "Any report with one narrator at each step",
+    "Any report with an unknown narrator",
+    "A report that only one book contains",
+    "A reliable narrator’s version that goes against stronger narrators"
+   ],
+   "a": 3,
+   "why": "Al-Shāfiʿī: not merely alone, but against what others narrate."
+  },
+  {
+   "q": "A scholar writes only: “Its chain is ṣaḥīḥ.” What is the most careful reading?",
+   "o": [
+    "The hadith is ṣaḥīḥ with certainty",
+    "The chain passed, and the last two tests may still be open",
+    "The hadith is weak",
+    "The narrators are good but never met"
+   ],
+   "a": 1,
+   "why": "A statement about the chain is not always a statement about the whole hadith."
+  },
+  {
+   "q": "A friend says: “That hadith is weak, so its meaning must be false.” What is the best answer?",
+   "o": [
+    "True, since weak means invented",
+    "True, unless it is in a famous book",
+    "Weak means this route has not proved it. The meaning needs its own evidence",
+    "No, since weak hadith are as strong as ṣaḥīḥ ones"
+   ],
+   "a": 2,
+   "why": "A broken bridge does not prove that the letter was never written."
+  }
+ ],
+ "recall": [
+  "The five tests, one on each finger",
+  "One piece of news I passed on this week, and where its bridge has a gap"
+ ],
+ "sources": [
+  [
+   "Ibn al-Ṣalāḥ’s definition and its explanation (Arabic)",
+   "https://www.islamweb.net/ar/library/content/90/3/"
+  ],
+  [
+   "The conditions of ṣaḥīḥ, a study (Arabic)",
+   "https://www.alukah.net/sharia/0/107721/"
+  ],
+  [
+   "Jābir’s journey and other journeys for one hadith",
+   "https://takhrij.org/en/learn/journeys-for-one-hadith/"
+  ],
+  [
+   "The hadith of intentions and its chain",
+   "https://thehadithproject.com/h/actions-by-intentions/"
+  ],
+  [
+   "Al-Bayhaqī on lying down after Fajr (Arabic)",
+   "https://shamela.ws/book/261/6552"
+  ],
+  [
+   "The two readings of 49:6",
+   "https://quran.com/49/6/qiraat"
+  ]
+ ]
+}

@@ -412,7 +412,7 @@ function stopAudio() { audio?.pause(); audio = null; stopReciter(); playerBox.hi
 const ICON = { play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' };
 
 // The lecture as a listening app should read it: no labels when one person speaks, and a quiet moment at each question.
-const spokenText = (day, t, two) => `${day.title}.\n\n` + t.turns.map(x => x.h ? `${x.h}.` : x.ar ? x.ar
+const spokenText = (day, t, two) => `${day.title}.\n\n` + t.turns.map(x => x.h ? `${x.h}.` : x.ar ? plainArabic(x.ar)
   : (two ? (x.w === 'A' ? 'Teacher: ' : 'Student: ') : '') + x.s.map(s => s.p ? '... ... ...' : s.x).join(' ')).join('\n\n');
 VIEWS.lecture = async (el, day, n) => {
   const base = `lessons/day-${pad3(n)}/`, t = await getJSON(base + 'transcript.json'), st = dayState(n);
@@ -867,7 +867,12 @@ async function notebook() {
 
 /* ---------- routing ---------- */
 const cache = {};
-async function getJSON(u) { return cache[u] ??= await fetch(u, { cache: HOSTED ? 'default' : 'no-cache', signal: AbortSignal.timeout?.(20000) }).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }); }
+// The Qur'an package writes the open tanween with three codes that its own font draws as tanween. Amiri Quran has the proper signs.
+const OPEN = { '\u0657': '\u08f0', '\u065e': '\u08f1', '\u0656': '\u08f2' }, mushaf = x => x.replace(/[\u0656\u0657\u065e]/g, c => OPEN[c]);
+// Plain vowel signs, which a listening app can read aloud: no pause marks, no silent circles.
+const plainArabic = x => x.replace(/\u0652/g, '').replace(/([\u064e-\u0650])[\u06e2\u06ed]/g, (_, v) => String.fromCharCode(v.charCodeAt(0) - 3))
+  .replace(/[\u08f0-\u08f2]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x8f0 + 0x64b)).replace(/\u06e1/g, '\u0652').replace(/[\u06d6-\u06ed\u0640]/g, '').replace(/ +/g, ' ').trim();
+async function getJSON(u) { return cache[u] ??= await fetch(u, { cache: HOSTED ? 'default' : 'no-cache', signal: AbortSignal.timeout?.(20000) }).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.text(); }).then(x => JSON.parse(mushaf(x))); }
 const loadPaper = n => getJSON(`lessons/day-${pad3(n)}/paper.json`);
 const countItems = p => p.topics.reduce((c, t) => c + t.items.length, 0);
 const loadDay = n => getJSON(`lessons/day-${pad3(n)}/day.json`);

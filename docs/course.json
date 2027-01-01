@@ -1,6 +1,6 @@
 {
- "app": 10,
- "published": 10,
+ "app": 11,
+ "published": 14,
  "placed": true,
  "weeks": 49,
  "week0": [
@@ -22,8 +22,7 @@
   "open",
   "lesson",
   "lesson",
-  "lesson"
- ],
+  "lesson", "lesson", "lesson", "lesson", "lesson"],
  "about": {
   "2": "Words, grammar, verbs, parsing and rhetoric.",
   "3": "The Book’s map, its history, its meanings, your memory of it, and tajweed.",

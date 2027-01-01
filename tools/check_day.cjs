@@ -7,7 +7,7 @@ const D = path.join(__dirname, '../docs/'), n = +process.argv[2], hosted = proce
 const read = f => fs.readFileSync(D + f, 'utf8'), pad = String(n).padStart(3, '0'), L = `lessons/day-${pad}/`;
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'PASS' : 'FAIL', m); };
 const C = JSON.parse(read('course.json')), day = JSON.parse(read(L + 'day.json')), tr = JSON.parse(read(L + 'transcript.json')), script = read(L + 'script.txt');
-const no = n - 7, last = C.published; // what the reader sees: internal day 8 is Day 1
+const PORT = 8200 + 2 * n, no = n - 7, last = C.published; // what the reader sees: internal day 8 is Day 1
 
 // the files
 const title = C.titles[Math.floor((n - 1) / 7) - 1][(n - 1) % 7];
@@ -27,7 +27,7 @@ ok(day.practice.back?.length === 3 && day.sources.every(s => /^https:\/\//.test(
 
 const seed = last => { const days = {}; for (let k = 2; k <= last; k++) { const kind = C.kinds[k - 1]; days[k] = kind === 'lesson' ? { done: { lecture: 1, arabic: 1, practice: 1, quiz: 1, recall: 1 }, score: 5, at: 1 } : { done: { [kind]: 1 }, ans: {}, total: 40, at: 1 }; } return { days, errors: [] }; };
 (async () => {
-  const b = await chromium.launch(), site = await M.serve(D, 8141, { open: true });
+  const b = await chromium.launch(), site = await M.serve(D, PORT, { open: true });
   const page = async (U, { state, db } = {}) => {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'America/Chicago', permissions: ['clipboard-read', 'clipboard-write'] });
     if (db) await db.attach(c); const p = await c.newPage();
@@ -46,7 +46,7 @@ const seed = last => { const days = {}; for (let k = 2; k <= last; k++) { const 
     await p.click('#heardit'); await p.waitForSelector('.words'); await wide(p, where + ' arabic');
     for (let i = 0; i < 5; i++) await p.click(`[data-w="${i}"]`);
     for (let i = 0; i < 5; i++) { await p.click(`[data-side=ar][data-i="${i}"]`); await p.click(`[data-side=en][data-i="${i}"]`); }
-    await p.check('#shadow'); await shot(p, where + '-arabic'); await open('practice', '.part h2');
+    ok(!/[\u0656\u0657\u065e]/.test(await p.innerText('main, body')), where + ': every tanween uses a sign the Quran font has'); await p.check('#shadow'); await shot(p, where + '-arabic'); await open('practice', '.part h2');
     for (const [i, s] of (day.practice.sets ?? []).entries()) for (const [j, x] of s.items.entries()) await p.click(`[data-k="${i * 100 + j}"] [data-l="${x.a}"]`);
     ok(await p.locator('#gate.open').count() === 1, where + ': practice opens the quiz'); await open('quiz', '#check');
     for (let i = 0; i < 5; i++) { const heard = await p.innerText('#part'), q = day.quiz.find(q => heard.includes(q.q)); await p.getByRole('button', { name: q.o[q.a], exact: true }).click(); await p.click('[data-s="90"]'); await p.click('#check'); await p.click('#next'); }
@@ -56,7 +56,7 @@ const seed = last => { const days = {}; for (let k = 2; k <= last; k++) { const 
     if (n < last) { await p.click('.finale .btn.lamp'); await p.waitForSelector('#copytext'); ok((await p.innerText('.where')).includes(`Day ${no + 1}`), `${where}: the next day opens at once`); }
     await p.goto(link('course')); await p.waitForSelector('.week[open]'); const list = await p.innerText('#main, main'); ok(!/email|evening before|undefined|NaN|(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,/.test(list), where + ': the course page has no dates or emails'); await wide(p, where + ' course'); await shot(p, where + '-course');
   }
-  const U = 'http://localhost:8141/';
+  const U = `http://localhost:${PORT}/`;
   if (C.placed) {
     const first = C.kinds.indexOf('lesson', 1) + 1, f = await page(U), text = () => f.locator('#main, main').first().innerText();
     ok((await f.innerText('h1')) === JSON.parse(read(`lessons/day-${String(first).padStart(3, '0')}/day.json`)).title && !/placement already|Take the placement/.test(await text()), `a browser with nothing saved opens at Day ${first - 7}, and asks for no placement`);
@@ -68,8 +68,8 @@ const seed = last => { const days = {}; for (let k = 2; k <= last; k++) { const 
   if (n > 8) { const k = await page(U, { state: seed(n - 2) }); await k.goto(U + `#/day/${n}/lecture`); await k.waitForSelector('.arcade'); ok((n - 1) % 7 === 0 || await k.locator('.door >> nth=' + (n - 1) % 7).isDisabled(), `it stays shut until Day ${no - 1} is finished`); }
   await wholeDay(U, o, 'site');
   if (hosted) {
-    const H = await M.serve(path.resolve(hosted), 8142), db = M.store(), s = seed(n - 1); for (const [k, v] of Object.entries(s.days)) db.docs['day-' + k] = v;
-    const p = await page('http://localhost:8142/', { db }); ok((await p.innerText('h1')) === title, 'hosted: opens at this day'); await wholeDay('http://localhost:8142/', p, 'hosted'); await p.waitForTimeout(1200);
+    const H = await M.serve(path.resolve(hosted), PORT + 1), db = M.store(), s = seed(n - 1); for (const [k, v] of Object.entries(s.days)) db.docs['day-' + k] = v;
+    const p = await page(`http://localhost:${PORT + 1}/`, { db }); ok((await p.innerText('h1')) === title, 'hosted: opens at this day'); await wholeDay(`http://localhost:${PORT + 1}/`, p, 'hosted'); await p.waitForTimeout(1200);
     const saved = db.docs['day-' + n]; ok(saved && ['lecture', 'arabic', 'practice', 'quiz', 'recall'].every(k => saved.done[k]) && saved.recall?.length >= 3, 'hosted: the whole day is saved to the account'); ok(!db.log.some(x => /OVERLAP|NULL/.test(x)), 'hosted: saves are clean'); H.close();
   }
   await b.close(); site.close(); console.log(bad ? `${bad} FAILED` : 'all good'); process.exit(bad ? 1 : 0);

@@ -1,0 +1,278 @@
+{
+ "n": 13,
+ "title": "A timeline you can walk",
+ "sub": "Ten rooms of your home for ten years in Madinah, so you never wonder which came first.",
+ "minutes": [
+  17,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words, each hanging in one of your rooms.",
+  "words": [
+   {
+    "ar": "بِبَدۡرٖ",
+    "tr": "bi-badrin",
+    "en": "at Badr",
+    "ref": "3:123",
+    "ayah": "وَلَقَدۡ نَصَرَكُمُ ٱللَّهُ بِبَدۡرٖ وَأَنتُمۡ أَذِلَّةٞۖ",
+    "mean": "Allah helped you at Badr when you were few and weak",
+    "note": "Room two. A place name, here with tanween."
+   },
+   {
+    "ar": "جُنُودٞ",
+    "tr": "junūdun",
+    "en": "armies",
+    "ref": "33:9",
+    "ayah": "إِذۡ جَآءَتۡكُمۡ جُنُودٞ فَأَرۡسَلۡنَا عَلَيۡهِمۡ",
+    "mean": "When armies came at you, and We sent against them a wind",
+    "note": "Room five, the Trench. Plural of jund."
+   },
+   {
+    "ar": "ٱلشَّجَرَةِ",
+    "tr": "ash-shajarati",
+    "en": "the tree",
+    "ref": "48:18",
+    "ayah": "رَضِيَ ٱللَّهُ عَنِ ٱلۡمُؤۡمِنِينَ إِذۡ يُبَايِعُونَكَ تَحۡتَ ٱلشَّجَرَةِ",
+    "mean": "Allah was pleased with the believers when they pledged to you under the tree",
+    "note": "Room six, Hudaybiyyah. The pledge under the tree."
+   },
+   {
+    "ar": "وَٱلۡفَتۡحُ",
+    "tr": "wa-l-fatḥu",
+    "en": "and the victory",
+    "ref": "110:1",
+    "ayah": "إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ",
+    "mean": "When the help of Allah comes, and the victory",
+    "note": "Root f-t-ḥ, to open. Commonly understood here as the opening of Makkah: room eight."
+   },
+   {
+    "ar": "ٱلۡغَارِ",
+    "tr": "al-ghāri",
+    "en": "the cave",
+    "ref": "9:40",
+    "ayah": "إِذۡ هُمَا فِي ٱلۡغَارِ",
+    "mean": "When the two of them were in the cave",
+    "note": "Just before room one: the journey of the Hijrah."
+   }
+  ],
+  "shadow": {
+   "surah": 105,
+   "name": "Al-Fīl",
+   "note": "The Year of the Elephant was how people named a year before the Hijri count.",
+   "ayat": [
+    "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ",
+    "أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ",
+    "وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ",
+    "تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ",
+    "فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Hang it in the right room",
+  "sets": [
+   {
+    "title": "Before or after Hudaybiyyah?",
+    "intro": "Hudaybiyyah is room six. Which side does each event stand on?",
+    "labels": [
+     "Before",
+     "After"
+    ],
+    "items": [
+     {
+      "t": "The Trench",
+      "a": 0,
+      "why": "Year five, by most accounts."
+     },
+     {
+      "t": "Khaybar",
+      "a": 1,
+      "why": "Early in year seven, only weeks later."
+     },
+     {
+      "t": "The conquest of Makkah",
+      "a": 1,
+      "why": "Ramadan, year eight."
+     },
+     {
+      "t": "Uhud",
+      "a": 0,
+      "why": "Shawwal, year three."
+     },
+     {
+      "t": "Tabuk",
+      "a": 1,
+      "why": "Rajab, year nine."
+     },
+     {
+      "t": "The departure of Banū al-Naḍīr",
+      "a": 0,
+      "why": "Year four."
+     }
+    ]
+   },
+   {
+    "title": "Which pen?",
+    "intro": "How sure are we?",
+    "labels": [
+     "Agreed",
+     "Most say",
+     "Open"
+    ],
+    "items": [
+     {
+      "t": "Badr was in Ramadan, year two",
+      "a": 0,
+      "why": "Very widely known."
+     },
+     {
+      "t": "The Trench was in year five",
+      "a": 1,
+      "why": "Some early scholars said year four."
+     },
+     {
+      "t": "The exact date of the Night Journey",
+      "a": 2,
+      "why": "The scholars differ on the year, month and day."
+     },
+     {
+      "t": "The Prophet ﷺ died on a Monday",
+      "a": 0,
+      "why": "The weekday is agreed. The date of the month is not."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "The three numbers of his life ﷺ",
+    "Forty before revelation, thirteen in Makkah, ten in Madinah."
+   ],
+   [
+    "Rooms six, seven and eight",
+    "Hudaybiyyah, Khaybar, the conquest of Makkah."
+   ],
+   [
+    "Year eight, in order",
+    "Muʾtah, the conquest of Makkah, Ḥunayn."
+   ],
+   [
+    "Why count from the Hijrah?",
+    "Its time was known to all. The birth and first revelation could be disputed, and the death was painful to recall."
+   ],
+   [
+    "What is the gap between 1 Muḥarram, year one, and the arrival?",
+    "About two months. He arrived ﷺ in Rabīʿ al-Awwal."
+   ]
+  ],
+  "back": [
+   [
+    "“Yawma’idhin yaṣduru”: the tanween before yāʾ. Which path?",
+    "It merges into the yāʾ, with a hum."
+   ],
+   [
+    "Which Companion was trusted with the names of the hypocrites?",
+    "Ḥudhayfah ibn al-Yamān."
+   ],
+   [
+    "What did Harvey add that Ibn al-Nafis had not described?",
+    "The full circle of the same blood round the whole body."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Someone reads “We have given you a clear victory” (48:1) as describing the conquest of Makkah just after it happened. What does the order show?",
+   "o": [
+    "The surah came before the Hijrah",
+    "The surah came after Tabuk",
+    "The surah came after Hudaybiyyah, about two years before the conquest",
+    "The order cannot be known at all"
+   ],
+   "a": 2,
+   "why": "That is what makes it so striking: it was called a victory when it felt like a loss."
+  },
+  {
+   "q": "Which order is right?",
+   "o": [
+    "Uhud, Trench, Hudaybiyyah, Khaybar",
+    "Uhud, Hudaybiyyah, Trench, Khaybar",
+    "Trench, Uhud, Khaybar, Hudaybiyyah",
+    "Uhud, Trench, Khaybar, Hudaybiyyah"
+   ],
+   "a": 0,
+   "why": "Rooms three, five, six and seven."
+  },
+  {
+   "q": "A man became Muslim between Khaybar and the conquest of Makkah. In which years could that be?",
+   "o": [
+    "Year five or six",
+    "Year nine",
+    "Year four",
+    "Year seven or eight"
+   ],
+   "a": 3,
+   "why": "Khaybar opens year seven, and the conquest was in Ramadan of year eight."
+  },
+  {
+   "q": "A speaker says: “The Prophet ﷺ arrived in Madinah on 1 Muḥarram, which is why the year starts then.” What is wrong?",
+   "o": [
+    "The Hijri year starts in Ramadan",
+    "The arrival was in Rabīʿ al-Awwal. The count was fixed later, with Muḥarram as its first month",
+    "The count began during his lifetime, on the day of arrival",
+    "Nothing is wrong"
+   ],
+   "a": 1,
+   "why": "The year of the event was chosen, and the calendar kept its usual first month."
+  },
+  {
+   "q": "One book says he lived 63 years and another says about 61. What should you ask first?",
+   "o": [
+    "Which author is lying?",
+    "Which book is older?",
+    "Are they using lunar or solar years?",
+    "Which one is in Arabic?"
+   ],
+   "a": 2,
+   "why": "Two rulers, one length. Lunar years are about eleven days shorter."
+  }
+ ],
+ "recall": [
+  "My ten rooms, in order, with the picture I put in each",
+  "One date I used to be sure of that now belongs in blue ink or pencil"
+ ],
+ "sources": [
+  [
+   "Ibn ʿAbbās on forty, thirteen and ten",
+   "https://hadeethenc.com/en/browse/hadith/65050"
+  ],
+  [
+   "Sahl ibn Saʿd on the start of the calendar, al-Bukhārī 3934 (Arabic)",
+   "https://dorar.net/hadith/sharh/150640"
+  ],
+  [
+   "How the Hijri era began",
+   "https://en.wikipedia.org/wiki/Hijri_era"
+  ],
+  [
+   "Khaybar and its date",
+   "https://dorar.net/en/history/102"
+  ],
+  [
+   "Ibn Kathīr on Surah Al-Fatḥ and Hudaybiyyah",
+   "https://www.alim.org/tafsir/ibn-kathir/48"
+  ],
+  [
+   "The views on the victory in 57:10 (Arabic)",
+   "https://quran-tafsir.net/makky/sura57-aya10.html"
+  ],
+  [
+   "The dates of his birth and death ﷺ",
+   "https://islamqa.info/en/answers/147601"
+  ]
+ ]
+}

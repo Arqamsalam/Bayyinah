@@ -1,0 +1,279 @@
+{
+ "n": 12,
+ "title": "The heart Ibn al-Nafis saw",
+ "sub": "How a doctor in 1242 corrected the most trusted book in medicine, and how to praise him exactly.",
+ "minutes": [
+  17,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words for the chest, the heart and the tools of knowing.",
+  "words": [
+   {
+    "ar": "صَدۡرَكَ",
+    "tr": "ṣadraka",
+    "en": "your chest",
+    "ref": "94:1",
+    "ayah": "أَلَمۡ نَشۡرَحۡ لَكَ صَدۡرَكَ",
+    "mean": "Did We not open your chest for you?",
+    "note": "Ṣadr is the chest, the place around the heart. Here the opening is ease and light."
+   },
+   {
+    "ar": "قَلۡبٌ",
+    "tr": "qalbun",
+    "en": "a heart",
+    "ref": "50:37",
+    "ayah": "لِمَن كَانَ لَهُۥ قَلۡبٌ",
+    "mean": "For whoever has a heart",
+    "note": "Every listener had the organ. The ayah asks for a heart that is awake. Root q-l-b, to turn."
+   },
+   {
+    "ar": "وَٱلۡأَفۡـِٔدَةَ",
+    "tr": "al-afʾidah",
+    "en": "hearts, minds",
+    "ref": "16:78",
+    "ayah": "وَجَعَلَ لَكُمُ ٱلسَّمۡعَ وَٱلۡأَبۡصَٰرَ وَٱلۡأَفۡـِٔدَةَ",
+    "mean": "And gave you hearing, sight and hearts",
+    "note": "Plural of fuʾād. In this ayah it stands with hearing and sight as a tool for knowing."
+   },
+   {
+    "ar": "تَقۡفُ",
+    "tr": "taqfu",
+    "en": "follow",
+    "ref": "17:36",
+    "ayah": "وَلَا تَقۡفُ مَا لَيۡسَ لَكَ بِهِۦ عِلۡمٌۚ",
+    "mean": "Do not follow what you have no knowledge of",
+    "note": "From q-f-w, to walk behind someone. The final wāw has dropped after lā."
+   },
+   {
+    "ar": "مَسۡـُٔولٗا",
+    "tr": "masʾūlan",
+    "en": "asked about",
+    "ref": "17:36",
+    "ayah": "إِنَّ ٱلسَّمۡعَ وَٱلۡبَصَرَ وَٱلۡفُؤَادَ كُلُّ أُوْلَـٰٓئِكَ كَانَ عَنۡهُ مَسۡـُٔولٗا",
+    "mean": "Hearing, sight and heart: about each of these there will be questioning",
+    "note": "A passive participle, from saʾala, to ask."
+   }
+  ],
+  "shadow": {
+   "surah": 94,
+   "name": "Ash-Sharḥ",
+   "note": "It opens with the chest. In ʿanka wizraka, the nūn of ʿanka is hidden before the kāf.",
+   "ayat": [
+    "أَلَمۡ نَشۡرَحۡ لَكَ صَدۡرَكَ",
+    "وَوَضَعۡنَا عَنكَ وِزۡرَكَ",
+    "ٱلَّذِيٓ أَنقَضَ ظَهۡرَكَ",
+    "وَرَفَعۡنَا لَكَ ذِكۡرَكَ",
+    "فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا",
+    "إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرٗا",
+    "فَإِذَا فَرَغۡتَ فَٱنصَبۡ",
+    "وَإِلَىٰ رَبِّكَ فَٱرۡغَب"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Exactly as much as is true",
+  "sets": [
+   {
+    "title": "Whose idea was it?",
+    "intro": "Put each claim with the right name.",
+    "labels": [
+     "Galen",
+     "Ibn Nafis",
+     "Harvey",
+     "Malpighi"
+    ],
+    "items": [
+     {
+      "t": "Blood crosses through unseen pores in the wall",
+      "a": 0,
+      "why": "The old view, trusted for about a thousand years."
+     },
+     {
+      "t": "Blood goes round through the lungs to reach the left side",
+      "a": 1,
+      "why": "Written in 1242."
+     },
+     {
+      "t": "The same blood circles the whole body",
+      "a": 2,
+      "why": "Argued in 1628, partly with numbers."
+     },
+     {
+      "t": "The tiny links in the lung, seen with a microscope",
+      "a": 3,
+      "why": "In a frog’s lung, about 1660."
+     },
+     {
+      "t": "The wall is solid, with no opening",
+      "a": 1,
+      "why": "The step that made a new road necessary."
+     },
+     {
+      "t": "The heart pumps too much to be newly made each hour",
+      "a": 2,
+      "why": "So the same blood must be coming back."
+     }
+    ]
+   },
+   {
+    "title": "Weigh the sentence",
+    "intro": "Is it fair to the evidence?",
+    "labels": [
+     "Too much",
+     "Too little",
+     "Fair"
+    ],
+    "items": [
+     {
+      "t": "He discovered the whole circulation of the blood",
+      "a": 0,
+      "why": "The road through the lungs, not the great circle."
+     },
+     {
+      "t": "He only repeated Galen",
+      "a": 1,
+      "why": "He denied Galen’s pores."
+     },
+     {
+      "t": "His is the earliest description we know of the road through the lungs",
+      "a": 2,
+      "why": "“We know” keeps the sentence honest."
+     },
+     {
+      "t": "Europe certainly copied him",
+      "a": 0,
+      "why": "Possible, and still debated."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "What is the septum?",
+    "The thick wall between the right and left sides of the heart."
+   ],
+   [
+    "Trace the road through the lungs.",
+    "Right side of the heart, lungs, air, then back to the left side."
+   ],
+   [
+    "What did Ibn al-Nafis say about dissection?",
+    "That religious law and his own compassion kept him from it. Some modern anatomists doubt this."
+   ],
+   [
+    "When did his work on the heart come back to light, and where?",
+    "In 1924, when al-Ṭaṭāwī read a manuscript in Berlin."
+   ],
+   [
+    "“He came first, so they learned it from him.” What is missing?",
+    "Evidence of the link. Coming first does not show a cause."
+   ]
+  ],
+  "back": [
+   [
+    "A test catches 90% of the sick and wrongly flags 9% of the healthy. 1 in 100 is ill. You test positive. Roughly what chance?",
+    "About 9%. Most positives come from the large healthy group."
+   ],
+   [
+    "“Only if it has oil does the lamp burn.” Is oil enough?",
+    "No. It is necessary, and not enough by itself."
+   ],
+   [
+    "Which two of the five tests need other chains beside yours?",
+    "Not shādh, and no hidden defect."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "What made the old idea of pores weak, and not merely unseen?",
+   "o": [
+    "Nobody had a microscope",
+    "The wall is thick and solid, and only the theory needed the pores",
+    "Galen was not a Muslim",
+    "The Canon never mentioned the heart"
+   ],
+   "a": 1,
+   "why": "Unseen alone proves little. Here the wall itself spoke against them."
+  },
+  {
+   "q": "Which statement about Ibn al-Nafis is the most accurate?",
+   "o": [
+    "He discovered the full circulation",
+    "He was the first to see capillaries",
+    "He proved his view by many dissections",
+    "He described the passage of blood through the lungs"
+   ],
+   "a": 3,
+   "why": "The great circle was Harvey, the capillaries Malpighi, and he himself says he did not dissect."
+  },
+  {
+   "q": "He said there must be links between two vessels in the lung. Later they were seen. What was his statement at the time?",
+   "o": [
+    "A prediction that could be checked",
+    "A proven observation",
+    "A lucky guess with no reason",
+    "A translation from Galen"
+   ],
+   "a": 0,
+   "why": "Once the wall was closed, the links were required by everything else."
+  },
+  {
+   "q": "A book says: “Servetus wrote after Ibn al-Nafis, so he took it from him.” What is the problem?",
+   "o": [
+    "Servetus wrote earlier",
+    "Ibn al-Nafis never wrote it down",
+    "Order in time does not show that one caused the other",
+    "Ideas can never travel between languages"
+   ],
+   "a": 2,
+   "why": "It may be true. It still needs evidence of the link."
+  },
+  {
+   "q": "What kind of step is this? “If blood crossed the wall, there would be openings. There are none. So it does not cross.”",
+   "o": [
+    "A trap: denying the first part",
+    "A safe step: the second part is false, so the first is false",
+    "A trap: affirming the second part",
+    "Not an argument at all"
+   ],
+   "a": 1,
+   "why": "The contrapositive, from Day 1."
+  }
+ ],
+ "recall": [
+  "The road of the blood, as I would draw it for a child",
+  "Something I repeat because a respected person said it, and what I would expect to see if it were true"
+ ],
+ "sources": [
+  [
+   "Ibn al-Nafis and the pulmonary circulation",
+   "https://hekint.org/2017/12/20/ibn-al-nafis-pulmonary-circulation/"
+  ],
+  [
+   "Ibn Nafis, a review",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2964710/"
+  ],
+  [
+   "The question of dissection (2014)",
+   "https://faseb.onlinelibrary.wiley.com/doi/abs/10.1096/fasebj.28.1_supplement.543.9"
+  ],
+  [
+   "The discovery of pulmonary circulation, from Imhotep to Harvey",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4220440/"
+  ],
+  [
+   "William Harvey",
+   "https://web.stanford.edu/class/history13/Readings/harvey.html"
+  ],
+  [
+   "Servetus and the question of influence",
+   "https://academic.oup.com/eurheartj/article/37/35/2691/2197485"
+  ]
+ ]
+}

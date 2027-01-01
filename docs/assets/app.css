@@ -198,6 +198,7 @@ summary{cursor:pointer;font-weight:600;padding:14px 0}details p{padding:0 0 16px
 .sort .st{font-size:1.06rem;font-weight:550}.sort .ar{font-size:1.45rem;text-align:center;margin-top:6px}
 .labels{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:14px}
 .labels button{border:2px solid var(--line);background:none;border-radius:12px;min-height:50px;padding:8px 10px;font-weight:650}
+@media (max-width:560px){.labels:has(button:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}}
 .labels button:not([disabled]):hover{border-color:var(--act)}
 .labels button[disabled]{cursor:default;color:var(--soft)}.labels .right[disabled]{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
 .because{margin-top:14px;outline:0;animation:rise .3s}.because b{color:var(--ok)}.because.no b{color:var(--no)}

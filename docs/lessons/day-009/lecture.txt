@@ -1,326 +1,356 @@
-Host A: Read me two headlines. The first one says: Doctor bites dog. The second says: Dog bites doctor. Same three words. What changed?
+A headline in the wrong order.
 
-Host B: The order. And with it, who did the biting.
+Teacher: Read me two headlines. The first one says: Doctor bites dog. The second says: Dog bites doctor. Same three words. What changed?
 
-Host A: In English, order is the law. Move the words, and you move the teeth. Now imagine a language where each word wears a name badge. One badge says, I did it. Another says, it was done to me. If everybody wears a badge, what happens to the word order?
+Student: The order. And with it, who did the biting.
 
-Host B: I suppose the words could stand anywhere, and you would still know who bit whom.
+Teacher: In English, order is the law. Move the words, and you move the teeth. Now imagine a language where each word wears a name badge. One badge says, I did it. Another says, it was done to me. If everybody wears a badge, what happens to the word order?
 
-Host A: That is Arabic. The badges are the short vowels at the ends of words. And that raises a much better question. If the order is free, then when a speaker moves a word to the front... why?
+Student: I suppose the words could stand anywhere, and you would still know who bit whom.
 
-Host B: Because they can?
+Teacher: That is Arabic. The badges are the short vowels at the ends of words. And that raises a much better question. If the order is free, then when a speaker moves a word to the front... why?
 
-Host A: Nobody moves furniture just because they can. They move it because they want you to see it first. And today we meet an ayah where a small vowel tells you that something has been moved.
+Student: Because they can?
 
-Host A: Three things today. One: in Arabic, a word can move forward and keep its job. Its ending tells you the job. Two: when it moves, ask what the speaker wants you to notice. And three: be careful. Moving a word forward often suggests ONLY this, but not always, and a great grammarian will object.
+Teacher: Nobody moves furniture just because they can. They move it because they want you to see it first. And today we meet an ayah where a small vowel tells you that something has been moved.
 
-Host B: The job stays. The spotlight moves. And do not be too sure about only.
+Three things today.
 
-Host A: If today is busy, the first half is enough for the quiz. I will tell you when you reach it.
+Teacher: Three things today. One: in Arabic, a word can move forward and keep its job. Its ending tells you the job. Two: when it moves, ask what the speaker wants you to notice. And three: be careful. Moving a word forward often suggests ONLY this, but not always, and a great grammarian will object.
 
-Host A: ۞لَّيۡسَ ٱلۡبِرَّ أَن تُوَلُّواْ وُجُوهَكُمۡ قِبَلَ ٱلۡمَشۡرِقِ وَٱلۡمَغۡرِبِ وَلَٰكِنَّ ٱلۡبِرَّ مَنۡ ءَامَنَ بِٱللَّهِ وَٱلۡيَوۡمِ
+Student: The job stays. The spotlight moves. And do not be too sure about only.
 
-Host A: These are the opening words of a long ayah in Surah Al-Baqarah. Laysa al-birra an tuwallu wujuhakum. Righteousness is not that you turn your faces toward the east and the west.
+Teacher: If today is busy, the first half is enough for the quiz. I will tell you when you reach it.
 
-Host B: And laysa means is not.
+The sentence that turns round.
 
-Host A: It does. And laysa has a habit. It takes a sentence with two parts, a subject and a piece of news about it. It gives the subject a damma, and it gives the news a fatha. So you would expect... which word to have the damma?
+۞لَّيۡسَ ٱلۡبِرَّ أَن تُوَلُّواْ وُجُوهَكُمۡ قِبَلَ ٱلۡمَشۡرِقِ وَٱلۡمَغۡرِبِ وَلَٰكِنَّ ٱلۡبِرَّ مَنۡ ءَامَنَ بِٱللَّهِ وَٱلۡيَوۡمِ
 
-Host B: Al-birr. It comes right after laysa. So, laysa al-birru.
+Teacher: These are the opening words of a long ayah in Surah Al-Baqarah. Laysa al-birra an tuwallu wujuhakum. Righteousness is not that you turn your faces toward the east and the west.
 
-Host A: That is the sensible guess, and it is the one most of us make. But in the recitation of Hafs, which most of the Muslim world reads, it is al-birra. Fatha. So what is al-birr?
+Student: And laysa means is not.
 
-Host B: If it has the fatha, it is not the subject. It is the news. The predicate.
+Teacher: It does. And laysa has a habit. It takes a sentence with two parts, a subject and a piece of news about it. It gives the subject a damma, and it gives the news a fatha. So you would expect... which word to have the damma?
 
-Host A: Then where is the subject?
+Student: Al-birr. It comes right after laysa. So, laysa al-birru.
 
-Host B: It has to be what comes after. That you turn your faces.
+Teacher: That is the sensible guess, and it is the one most of us make. But in the recitation of Hafs, which most of the Muslim world reads, it is al-birra. Fatha. So what is al-birr?
 
-Host A: Yes. The whole phrase, that you turn your faces, acts as one noun. It means your turning. So underneath, the sentence says: your turning of faces is not righteousness. And the word righteousness has been carried to the front.
+Student: If it has the fatha, it is not the subject. It is the news. The predicate.
 
-Host B: Like a waiter who serves the dessert first.
+Teacher: Then where is the subject?
 
-Host A: And you still know it is dessert. That is the point. Position changed, job unchanged. The vowel is the label that survives the move.
+Student: It has to be what comes after. That you turn your faces.
 
-Host B: But do all the readers read it that way?
+Teacher: Yes. The whole phrase, that you turn your faces, acts as one noun. It means your turning. So underneath, the sentence says: your turning of faces is not righteousness. And the word righteousness has been carried to the front.
 
-Host A: No, and this matters. Among the well known readings, Hafs and Hamzah read al-birra with a fatha. The others read al-birru, with a damma. Al-Qurtubi explains both. With a damma, al-birr is simply the subject, in its normal seat. With a fatha, it is the predicate brought forward. He calls both readings good.
+Student: Like a waiter who serves the dessert first.
 
-Host B: So the meaning changes between them?
+Teacher: And you still know it is dessert. That is the point. Position changed, job unchanged. The vowel is the label that survives the move.
 
-Host A: The message is the same: turning east or west is not the whole of goodness. What differs is where the sentence puts its weight. And here is a lovely clue. In the same surah, at ayah 189, we find wa laysa al-birru, bi an ta'tu al-buyut. Righteousness is not that you enter houses from the back.
+Student: But do all the readers read it that way?
 
-Host A: وَلَيۡسَ ٱلۡبِرُّ بِأَن تَأۡتُواْ ٱلۡبُيُوتَ مِن ظُهُورِهَا وَلَٰكِنَّ ٱلۡبِرَّ مَنِ ٱتَّقَىٰۗ وَأۡتُواْ ٱلۡبُيُوتَ مِنۡ أَبۡوَٰبِهَاۚ وَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تُفۡلِحُونَ
+Teacher: No, and this matters. Among the well known readings, Hafs and Hamzah read al-birra with a fatha. The others read al-birru, with a damma. Al-Qurtubi explains both. With a damma, al-birr is simply the subject, in its normal seat. With a fatha, it is the predicate brought forward. He calls both readings good.
 
-Host B: There it is al-birru. Damma.
+Student: So the meaning changes between them?
 
-Host A: And there all the readers agree. Why? Look at the second half. It begins with a bi, attached to it. That bi marks the predicate. So the predicate is already taken, and al-birr must be the subject.
+Teacher: The message is the same: turning east or west is not the whole of goodness. What differs is where the sentence puts its weight. And here is a lovely clue. In the same surah, at ayah 189, we find wa laysa al-birru, bi an ta'tu al-buyut. Righteousness is not that you enter houses from the back.
 
-Host B: So the bi is like a second badge.
+وَلَيۡسَ ٱلۡبِرُّ بِأَن تَأۡتُواْ ٱلۡبُيُوتَ مِن ظُهُورِهَا وَلَٰكِنَّ ٱلۡبِرَّ مَنِ ٱتَّقَىٰۗ وَأۡتُواْ ٱلۡبُيُوتَ مِنۡ أَبۡوَٰبِهَاۚ وَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تُفۡلِحُونَ
 
-Host A: Exactly so. And Al-Qurtubi notes that in the personal copies of two Companions, Ubayy and Ibn Mas'ud, the wording of 177 itself came with that bi. That would make the second part the predicate, and the first word the subject.
+Student: There it is al-birru. Damma.
 
-Host B: Pause and answer. In the reading of Hafs, what job does al-birra have in ayah 177, and how do you know? [pause]
+Teacher: And there all the readers agree. Why? Look at the second half. It begins with a bi, attached to it. That bi marks the predicate. So the predicate is already taken, and al-birr must be the subject.
 
-Host A: It is the predicate of laysa, moved forward. You know from the fatha.
+Student: So the bi is like a second badge.
 
-Host A: Now the deeper question. Why bring righteousness to the front? Think about what the people were arguing over. Many early commentators connect this ayah to the quarrel about the direction of prayer. Which way should a person face? Some held to one direction, some to another, and some Muslims had just been turned toward the Kaaba.
+Teacher: Exactly so. And Al-Qurtubi notes that in the personal copies of two Companions, Ubayy and Ibn Mas'ud, the wording of 177 itself came with that bi. That would make the second part the predicate, and the first word the subject.
 
-Host B: So everybody was asking: what counts as righteousness?
+Student: Pause and answer. In the reading of Hafs, what job does al-birra have in ayah 177, and how do you know? ... ... ...
 
-Host A: That is the word on everybody's mind. So the ayah picks it up first. It is as if someone says, Righteousness? You are all talking about righteousness. It is not merely which way you face.
+Teacher: It is the predicate of laysa, moved forward. You know from the fatha.
 
-Host B: The word under discussion goes to the front of the line.
+Why would anyone move it.
 
-Host A: And now meet the man who gave this idea its classic form. Al-Jurjani, who died in the eleventh century, wrote a book called the Proofs of Inimitability. He asked why the Qur'an's word order moves people so. And he began his chapter on fronting and delaying with a remark from Sibawayh, the father of Arabic grammar.
+Teacher: Now the deeper question. Why bring righteousness to the front? Think about what the people were arguing over. Many early commentators connect this ayah to the quarrel about the direction of prayer. Which way should a person face? Some held to one direction, some to another, and some Muslims had just been turned toward the Kaaba.
 
-Host B: What did Sibawayh say?
+Student: So everybody was asking: what counts as righteousness?
 
-Host A: Speaking about the doer and the one acted upon, he said, in effect: they seem to put first what they most need to make clear, and what they care about more. That is all. And Al-Jurjani complains that people repeat the sentence, and stop there, as if caring needed no explanation.
+Teacher: That is the word on everybody's mind. So the ayah picks it up first. It is as if someone says, Righteousness? You are all talking about righteousness. It is not merely which way you face.
 
-Host B: So he wants to know why they care.
+Student: The word under discussion goes to the front of the line.
 
-Host A: Yes, and he gives a picture. Suppose a dangerous rebel has been terrorising the roads, a man of the Kharijites, and a man called Zayd kills him. What do people want to hear first?
+Teacher: And now meet the man who gave this idea its classic form. Al-Jurjani, who died in the eleventh century, wrote a book called the Proofs of Inimitability. He asked why the Qur'an's word order moves people so. And he began his chapter on fronting and delaying with a remark from Sibawayh, the father of Arabic grammar.
 
-Host B: That the rebel is dead. Who killed him hardly matters.
+Student: What did Sibawayh say?
 
-Host A: So you say: killed the Kharijite, Zayd. The victim moves forward. Now change the story. A quiet, harmless man, whom nobody would suspect, kills somebody. What is the shocking part?
+Teacher: Speaking about the doer and the one acted upon, he said, in effect: they seem to put first what they most need to make clear, and what they care about more. That is all. And Al-Jurjani complains that people repeat the sentence, and stop there, as if caring needed no explanation.
 
-Host B: That HE did it. So the killer comes first.
+Student: So he wants to know why they care.
 
-Host A: Same grammar, same endings, same facts. Only the spotlight moves, and it goes wherever the listener's surprise is. That is the whole method. Do not ask only, can this word move? Ask, what does the listener most need to hear?
+Teacher: Yes, and he gives a picture. Suppose a dangerous rebel has been terrorising the roads, a man of the Kharijites, and a man called Zayd kills him. What do people want to hear first?
 
-Host B: Pause and answer. A town has waited months for news of a lost child. A shepherd finds her. In a language with name badges, which word would you put first? [pause]
+Student: That the rebel is dead. Who killed him hardly matters.
 
-Host A: The child. Found the child, a shepherd. That is what the town has been waiting to hear.
+Teacher: So you say: killed the Kharijite, Zayd. The victim moves forward. Now change the story. A quiet, harmless man, whom nobody would suspect, kills somebody. What is the shocking part?
 
-Host A: Before we leave ayah 177, there is a second surprise, and it catches good students. The ayah goes on: wa lakinna al-birra man amana. But righteousness is who believes.
+Student: That HE did it. So the killer comes first.
 
-Host B: Al-birra again, with a fatha. So it is the predicate brought forward, like before.
+Teacher: Same grammar, same endings, same facts. Only the spotlight moves, and it goes wherever the listener's surprise is. That is the whole method. Do not ask only, can this word move? Ask, what does the listener most need to hear?
 
-Host A: A very sensible mistake. Look at what stands in front of it.
+Student: Pause and answer. A town has waited months for news of a lost child. A shepherd finds her. In a language with name badges, which word would you put first? ... ... ...
 
-Host B: Lakinna.
+Teacher: The child. Found the child, a shepherd. That is what the town has been waiting to hear.
 
-Host A: And lakinna behaves the opposite way to laysa. Lakinna gives its SUBJECT the fatha. So here al-birra is the subject, in its ordinary seat.
+One more piece of the sentence.
 
-Host B: Two identical words with identical vowels, and two different jobs.
+Teacher: Before we leave ayah 177, there is a second surprise, and it catches good students. The ayah goes on: wa lakinna al-birra man amana. But righteousness is who believes.
 
-Host A: Which teaches the rule. The vowel alone does not tell you the job. The vowel AND the word governing it tell you the job. Always ask, who put this vowel here?
+Student: Al-birra again, with a fatha. So it is the predicate brought forward, like before.
 
-Host B: But wait. Righteousness is not a person. How can righteousness be, who believes?
+Teacher: A very sensible mistake. Look at what stands in front of it.
 
-Host A: The grammarians give two answers. Either a word is understood: righteousness is the righteousness of the one who believes. Or righteousness stands for the righteous person, as we might call someone goodness itself. Either way, the ayah refuses to give you an idea floating in the air. It points at a human being who believes, gives, prays, keeps promises and is patient.
+Student: Lakinna.
 
-Host B: And that is why the list is so long.
+Teacher: And lakinna behaves the opposite way to laysa. Lakinna gives its SUBJECT the fatha. So here al-birra is the subject, in its ordinary seat.
 
-Host A: Belief comes first, then giving wealth while still loving it, then prayer and zakah, then keeping one's word, then patience. It is a whole person, not one direction.
+Student: Two identical words with identical vowels, and two different jobs.
 
-Host B: There is a word near the end that always puzzled me. Al-mufun has a waw, but al-sabirin, the patient, has a ya. They are joined, so why do they not match?
+Teacher: Which teaches the rule. The vowel alone does not tell you the job. The vowel AND the word governing it tell you the job. Always ask, who put this vowel here?
 
-Host A: A fine catch. The patient ones are lifted out of the line. The grammarians call it the accusative of praise, as though the speaker pauses and says: and especially, the patient. A break in the pattern is another way of switching on a spotlight.
+Student: But wait. Righteousness is not a person. How can righteousness be, who believes?
 
-Host B: So a change of vowel can mean, stop and look.
+Teacher: The grammarians give two answers. Either a word is understood: righteousness is the righteousness of the one who believes. Or righteousness stands for the righteous person, as we might call someone goodness itself. Either way, the ayah refuses to give you an idea floating in the air. It points at a human being who believes, gives, prays, keeps promises and is patient.
 
-Host A: Keep that thought. Pause and answer. In, wa lakinna al-birra, why is there a fatha? [pause] Because al-birra is the subject of lakinna, which puts a fatha on its subject.
+Student: And that is why the list is so long.
 
-Host A: If this is all the time you have, stop here. You are ready for the quiz. In a sentence: a word can move and keep its job, the ending and the governing word show the job, and the move tells you what the speaker wants you to see. What follows goes deeper.
+Teacher: Belief comes first, then giving wealth while still loving it, then prayer and zakah, then keeping one's word, then patience. It is a whole person, not one direction.
 
-Host B: And I am staying.
+Student: There is a word near the end that always puzzled me. Al-mufun has a waw, but al-sabirin, the patient, has a ya. They are joined, so why do they not match?
 
-Host A: Let us see the badges save a meaning. Listen.
+Teacher: A fine catch. The patient ones are lifted out of the line. The grammarians call it the accusative of praise, as though the speaker pauses and says: and especially, the patient. A break in the pattern is another way of switching on a spotlight.
 
-Host A: وَمِنَ ٱلنَّاسِ وَٱلدَّوَآبِّ وَٱلۡأَنۡعَٰمِ مُخۡتَلِفٌ أَلۡوَٰنُهُۥ كَذَٰلِكَۗ إِنَّمَا يَخۡشَى ٱللَّهَ مِنۡ عِبَادِهِ ٱلۡعُلَمَـٰٓؤُاْۗ إِنَّ ٱللَّهَ عَزِيزٌ غَفُورٌ
+Student: So a change of vowel can mean, stop and look.
 
-Host A: The part we want says: innama yakhsha Allaha min ibadihi al-ulama. The verb, then the name of Allah with a fatha, and at the very end, al-ulama, the people of knowledge, with a damma.
+Teacher: Keep that thought. Pause and answer. In, wa lakinna al-birra, why is there a fatha? ... ... ... Because al-birra is the subject of lakinna, which puts a fatha on its subject.
 
-Host B: So the fatha marks the one who is feared, and the damma marks the ones who fear. Only those who know truly fear Allah.
+If you must stop, stop here.
 
-Host A: Yes. If an English speaker followed the order, they would read it backwards, with a meaning that is impossible: that Allah fears the scholars.
+Teacher: If this is all the time you have, stop here. You are ready for the quiz. In a sentence: a word can move and keep its job, the ending and the governing word show the job, and the move tells you what the speaker wants you to see. What follows goes deeper.
 
-Host B: One vowel between a beautiful meaning and a terrible one.
+Student: And I am staying.
 
-Host A: And notice the little word innama. It usually narrows things down, and the narrowing tends to fall on what comes last. So the sentence holds the people of knowledge back until the end, and then delivers them.
+Who fears, and who tests.
 
-Host B: So sometimes it is delaying, not fronting, that gives the weight.
+Teacher: Let us see the badges save a meaning. Listen.
 
-Host A: Well seen. Now a second one. In ayah 124 of Al-Baqarah we read: wa idh ibtala Ibrahima rabbuhu. And when his Lord tested Ibrahim. Which word is doing the testing?
+وَمِنَ ٱلنَّاسِ وَٱلدَّوَآبِّ وَٱلۡأَنۡعَٰمِ مُخۡتَلِفٌ أَلۡوَٰنُهُۥ كَذَٰلِكَۗ إِنَّمَا يَخۡشَى ٱللَّهَ مِنۡ عِبَادِهِ ٱلۡعُلَمَـٰٓؤُاْۗ إِنَّ ٱللَّهَ عَزِيزٌ غَفُورٌ
 
-Host B: Rabbuhu, his Lord. Damma. So Ibrahima has the fatha and was tested.
+Teacher: The part we want says: innama yakhsha Allaha min ibadihi al-ulama. The verb, then the name of Allah with a fatha, and at the very end, al-ulama, the people of knowledge, with a damma.
 
-Host A: The one tested comes first. Two reasons work together here. The story is about Ibrahim, so he is the one we are waiting for. And there is a grammatical reason. Rabbuhu means HIS Lord. Whose?
+Student: So the fatha marks the one who is feared, and the damma marks the ones who fear. Only those who know truly fear Allah.
 
-Host B: Ibrahim's.
+Teacher: Yes. If an English speaker followed the order, they would read it backwards, with a meaning that is impossible: that Allah fears the scholars.
 
-Host A: A pronoun likes to have its owner already on the stage. Put Ibrahim first, and by the time you hear his, you know who he is. Turn the order round, and the pronoun would point at somebody who has not walked in yet, in a way the grammarians dislike.
+Student: One vowel between a beautiful meaning and a terrible one.
 
-Host B: So the order is doing courtesy to the pronoun.
+Teacher: And notice the little word innama. It usually narrows things down, and the narrowing tends to fall on what comes last. So the sentence holds the people of knowledge back until the end, and then delivers them.
 
-Host A: A good way to remember it. Pause and answer. In, innama yakhsha Allaha min ibadihi al-ulama, who is doing the fearing? [pause] The people of knowledge. Their damma says so.
+Student: So sometimes it is delaying, not fronting, that gives the weight.
 
-Host A: Now for one of the most elegant questions ever asked about word order. Here are two ayat. First, the second ayah of Al-Baqarah.
+Teacher: Well seen. Now a second one. In ayah 124 of Al-Baqarah we read: wa idh ibtala Ibrahima rabbuhu. And when his Lord tested Ibrahim. Which word is doing the testing?
 
-Host A: ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ هُدٗى لِّلۡمُتَّقِينَ
+Student: Rabbuhu, his Lord. Damma. So Ibrahima has the fatha and was tested.
 
-Host A: La rayba fihi. No doubt in it. Now, Surah Al-Saffat, about the drink of paradise.
+Teacher: The one tested comes first. Two reasons work together here. The story is about Ibrahim, so he is the one we are waiting for. And there is a grammatical reason. Rabbuhu means HIS Lord. Whose?
 
-Host A: لَا فِيهَا غَوۡلٞ وَلَا هُمۡ عَنۡهَا يُنزَفُونَ
+Student: Ibrahim's.
 
-Host A: La fiha ghawl. Not in it any harm. Do you see the difference?
+Teacher: A pronoun likes to have its owner already on the stage. Put Ibrahim first, and by the time you hear his, you know who he is. Turn the order round, and the pronoun would point at somebody who has not walked in yet, in a way the grammarians dislike.
 
-Host B: In the first, doubt comes before in it. In the second, in it comes before the harm.
+Student: So the order is doing courtesy to the pronoun.
 
-Host A: Al-Zamakhshari asks exactly that. Why not say in the first ayah: not in it doubt, to match the other?
+Teacher: A good way to remember it. Pause and answer. In, innama yakhsha Allaha min ibadihi al-ulama, who is doing the fearing? ... ... ... The people of knowledge. Their damma says so.
 
-Host B: And what is his answer?
+In it, or not in it.
 
-Host A: Fronting, in it, would set this thing against other things. In the Saffat ayah, that is just what is meant. The drink of paradise is being compared with the wine of this world. Not in THIS one is the harm, unlike that one.
+Teacher: Now for one of the most elegant questions ever asked about word order. Here are two ayat. First, the second ayah of Al-Baqarah.
 
-Host B: So in it first means, in this, unlike the others.
+ذَٰلِكَ ٱلۡكِتَٰبُ لَا رَيۡبَۛ فِيهِۛ هُدٗى لِّلۡمُتَّقِينَ
 
-Host A: Now try that on the Book. Not in this book is there doubt.
+Teacher: La rayba fihi. No doubt in it. Now, Surah Al-Saffat, about the drink of paradise.
 
-Host B: That hints that some other book does have doubt in it.
+لَا فِيهَا غَوۡلٞ وَلَا هُمۡ عَنۡهَا يُنزَفُونَ
 
-Host A: And that is not what the ayah is about. It is denying doubt about the Qur'an, against those who called it doubtful. So the doubt comes first, to be struck down, and in it follows quietly.
+Teacher: La fiha ghawl. Not in it any harm. Do you see the difference?
 
-Host B: The same two pieces, arranged twice, for two different purposes.
+Student: In the first, doubt comes before in it. In the second, in it comes before the harm.
 
-Host A: Picture a shop sign. One says, no sugar here. It means go next door if you want it. The other says, sugar free. It is simply describing itself. Order can carry that difference.
+Teacher: Al-Zamakhshari asks exactly that. Why not say in the first ayah: not in it doubt, to match the other?
 
-Host B: Pause and answer. Why would fronting, in it, have been unhelpful in the second ayah of Al-Baqarah? [pause]
+Student: And what is his answer?
 
-Host A: It would suggest a comparison, as if doubt were in other books but not this one, which is not the point being made.
+Teacher: Fronting, in it, would set this thing against other things. In the Saffat ayah, that is just what is meant. The drink of paradise is being compared with the wine of this world. Not in THIS one is the harm, unlike that one.
 
-Host A: Now the most familiar example of all, which you recite every day.
+Student: So in it first means, in this, unlike the others.
 
-Host A: إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ
+Teacher: Now try that on the Book. Not in this book is there doubt.
 
-Host A: Iyyaka na'budu. The ordinary order would be na'buduka, we worship You, with You attached at the end. Instead the pronoun steps out to the front and stands alone.
+Student: That hints that some other book does have doubt in it.
 
-Host B: Only You we worship.
+Teacher: And that is not what the ayah is about. It is denying doubt about the Qur'an, against those who called it doubtful. So the doubt comes first, to be struck down, and in it follows quietly.
 
-Host A: That is how Al-Zamakhshari reads it. He holds that when the object comes before its verb, it is to single it out. And many commentators and teachers of rhetoric follow him.
+Student: The same two pieces, arranged twice, for two different purposes.
 
-Host B: Then it is settled.
+Teacher: Picture a shop sign. One says, no sugar here. It means go next door if you want it. The other says, sugar free. It is simply describing itself. Order can carry that difference.
 
-Host A: It is not. Enter Abu Hayyan, a grammarian from Andalusia who later taught in Cairo, and who wrote a large commentary called the Ocean. He disagrees. He says that bringing the object forward shows attention and importance, not restriction, and he points back to Sibawayh.
+Student: Pause and answer. Why would fronting, in it, have been unhelpful in the second ayah of Al-Baqarah? ... ... ...
 
-Host B: But surely we do worship Allah alone.
+Teacher: It would suggest a comparison, as if doubt were in other books but not this one, which is not the point being made.
 
-Host A: Of course, and Abu Hayyan would not dream of denying it. That is the crucial distinction. The question is not WHETHER Allah alone is worshipped. The Qur'an says that in many places. The question is whether THIS grammatical move, by itself, proves it.
+Only You, and an objection.
 
-Host B: Ah. Yesterday's question. Does it follow, or is it what was meant?
+Teacher: Now the most familiar example of all, which you recite every day.
 
-Host A: Exactly that pair. Suppose someone says, Zayd I greeted. Is it certain they greeted nobody else?
+إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ
 
-Host B: No. They may just be answering a question about Zayd.
+Teacher: Iyyaka na'budu. The ordinary order would be na'buduka, we worship You, with You attached at the end. Instead the pronoun steps out to the front and stands alone.
 
-Host A: So fronting often suggests only, especially when the setting calls for it. It is a strong signal. It is not a proof that stands on its own. Ibn Ashur, a commentator of the last century, records that Ibn al-Hajib also held that it shows importance without restriction, while Ibn Ashur himself reads a true restriction in this ayah from its setting.
+Student: Only You we worship.
 
-Host B: So the careful sentence is: fronting draws the eye, and the context tells you whether it also shuts the door.
+Teacher: That is how Al-Zamakhshari reads it. He holds that when the object comes before its verb, it is to single it out. And many commentators and teachers of rhetoric follow him.
 
-Host A: I could not say it better. Pause and answer. What did Abu Hayyan say fronting shows? [pause] Attention and importance, not necessarily restriction.
+Student: Then it is settled.
 
-Host A: Stay with that ayah a little longer, because it holds two more questions about order. It does not say, only You we worship and ask for help. It says iyyaka twice. Why repeat it?
+Teacher: It is not. Enter Abu Hayyan, a grammarian from Andalusia who later taught in Cairo, and who wrote a large commentary called the Ocean. He disagrees. He says that bringing the object forward shows attention and importance, not restriction, and he points back to Sibawayh.
 
-Host B: It sounds fuller.
+Student: But surely we do worship Allah alone.
 
-Host A: It does, and Abu Hayyan gives a reason. Repeating it puts worship in one complete sentence and seeking help in another. Each request stands on its own feet. Nobody can think that one is a mere tail of the other.
+Teacher: Of course, and Abu Hayyan would not dream of denying it. That is the crucial distinction. The question is not WHETHER Allah alone is worshipped. The Qur'an says that in many places. The question is whether THIS grammatical move, by itself, proves it.
 
-Host B: Like writing two separate orders, instead of adding the second in the margin.
+Student: Ah. Yesterday's question. Does it follow, or is it what was meant?
 
-Host A: And the second question. Why is worship named before asking for help? Surely I need help in order to worship at all.
+Teacher: Exactly that pair. Suppose someone says, Zayd I greeted. Is it certain they greeted nobody else?
 
-Host B: That was going to be my objection. The help should come first.
+Student: No. They may just be answering a question about Zayd.
 
-Host A: In time, yes, help is needed from the start. But the order of words is not always the order of events. Al-Zamakhshari points to good manners in asking: you present what brings you near before you present what you need.
+Teacher: So fronting often suggests only, especially when the setting calls for it. It is a strong signal. It is not a proof that stands on its own. Ibn Ashur, a commentator of the last century, records that Ibn al-Hajib also held that it shows importance without restriction, while Ibn Ashur himself reads a true restriction in this ayah from its setting.
 
-Host B: As one does with a person one respects. A greeting and a kindness, and then the request.
+Student: So the careful sentence is: fronting draws the eye, and the context tells you whether it also shuts the door.
 
-Host A: So the word order can follow time, or importance, or courtesy. That is why the question, why is this first, never has one automatic answer. You have to look.
+Teacher: I could not say it better. Pause and answer. What did Abu Hayyan say fronting shows? ... ... ... Attention and importance, not necessarily restriction.
 
-Host B: Pause and answer. Why is iyyaka repeated, on Abu Hayyan's account? [pause]
+Twice, and in that order.
 
-Host A: So that worship and seeking help each stand in a full sentence of their own.
+Teacher: Stay with that ayah a little longer, because it holds two more questions about order. It does not say, only You we worship and ask for help. It says iyyaka twice. Why repeat it?
 
-Host A: Now your turn, fast. I say a short English version of an Arabic order, and you tell me what has stepped forward. One. To Allah belongs the unseen. In Arabic, to Allah comes first.
+Student: It sounds fuller.
 
-Host B: The belonging. It stresses whose it is.
+Teacher: It does, and Abu Hayyan gives a reason. Repeating it puts worship in one complete sentence and seeking help in another. Each request stands on its own feet. Nobody can think that one is a mere tail of the other.
 
-Host A: Two. You alone we ask.
+Student: Like writing two separate orders, instead of adding the second in the margin.
 
-Host B: The one asked has come forward.
+Teacher: And the second question. Why is worship named before asking for help? Surely I need help in order to worship at all.
 
-Host A: Three. In gardens they will be, where the usual start would be they.
+Student: That was going to be my objection. The help should come first.
 
-Host B: The place steps into the light.
+Teacher: In time, yes, help is needed from the start. But the order of words is not always the order of events. Al-Zamakhshari points to good manners in asking: you present what brings you near before you present what you need.
 
-Host A: Four. A headline: Arrested, the minister.
+Student: As one does with a person one respects. A greeting and a kindness, and then the request.
 
-Host B: The event is the shock, and then you learn who.
+Teacher: So the word order can follow time, or importance, or courtesy. That is why the question, why is this first, never has one automatic answer. You have to look.
 
-Host A: Five. The careful one. Somebody tells you that a word has been fronted, so it MUST mean only. What do you say?
+Student: Pause and answer. Why is iyyaka repeated, on Abu Hayyan's account? ... ... ...
 
-Host B: I say, it may. Show me the setting. Fronting points the finger. It does not always lock the door.
+Teacher: So that worship and seeking help each stand in a full sentence of their own.
 
-Host A: That is the sentence to carry out of today.
+Five quick ones.
 
-Host B: And if somebody has no setting to show me?
+Teacher: Now your turn, fast. I say a short English version of an Arabic order, and you tell me what has stepped forward. One. To Allah belongs the unseen. In Arabic, to Allah comes first.
 
-Host A: Then you hold the claim lightly. You may say, this draws attention to it. You may not yet say, this excludes everything else. A good reader keeps those two sentences apart.
+Student: The belonging. It stresses whose it is.
 
-Host A: Let us practise the method on your own English, which lacks badges and still finds ways. Say, I did not take the money.
+Teacher: Two. You alone we ask.
 
-Host B: I did not take the money.
+Student: The one asked has come forward.
 
-Host A: Now put your weight on the very first word.
+Teacher: Three. In gardens they will be, where the usual start would be they.
 
-Host B: I did not take it. Somebody else did.
+Student: The place steps into the light.
 
-Host A: Now put your weight on the very last word.
+Teacher: Four. A headline: Arrested, the minister.
 
-Host B: I took something, but not the money.
+Student: The event is the shock, and then you learn who.
 
-Host A: English does with the voice what Arabic can also do with position. And the written page cannot carry your voice. So when Arabic moves a word, it is putting the voice onto the page.
+Teacher: Five. The careful one. Somebody tells you that a word has been fronted, so it MUST mean only. What do you say?
 
-Host B: And if I want to read a sentence properly, what are my steps?
+Student: I say, it may. Show me the setting. Fronting points the finger. It does not always lock the door.
 
-Host A: Three. First, find the word that governs: laysa, inna, lakinna, or a verb. Second, read the endings, and give every word its job. Third, and only third, ask whether anything has left its usual seat, and why.
+Teacher: That is the sentence to carry out of today.
 
-Host B: Jobs before reasons.
+Student: And if somebody has no setting to show me?
 
-Host A: Because a beautiful reason built on a wrong job is a beautiful mistake. Many a fine reflection has started from reading a word as the subject when it was the object.
+Teacher: Then you hold the claim lightly. You may say, this draws attention to it. You may not yet say, this excludes everything else. A good reader keeps those two sentences apart.
 
-Host B: Let me test myself. If I hear, laysa al-birra, and I skip step two, I make al-birr the subject and get the sentence inside out.
+A small workshop.
 
-Host A: And if you skip step three, you get the grammar right and miss why it was said that way.
+Teacher: Let us practise the method on your own English, which lacks badges and still finds ways. Say, I did not take the money.
 
-Host A: One bridge to yesterday. You learned that the order inside an IF matters. Rain, then wet street, is not the same as wet street, then rain.
+Student: I did not take the money.
 
-Host B: There, swapping the order changed the truth.
+Teacher: Now put your weight on the very first word.
 
-Host A: Here, in Arabic, swapping the order often keeps the truth and changes the focus. Because the badges hold the jobs still. So when you move a word in Arabic, ask what changed: the facts, or the light?
+Student: I did not take it. Somebody else did.
 
-Host B: And in an IF, I asked which way the arrow points.
+Teacher: Now put your weight on the very last word.
 
-Host A: The same habit: do not let position fool you about what depends on what.
+Student: I took something, but not the money.
 
-Host A: Close your eyes, unless you are driving. Three quick ones. In the reading of Hafs, what job does al-birra have in the opening of ayah 177? [pause]
+Teacher: English does with the voice what Arabic can also do with position. And the written page cannot carry your voice. So when Arabic moves a word, it is putting the voice onto the page.
 
-Host B: The predicate of laysa, moved to the front.
+Student: And if I want to read a sentence properly, what are my steps?
 
-Host A: In la fiha ghawl, what does putting in it first suggest? [pause]
+Teacher: Three. First, find the word that governs: laysa, inna, lakinna, or a verb. Second, read the endings, and give every word its job. Third, and only third, ask whether anything has left its usual seat, and why.
 
-Host B: A contrast: in this drink, unlike others.
+Student: Jobs before reasons.
 
-Host A: And one from yesterday. What is the only thing that can break an IF? [pause]
+Teacher: Because a beautiful reason built on a wrong job is a beautiful mistake. Many a fine reflection has started from reading a word as the subject when it was the object.
 
-Host B: The first part true, and the second part false.
+Student: Let me test myself. If I hear, laysa al-birra, and I skip step two, I make al-birr the subject and get the sentence inside out.
 
-Host B: And tomorrow?
+Teacher: And if you skip step three, you get the grammar right and miss why it was said that way.
 
-Host A: Tomorrow, your tongue goes to work. A nun that is written but hidden, where you hum without quite saying it. Today, your task is small. Take one ayah you know by heart, and find one word that seems to have left its seat. Do not explain it yet. Just notice it, and ask: who put this vowel here?
+Where this meets thinking.
 
-Host B: Until tomorrow, walk well.
+Teacher: One bridge to yesterday. You learned that the order inside an IF matters. Rain, then wet street, is not the same as wet street, then rain.
+
+Student: There, swapping the order changed the truth.
+
+Teacher: Here, in Arabic, swapping the order often keeps the truth and changes the focus. Because the badges hold the jobs still. So when you move a word in Arabic, ask what changed: the facts, or the light?
+
+Student: And in an IF, I asked which way the arrow points.
+
+Teacher: The same habit: do not let position fool you about what depends on what.
+
+Gather it up.
+
+Teacher: Close your eyes, unless you are driving. Three quick ones. In the reading of Hafs, what job does al-birra have in the opening of ayah 177? ... ... ...
+
+Student: The predicate of laysa, moved to the front.
+
+Teacher: In la fiha ghawl, what does putting in it first suggest? ... ... ...
+
+Student: A contrast: in this drink, unlike others.
+
+Teacher: And one from yesterday. What is the only thing that can break an IF? ... ... ...
+
+Student: The first part true, and the second part false.
+
+Until tomorrow.
+
+Student: And tomorrow?
+
+Teacher: Tomorrow, your tongue goes to work. A nun that is written but hidden, where you hum without quite saying it. Today, your task is small. Take one ayah you know by heart, and find one word that seems to have left its seat. Do not explain it yet. Just notice it, and ask: who put this vowel here?
+
+Student: Until tomorrow, walk well.
 

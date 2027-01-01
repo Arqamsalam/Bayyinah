@@ -1,6 +1,6 @@
 # The course after the placement
 
-Rebuilt from the placement results: what is known is skipped, lessons start where the knowledge runs out, and half-known things come back in cards and quizzes. The lecture can be up to 30 minutes, and the parts on the site take about 10. The week-by-week titles are in `docs/course.json` (`titles`) and what the site shows about the plan is under `plan` there. This file holds the reasons and the writing rules.
+Rebuilt from the placement results: what is known is skipped, lessons start where the knowledge runs out, and half-known things come back in cards and quizzes. The lecture can be up to 30 minutes, and the other parts take about 10. Day numbers here are the ones the reader sees. The week-by-week titles are in `docs/course.json` (`titles`) and what the site shows about the plan is under `plan` there. This file holds the reasons and the writing rules.
 
 ## Seven days, seven subjects
 | Day | Subject | Level |
@@ -15,7 +15,7 @@ Rebuilt from the placement results: what is known is skipped, lessons start wher
 
 Skipped, unless a lesson needs them: verbs and roots, particles, the map of the Qur'an, al-Hujurat, Ya Sin and al-Baqarah, the commentators, the main story of the Seerah, how we know the Seerah, hadith terms, the first four Caliphs, the earlier prophets.
 
-Subjects should meet inside a week. Week 1 is held together by one idea, looking for what could break a claim: the word "if" (Day 8), the five conditions of a sahih hadith (Day 11), and what could prove a theory wrong (Week 2).
+Subjects should meet inside a week. Week 1 is held together by one idea, looking for what could break a claim: the word "if" (Day 1), the five conditions of a sahih hadith (Day 4), and what could prove a theory wrong (Week 2).
 
 ## The four parts of the year
 1. **Weeks 1 to 12, the tools.** Every subject marked New is taught from its first step. Ends with grading one chain, building one argument and reciting one page rule by rule.
@@ -23,15 +23,16 @@ Subjects should meet inside a week. Week 1 is held together by one idea, looking
 3. **Weeks 25 to 36, the great discussions.** Why schools differ, hidden defects in chains, four commentators on one passage, how science changes, the first civil war told fairly.
 4. **Weeks 37 to 48, your own work.** One research question, unvowelled classical pages, teaching a short series, and the placement again at the end, to see what moved.
 
-The evening routine that writes, uploads and emails each day is in `daily.md`.
+How lessons are written and uploaded is in `daily.md`.
 
 Refine weeks 13 onwards near the end of each part, from the error log and the questions the reader sends.
 
 ## Writing a day
-- A lecture of 25 to 30 minutes, about 3,400 to 4,000 words, two voices. Never over 30 minutes, and shorter when the subject is done: the length is there for depth, not for filling. Open with a scene or a puzzle, then "three things today", then five or six chapters of 4 to 6 minutes that each end with "Pause and answer". (Day 8 was written before this and is shorter.)
-- What the extra time is for: a second and harder example worked aloud, the story of who found this out and how, the strongest objection and its answer, the same idea met in another subject, and one place where the student gets it wrong in a sensible way and is put right.
+- A lecture of up to 30 minutes, about 2,500 to 4,000 words, and shorter when the subject is done: the length is there for depth, not for filling. It is text only, spoken by **one teacher** (every line starts with `A:`), because the reader listens in an app with one voice. Internal days 8 to 10 came before this and have two voices. Open with a scene or a puzzle, then "three things today", then four to six chapters that each end with "Pause and answer", a `[pause]`, and the answer.
+- It is heard, not seen. Write short sentences, name the surah and the ayah in words, say an Arabic phrase in Latin letters, and never point at something on a screen.
+- What the extra time is for: a second and harder example worked aloud, the story of who found this out and how, the strongest objection and its answer, the same idea met in another subject, and one sensible mistake, made aloud and put right.
 - For busy days, put everything the quiz needs in the first half, and say so at the middle: "If this is all the time you have, stop here. You are ready for the quiz." The second half goes deeper.
-- One picture per idea, kept all the way through (Day 8: the one-way street). Simplify the words, never the claim.
+- One picture per idea, kept all the way through (Day 1: the one-way street). Simplify the words, never the claim.
 - "Gather it up" asks three questions: two from today and one from an earlier day.
 - Practice is `sort`: short items, two or three labels, a reason after each tap. Mix in things from other subjects.
 - `back` holds three cards from the placement's blind spots or the error log. Bring each back after about 3, 7 and 21 days.

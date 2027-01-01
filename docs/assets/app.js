@@ -247,7 +247,7 @@ const dayLink = n => kind(n) !== 'lesson' ? `#/day/${n}/test` : `#/day/${n}/${(n
 const stepOpen = (n, i) => i === 0 || isDone(n, STEPS[i - 1].id);
 const dayOpen = n => n >= 1 && n <= course.published && (n === 1 || kind(n) === 'paper' && kind(n - 1) === 'lesson' || dayDone(n - 1));
 const nextStep = n => STEPS.find(s => !isDone(n, s.id));
-const daysFinished = () => course_days().filter(dayDone).length;
+const daysFinished = () => course_days().filter(n => n > 7 && dayDone(n)).length;
 const answeredIn = n => kind(n) === 'open' ? new Set([...Object.keys(state.days[n]?.open ?? {}).filter(k => state.days[n].open[k]), ...Object.keys(state.days[n]?.skip ?? {}).filter(k => state.days[n].skip[k])]).size : Object.keys(state.days[n]?.ans ?? {}).length;
 const isStarted = n => !dayDone(n) && (kind(n) === 'lesson' ? doneCount(n) > 0 || state.days[n]?.pos > 1 : answeredIn(n) > 0);
 const course_days = () => Array.from({ length: course.published }, (_, i) => i + 1);
@@ -259,22 +259,11 @@ function currentDay() {
   return open[0] ?? lead.find(n => !dayDone(n)) ?? course.published;
 }
 const weekOf = n => Math.floor((n - 1) / 7);
-const titleOf = n => (weekOf(n) ? course.titles[weekOf(n) - 1] : course.week0)?.[(n - 1) % 7] ?? `Day ${n}`;
-/* The calendar. course.json gives the date of every uploaded lesson. Later ones are expected dates: one a day,
-   and never sooner than tomorrow, so when the reader falls behind the dates move along with them. */
-const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
-const daysFrom = (d, k) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + k, 12);
-function dateOf(n) {
-  const fixed = course.dates?.[n]; if (fixed) return new Date(`${fixed}T12:00:00`);
-  const last = course.dates?.[course.published]; if (!last || n <= course.published) return null;
-  const a = new Date(`${last}T12:00:00`), today = midnight(new Date());
-  return daysFrom(a > today ? a : today, n - course.published);
-}
-const longDate = d => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-const shortDate = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-const daysAway = d => Math.round((d - midnight(new Date())) / 864e5);
-const whenIs = n => { const d = dateOf(n), k = d && daysAway(d); return !d ? '' : k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : longDate(d); };
-const dated = n => { const d = dateOf(n); return `Week ${weekOf(n)}, Day ${n}${d ? `<br>${longDate(d)}` : ''}`; };
+const titleOf = n => (weekOf(n) ? course.titles[weekOf(n) - 1] : course.week0)?.[(n - 1) % 7] ?? `Day ${no(n)}`;
+// The placement fills the internal days 1 to 7, and saved answers hang on those numbers. What the reader sees starts
+// after it: internal day 8 is Day 1. There are no dates, so the reader sets the pace.
+const no = n => n - 7;
+const dated = n => n > 7 ? `Week ${weekOf(n)}, Day ${no(n)}` : 'How this works';
 const placementDays = () => course.kinds.map((k, i) => k === 'lesson' ? 0 : i + 1).filter(Boolean);
 const nextTest = () => placementDays().find(n => !dayDone(n));
 function finish(n, id) {
@@ -332,7 +321,6 @@ const sky = (dawn, inner, cls = '') => `<div class="sky ${cls}" data-dawn="${daw
 const topbar = () => `<header class="wide top"><a class="brand" href="#/">${STAR}Bayyinah</a><nav>${nextTest() ? '<a href="#/level">My level</a>' : '<a href="#/course">My course</a>'}<a href="#/notebook">Notebook</a></nav></header>`;
 
 /* ---------- home ---------- */
-const MAIL = 'The lecture comes by email the evening before, and its practice and quiz open here.';
 const HOLE = 'M18 180V84C18 54 42 44 50 20C58 44 82 54 82 84V180Z';
 function door(n) {
   const done = dayDone(n), open = dayOpen(n), now = open && !done;
@@ -342,17 +330,17 @@ function door(n) {
       : `<path d="${HOLE}" fill="#0a1130" opacity=".35"/><path d="${HOLE}" fill="url(#lattice)"/>`;
   const word = done ? 'finished' : now ? 'open' : 'locked';
   const title = titleOf(n);
-  return `<div${now ? ' style="z-index:1"' : ''}><button class="door ${now ? 'now' : ''}" data-day="${n}" ${open ? '' : 'disabled'} aria-label="Day ${n}, ${dateOf(n) ? longDate(dateOf(n)) + ', ' : ''}${esc(title)}, ${word}">
+  return `<div${now ? ' style="z-index:1"' : ''}><button class="door ${now ? 'now' : ''}" data-day="${n}" ${open ? '' : 'disabled'} aria-label="${n > 7 ? `Day ${no(n)}, ` : ''}${esc(title)}, ${word}">
     <svg viewBox="0 0 100 180" aria-hidden="true">${inside}<path class="wall" fill-rule="evenodd" d="M0 0H100V180H0Z${HOLE}"/><path class="rim" d="${HOLE}"/></svg></button>
-    <div class="doorname">${now ? '<i class="spill"></i>' : ''}<b>${n}</b>${dateOf(n) ? `<em>${shortDate(dateOf(n))}</em>` : ''}${esc(title)}</div></div>`;
+    <div class="doorname">${now ? '<i class="spill"></i>' : ''}<b>${n > 7 ? no(n) : n}</b>${esc(title)}</div></div>`;
 }
 function lampsOfTheYear() {
   let out = '';
-  for (let w = 0; w < course.weeks; w++) for (let d = 0; d < 7; d++) {
+  for (let w = 1; w < course.weeks; w++) for (let d = 0; d < 7; d++) {
     const n = w * 7 + d + 1, done = dayDone(n), now = !done && dayOpen(n);
-    out += `<circle cx="${w * 20 + 10}" cy="${d * 20 + 10}" r="${done || now ? 7.5 : 5}" fill="${done ? '#f4ac3a' : now ? 'none' : '#33407c'}" ${now ? 'stroke="#f4ac3a" stroke-width="3"' : ''}/>`;
+    out += `<circle cx="${w * 20 - 10}" cy="${d * 20 + 10}" r="${done || now ? 7.5 : 5}" fill="${done ? '#f4ac3a' : now ? 'none' : '#33407c'}" ${now ? 'stroke="#f4ac3a" stroke-width="3"' : ''}/>`;
   }
-  return `<svg viewBox="0 0 ${course.weeks * 20} 140" role="img" aria-label="${daysFinished()} of ${course.weeks * 7} days lit">${out}</svg>`;
+  return `<svg viewBox="0 0 ${(course.weeks - 1) * 20} 140" role="img" aria-label="${daysFinished()} of ${(course.weeks - 1) * 7} days lit">${out}</svg>`;
 }
 async function home() {
   const n = currentDay(), k = kind(n), test = nextTest(), finished = dayDone(n), day = k === 'lesson' ? await loadDay(n) : null;
@@ -360,12 +348,12 @@ async function home() {
   if (paper) dayState(n).total = countItems(paper);
   const started = isStarted(n), answered = answeredIn(n), total = paper ? countItems(paper) : state.days[n]?.total, testDone = test ? answeredIn(test) : 0;
   const title = finished && k === 'lesson' ? 'The sun is up' : finished ? 'Your starting line is drawn' : k === 'lesson' ? day.title : titleOf(n);
-  const lead = finished && k === 'lesson' ? dateOf(n + 1) ? `Day ${n} is complete. Day ${n + 1}, “${titleOf(n + 1)}”, is for ${longDate(dateOf(n + 1))}. ${MAIL}` : `Day ${n} is complete. Day ${n + 1}, “${titleOf(n + 1)}”, opens when you ask for it.` : finished ? `You have finished the placement. ${HOSTED ? 'Tell Claude you are done' : 'Send your results to Claude'}, and Week 1 will be built from exactly where you stand.`
+  const lead = finished && k === 'lesson' ? `You have finished every lesson that is here. Day ${no(n + 1)}, “${titleOf(n + 1)}”, is being written and will open here by itself.` : finished ? `You have finished the placement. ${HOSTED ? 'Tell Claude you are done' : 'Send your results to Claude'}, and Week 1 will be built from exactly where you stand.`
     : k === 'lesson' ? day.sub : started ? (paper ? `You stopped at question ${answered + 1} of ${total}. Everything before it is saved.` : `${answered} of ${total} tasks are saved.`) : `${course.about[n]}${paper ? ` ${countItems(paper)} questions, from easy to very hard.` : ''}`;
-  const cta = finished ? (k === 'lesson' ? (dateOf(n + 1) ? `<a class="btn lamp" href="#/course">See my course</a><a class="btn ghost" href="#/day/${n}/complete">Look back at Day ${n}</a>` : `<a class="btn lamp" href="#/day/${n}/complete">Ask for Day ${n + 1}</a>`) : '<a class="btn lamp" href="#/level">See my level</a>')
-    : `<a class="btn lamp" href="${dayLink(n)}">${k === 'lesson' ? (started ? `Continue: ${nextStep(n).name}` : `Begin Day ${n}`) : started ? (paper ? `Continue from question ${answered + 1}` : 'Continue') : 'Begin this part'}</a>${
+  const cta = finished ? (k === 'lesson' ? `<a class="btn lamp" href="#/course">See my course</a><a class="btn ghost" href="#/day/${n}/complete">Look back at Day ${no(n)}</a>` : '<a class="btn lamp" href="#/level">See my level</a>')
+    : `<a class="btn lamp" href="${dayLink(n)}">${k === 'lesson' ? (started ? `Continue: ${nextStep(n).name}` : (n > 7 ? `Begin Day ${no(n)}` : 'Begin')) : started ? (paper ? `Continue from question ${answered + 1}` : 'Continue') : 'Begin this part'}</a>${
       k === 'lesson' && test ? `<a class="btn ghost" href="${dayLink(test)}">${testDone ? `Continue the placement, question ${testDone + 1}` : 'Take the placement first'}</a>` : k === 'lesson' ? '<a class="btn ghost" href="#/course">See my course</a>' : ''}`;
-  const first = weekOf(n) * 7 + 1, late = !finished && dateOf(n) && daysAway(dateOf(n)) < 0;
+  const first = weekOf(n) * 7 + 1;
   main.innerHTML = sky(dawn(n), `${topbar()}
     <div class="wrap hero"><p class="where">${finished && k !== 'lesson' ? 'Week 0 complete' : k === 'lesson' ? dated(n) : `Placement, part ${placementDays().indexOf(n) + 1} of ${placementDays().length}`}</p>
       <h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p><div class="ctas">${cta}</div></div>
@@ -374,14 +362,14 @@ async function home() {
       <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#7a5e9e"/><stop offset=".45" stop-color="#ec9884"/><stop offset="1" stop-color="#ffd990"/></linearGradient>
       <radialGradient id="ray" cx=".5" cy="1" r=".75"><stop stop-color="#fff6dc"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient>
       <pattern id="lattice" width="16" height="16" patternUnits="userSpaceOnUse" x="2" y="4"><path d="M8 0l2.3 5.7L16 8l-5.7 2.3L8 16l-2.3-5.7L0 8l5.7-2.3z" fill="none" stroke="#0a1130" stroke-width="2.6"/><path d="M-3 -3l6 6M13 13l6 6M19 -3l-6 6M3 13l-6 6" stroke="#0a1130" stroke-width="2.6"/></pattern></defs></svg>`) + `
-  ${test && course.published > 7 ? `<div class="wrap"><p class="note lost"><b>Finished the placement already?</b> Your answers are not ${HOSTED ? 'in your account yet' : 'in this browser'}, so it opens at the beginning. <a href="#/pause">Bring them in</a> and Day ${course.published} opens.</p></div>` : ''}
-  ${day ? `<section class="block wrap"><h2>${late ? 'Still open' : whenIs(n) || 'Today'}, in five parts</h2><p class="sub">${late ? 'Its date has passed, and that is fine: no new lecture is sent until you have caught up. ' : ''}${day.minutes ? `About ${Math.round(day.minutes.reduce((a, b) => a + b) / 5) * 5} minutes in all. ` : ''}Each part opens when you finish the one before it. Dawn comes up a little with every one.</p>
-    <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.id === 'lecture' && dateOf(n) ? 'In your email, and here too' : s.about, isDone(n, s.id), stepOpen(n, i), '', day.minutes?.[i])).join('')}</ol></section>` : ''}
+  ${test && course.published > 7 ? `<div class="wrap"><p class="note lost"><b>Finished the placement already?</b> Your answers are not ${HOSTED ? 'in your account yet' : 'in this browser'}, so it opens at the beginning. <a href="#/pause">Bring them in</a> and your lessons open.</p></div>` : ''}
+  ${day ? `<section class="block wrap"><h2>${n > 7 ? `Day ${no(n)}` : 'This lesson'}, in five parts</h2><p class="sub">${day.minutes ? `About ${Math.round(day.minutes.reduce((a, b) => a + b) / 5) * 5} minutes in all. ` : ''}Each part opens when you finish the one before it. Finish all five and the next day opens at once. Take as long as you like.</p>
+    <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.about, isDone(n, s.id), stepOpen(n, i), '', day.minutes?.[i])).join('')}</ol></section>` : ''}
   ${!test ? `<section class="block wrap"><h2>Built from your placement</h2><p class="sub">What you know is skipped. Lessons begin where your knowledge ran out, and the things you half know come back in the cards and quizzes.</p>
     <ol class="parts">${partRow('#/course', 'Your course, week by week', `Starts with ${course.plan.new.slice(0, 3).join(', ')} and more`, false, true, 'See')}${partRow('#/level', 'Your level in every subject', 'Your results, and the questions you missed', false, true, 'See')}</ol></section>` : `<section class="block wrap"><h2>The placement</h2><p class="sub">It finds where your knowledge runs out in every subject, so the course can skip what you know and start with what is new. You can stop after any question and carry on later.</p>
     <ol class="parts">${placementDays().map(d => partRow(dayLink(d), titleOf(d), isStarted(d) ? `Paused. ${answeredIn(d)}${state.days[d].total ? ` of ${state.days[d].total}` : ''} saved` : course.about[d], dayDone(d), dayOpen(d), isStarted(d) && 'Continue')).join('')}</ol></section>`}
-  <section class="block wide"><h2>A lamp for every day</h2><p class="sub">Forty-nine weeks, seven days each. A missed day never puts out a lamp you have already lit.</p>
-    <div class="year">${lampsOfTheYear()}<div class="row"><span><strong>${daysFinished()}</strong> of ${course.weeks * 7} lit</span><span><strong>${state.errors.length}</strong> in your error log</span></div></div></section>
+  <section class="block wide"><h2>A lamp for every day</h2><p class="sub">Forty-eight weeks, seven lessons each, at your own pace. A day off never puts out a lamp you have already lit.</p>
+    <div class="year">${lampsOfTheYear()}<div class="row"><span><strong>${daysFinished()}</strong> of ${(course.weeks - 1) * 7} lit</span><span><strong>${state.errors.length}</strong> in your error log</span></div></div></section>
   <footer class="wrap foot">${HOSTED ? `${savedLine}<p>Every device where you are signed in to Claude opens at your last question. Answered some on the GitHub site already? <a href="#/pause">Bring them here</a>.</p>` : `Your progress is saved in this browser only. Started somewhere else, or moving to another device? <a href="#/pause">Bring your progress across</a>.`}</footer>`;
   $$('.door:not([disabled])').forEach(b => b.onclick = () => go(dayLink(+b.dataset.day)));
   $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
@@ -410,7 +398,7 @@ function gate(n, id, ready, waiting) {
   const next = STEPS[STEPS.findIndex(s => s.id === id) + 1];
   return `<div class="gate ${ready ? 'open' : ''}" id="gate"><h3>${ready ? (next ? `${next.name} is ready to open` : 'That is the whole day') : 'Not open yet'}</h3>
     <p>${ready ? (next ? next.about + '.' : 'Five parts, all done.') : waiting}</p>
-    <button class="btn ${ready ? 'lamp' : ''}" ${ready ? '' : 'disabled'}>${next ? `Open ${next.name}` : `Finish Day ${n}`}</button></div>`;
+    <button class="btn ${ready ? 'lamp' : ''}" ${ready ? '' : 'disabled'}>${next ? `Open ${next.name}` : (n > 7 ? `Finish Day ${no(n)}` : 'Finish')}</button></div>`;
 }
 function setGate(n, id, ready, waiting) {
   const old = $('#gate'); if (!old) return;
@@ -423,25 +411,30 @@ let audio = null;
 function stopAudio() { audio?.pause(); audio = null; stopReciter(); playerBox.hidden = true; playerBox.innerHTML = ''; document.body.classList.remove('playing-room'); }
 const ICON = { play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' };
 
+// The lecture as a listening app should read it: no labels when one person speaks, and a quiet moment at each question.
+const spokenText = (day, t, two) => `${day.title}.\n\n` + t.turns.map(x => x.h ? `${x.h}.` : x.ar ? x.ar
+  : (two ? (x.w === 'A' ? 'Teacher: ' : 'Student: ') : '') + x.s.map(s => s.p ? '... ... ...' : s.x).join(' ')).join('\n\n');
 VIEWS.lecture = async (el, day, n) => {
   const base = `lessons/day-${pad3(n)}/`, t = await getJSON(base + 'transcript.json'), st = dayState(n);
   if (!el.isConnected) return;
-  const heard = new Set(st.heard ?? []), need = Math.ceil(t.duration / HEARD_BUCKET * HEARD_NEEDED);
+  const voiced = !!t.duration; // newer lessons are text only: the reader listens in an app of their own
+  const heard = new Set(st.heard ?? []), need = voiced ? Math.ceil(t.duration / HEARD_BUCKET * HEARD_NEEDED) : Infinity;
   const ready = () => isDone(n, 'lecture') || heard.size >= need;
-  const waiting = () => `You have heard ${Math.floor(heard.size / need * 100)}% of what you need. Skipping ahead does not count.`;
-  el.innerHTML = `<h2>Lecture</h2><p class="intro">${Math.round(t.duration / 60)} minutes, a teacher and a student. The words light up as they are spoken. Tap any sentence to jump to it.</p>
-    ${dateOf(n) && !isDone(n, 'lecture') ? '<div class="mailed"><p><b>Heard it from your email?</b> Then go straight on to the Arabic, practice and quiz.</p><button class="btn lamp" id="mailed">I heard it in my email</button></div>' : ''}
-    <div class="files"><a href="${base}lecture.txt" download="Day ${n} lecture.txt">Download the text</a><a href="${base}lecture.mp3" download="Day ${n} lecture.mp3">Download the audio</a></div>
-    <details class="week chapters"><summary>Chapters</summary><ol>${t.turns.filter(x => x.h && x.t != null).map(x => `<li><button data-at="${x.t}"><span>${clock(x.t)}</span>${esc(x.h)}</button></li>`).join('')}</ol></details>
+  const waiting = () => 'Listen or read first, then tap “I finished the lecture”.';
+  const two = t.turns.some(x => x.w === 'B'), at = s => voiced ? ` data-t="${s.t}"` : '';
+  el.innerHTML = `<h2>Lecture</h2><p class="intro">About ${day.minutes?.[0] ?? Math.round(t.duration / 60)} minutes. Copy it, paste it into ElevenReader, and come back here when you have heard it. You can also read it below.</p>
+    <div class="mailed"><button class="btn lamp" id="copytext">Copy the lecture</button>${isDone(n, 'lecture') ? '' : '<button class="btn" id="heardit">I finished the lecture</button>'}</div>
+    <div class="files"><a href="${base}lecture.txt" download="Day ${no(n)} lecture.txt">Download the text</a>${voiced ? `<a href="${base}lecture.mp3" download="Day ${no(n)} lecture.mp3">Download the audio</a>` : ''}</div>
+    ${!voiced ? '' : `<details class="week chapters"><summary>Chapters</summary><ol>${t.turns.filter(x => x.h && x.t != null).map(x => `<li><button data-at="${x.t}"><span>${clock(x.t)}</span>${esc(x.h)}</button></li>`).join('')}</ol></details>`}
     <div class="script">${t.turns.map(x => x.h ? `<h3>${esc(x.h)}</h3>`
       : x.ar ? `<div class="verse"><p class="ar" lang="ar"${x.t ? ` data-t="${x.t}"` : ''}>${x.ar}</p><a href="https://quran.com/${x.ref.replace(':', '/')}" target="_blank" rel="noopener">Qur’an ${x.ref}</a></div>`
-      : `<div class="turn ${x.w}"><div class="who">${x.w === 'A' ? 'Teacher' : 'Student'}</div><p>${x.s.map(s => s.p ? `<span class="yours" data-t="${s.t}">Your turn: answer aloud</span>` : `<span class="say" data-t="${s.t}">${esc(s.x)}</span>`).join(' ')}</p></div>`).join('')}</div>
+      : `<div class="turn ${x.w}">${two ? `<div class="who">${x.w === 'A' ? 'Teacher' : 'Student'}</div>` : ''}<p>${x.s.map(s => s.p ? `<span class="yours"${at(s)}>Your turn: answer aloud</span>` : `<span class="say"${at(s)}>${esc(s.x)}</span>`).join(' ')}</p></div>`).join('')}</div>
     <h3>Sources</h3><ul>${day.sources.map(([a, b]) => `<li><a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a></li>`).join('')}</ul>
-    ${gate(n, 'lecture', ready(), waiting())}
-    ${isDone(n, 'lecture') ? '' : '<p style="margin-top:18px"><button class="hear" id="readit">I read all of it instead</button></p>'}`;
+    ${gate(n, 'lecture', ready(), waiting())}`;
   setGate(n, 'lecture', ready(), waiting());
-  if ($('#mailed')) $('#mailed').onclick = () => finish(n, 'lecture');
-  if ($('#readit')) $('#readit').onclick = () => finish(n, 'lecture');
+  $('#copytext').onclick = () => copy(spokenText(day, t, two), 'Copied. Paste it into ElevenReader.');
+  if ($('#heardit')) $('#heardit').onclick = () => finish(n, 'lecture');
+  if (!voiced) { const b = $('#gate button'); if (!ready()) { b.disabled = false; b.classList.add('lamp'); b.textContent = 'I finished the lecture'; b.onclick = () => finish(n, 'lecture'); } return; }
 
   audio = new Audio(); audio.preload = 'metadata'; if (!HOSTED) audio.src = base + 'lecture.mp3';
   const a = audio, marks = $$('[data-t]', el), times = marks.map(m => +m.dataset.t);
@@ -488,7 +481,7 @@ VIEWS.lecture = async (el, day, n) => {
   a.onseeked = () => { st.pos = a.currentTime; save(); };
   a.onended = () => { st.pos = 0; st.heard = [...new Set([...(st.heard ?? []), ...heard])]; save(); };
   if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: day.title, artist: 'Bayyinah', album: `Day ${n}`, artwork: [{ src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: day.title, artist: 'Bayyinah', album: `Day ${no(n)}`, artwork: [{ src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] });
     const act = (k, f) => { try { navigator.mediaSession.setActionHandler(k, f); } catch { /* unsupported */ } };
     act('play', () => a.play()); act('pause', () => a.pause());
     act('seekbackward', () => jump(a.currentTime - 15)); act('seekforward', () => jump(a.currentTime + 15));
@@ -558,7 +551,7 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 const KINDS = ['steady', 'heavy', 'free'];
 const PLANS = { steady: 'The full lesson, about an hour, at a fixed time.', heavy: 'Keep the pulse: 10 minutes of audio, due cards, 3 questions, 1 spoken sentence.', free: 'The full lesson, then the thick book for as long as it stays sweet.' };
 const flashcards = cards => `<div class="cards">${cards.map(c => `<details><summary>${esc(c[0])}</summary><p>${esc(c[1])}</p></details>`).join('')}</div>`;
-const anki = (n, cards) => download(`Day ${n} Anki cards.txt`, '#separator:tab\n#deck:Course\n' + cards.map(c => c.join('\t')).join('\n'));
+const anki = (n, cards) => download(`Day ${no(n)} Anki cards.txt`, '#separator:tab\n#deck:Course\n' + cards.map(c => c.join('\t')).join('\n'));
 // Short items, each with two or three labels to choose from. The reason appears after every tap. An item is
 // kept as set * 100 + its place, in `sorted`, and also in `slips` when the first tap was wrong.
 function sortView(el, day, n) {
@@ -661,16 +654,12 @@ VIEWS.recall = async (el, day, n) => {
 /* ---------- day complete ---------- */
 async function complete(n) {
   const st = dayState(n), more = n < course.published;
-  const day = await loadDay(n), missed = [...new Set(state.errors.filter(e => e.day === n).map(e => e.q))], asked = (st.recall?.[day.recall.length] ?? '').trim();
-  const next = dateOf(n + 1), msg = `Bayyinah: I finished Day ${n} (quiz ${st.score}/5).${next ? '' : ` Please unlock Day ${n + 1}.`}${missed.length ? `\nI missed: ${missed.join(' / ')}` : ''}${asked ? `\nMy question: ${asked}` : ''}`;
   main.innerHTML = sky(5, `${topbar()}<div class="wrap hero"><p class="where">${dated(n)}</p><h1>The sun is up</h1>
-    <p class="lead">Day ${n} is complete. One more lamp is lit, and it stays lit.</p>
+    <p class="lead">${n > 7 ? `Day ${no(n)}` : 'This lesson'} is complete. One more lamp is lit, and it stays lit.</p>
     <div class="stats"><div><b>${st.score}/5</b>quiz</div><div><b>${st.words?.length ?? 0}</b>new words</div><div><b>${daysFinished()}</b>${daysFinished() === 1 ? 'day' : 'days'} lit</div></div>
-    ${more ? `<a class="btn lamp" href="${dayLink(n + 1)}">${kind(n + 1) === 'lesson' ? `Open Day ${n + 1}` : 'Begin the placement'}</a>` : next ? `<div class="ask"><p><b>Next: Day ${n + 1}, “${esc(titleOf(n + 1))}”</b><br>${longDate(next)}. ${MAIL}</p>${HOSTED ? '<p>Your answers are saved to your account, so the coming lessons can bring back what you missed.</p>'
-        : `<p>Claude cannot see answers kept in this browser. Send it this, so the next lecture comes and can use them:</p><p class="msg">${esc(msg)}</p><button class="btn lamp" id="ask">Copy the message</button>`}</div>`
-      : `<div class="ask"><p>${n >= 7 ? `Next: Day ${n + 1}, “${esc(titleOf(n + 1))}”. It` : `Day ${n + 1}`} has not been uploaded. To unlock it, send this to Claude:</p><p class="msg">${esc(msg)}</p><button class="btn lamp" id="ask">Copy the message</button></div>`}
+    ${more ? `<a class="btn lamp" href="${dayLink(n + 1)}">${kind(n + 1) === 'lesson' ? `Open Day ${no(n + 1)}` : 'Begin the placement'}</a>`
+      : `<div class="ask"><p><b>Next: Day ${no(n + 1)}, “${esc(titleOf(n + 1))}”</b><br>It is being written, and opens here by itself when it is ready.</p></div>`}
     <a class="plain" href="#/">Back to the doors</a></div>`, 'finale');
-  if ($('#ask')) $('#ask').onclick = () => copy(msg, 'Copied. Paste it into your Claude chat.');
 }
 
 /* ---------- placement ---------- */
@@ -684,7 +673,7 @@ async function placement(n) {
   await (kind(n) === 'paper' ? paperView : openView)($('#part'), n);
 }
 const elsewhere = () => `<p class="intro">Your placement is done and the course is already built from it, so there is nothing to do here. ${HOSTED ? 'The answers are not in your account.' : 'The answers themselves stay in the browser where you gave them.'}</p>
-  <p style="margin-top:20px"><a class="btn lamp" href="#/">Go to today’s lesson</a></p><p style="margin-top:18px"><a href="#/pause">See them here too</a></p>`;
+  <p style="margin-top:20px"><a class="btn lamp" href="#/">Go to my lesson</a></p><p style="margin-top:18px"><a href="#/pause">See them here too</a></p>`;
 async function paperView(el, n) {
   const paper = await loadPaper(n), st = dayState(n), ans = st.ans ??= {};
   const items = paper.topics.flatMap(t => t.items.map((q, i) => ({ q, t, i }))); st.total = items.length;
@@ -852,16 +841,16 @@ async function level() {
 /* ---------- my course ---------- */
 function courseView() {
   const P = course.plan, now = weekOf(currentDay()), list = a => esc(a.join(', ').replace(/^./, c => c.toUpperCase())) + '.';
-  const dayRow = n => { const open = dayOpen(n), done = dayDone(n); return `<li><span class="n">${n}</span>${open ? `<a href="${dayLink(n)}">${esc(titleOf(n))}</a>` : `<span>${esc(titleOf(n))}</span>`}<small>${done ? 'Done' : open ? (isStarted(n) ? 'Started' : 'Open') : ''}</small>${dateOf(n) ? `<em>${longDate(dateOf(n))}</em>` : ''}</li>`; };
+  const dayRow = n => { const open = dayOpen(n), done = dayDone(n); return `<li><span class="n">${n > 7 ? no(n) : n}</span>${open ? `<a href="${dayLink(n)}">${esc(titleOf(n))}</a>` : `<span>${esc(titleOf(n))}</span>`}<small>${done ? 'Done' : open ? (isStarted(n) ? 'Started' : 'Open') : n > course.published ? 'Being written' : ''}</small></li>`; };
   const week = w => `<details class="week" ${w === now ? 'open' : ''}><summary>Week ${w}${w ? '' : ', the placement'}</summary><ol>${Array.from({ length: 7 }, (_, i) => dayRow(w * 7 + i + 1)).join('')}</ol></details>`;
   main.innerHTML = sky(2, `${topbar()}<div class="wrap head"><h1 style="margin-top:26px">My course</h1></div>`, 'strip') + `<div class="wrap part">
-    <h2>Built from your placement</h2><p class="intro">Forty-eight weeks. Up to 30 minutes of listening a day, and about 10 of doing. <a href="#/level">See the results behind it</a>.</p>
+    <h2>Built from your placement</h2><p class="intro">Forty-eight weeks. Up to 30 minutes of listening a lesson, and about 10 of doing. <a href="#/level">See the results behind it</a>.</p>
     <ul class="topics"><li><div class="tr"><b>Taught from the first step</b><span class="chip fresh">New</span></div><p>${list(P.new)}</p></li>
       <li><div class="tr"><b>Comes back in cards and quizzes</b><span class="chip refresh">Refresh</span></div><p>${list(P.back)}</p></li>
       <li><div class="tr"><b>Skipped, and used as a base</b><span class="chip known">Known</span></div><p>${list(P.skip)}</p></li></ul>
     <h3>Your week</h3><ol class="rhythm">${P.week.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>
-    <h3>The next twelve weeks</h3><p class="intro">One lesson a day. ${MAIL} Each is written the evening before, so it can use your mistakes and your questions. If you fall more than a day behind, the next one waits and the dates move with you.</p>
-    ${Array.from({ length: course.titles.length + 1 }, (_, w) => week(w)).join('')}
+    <h3>The next twelve weeks</h3><p class="intro">There are no dates. Finish a day and the next one opens, whether that is the same evening or a week later.</p>
+    ${Array.from({ length: course.titles.length }, (_, w) => week(w + 1)).join('')}${week(0)}
     <h3>The whole year</h3><ul class="topics">${P.parts.map(([when, name, text]) => `<li><div class="tr"><b>${esc(name)}</b><span class="when">${esc(when)}</span></div><p>${esc(text)}</p></li>`).join('')}</ul></div>`;
 }
 
@@ -870,8 +859,8 @@ async function notebook() {
   const notes = Object.entries(state.days).filter(([, d]) => d.recall?.some(Boolean));
   main.innerHTML = sky(1, `${topbar()}<div class="wrap head"><h1 style="margin-top:26px">Notebook</h1></div>`, 'strip') + `<div class="wrap part">
     <h2>Error log</h2><p class="intro">The most useful page here. Come back to each one after 1, 3, 7 and 21 days.</p>
-    ${state.errors.length ? state.errors.slice().reverse().map(e => `<div class="entry"><p><b>${esc(e.q)}</b></p><p class="l">Day ${esc(e.day)}. You said “${esc(e.mine)}”, ${esc(e.sure)}% sure.</p><p>Right answer: ${esc(e.right)}. ${esc(e.why)}</p></div>`).join('') : '<p class="entry l">Empty so far. Missed quiz questions will appear here.</p>'}
-    <h3>Recall notes</h3>${notes.length ? notes.map(([n, d]) => `<div class="entry"><p><b>Day ${esc(n)}</b></p>${d.recall.filter(Boolean).map(r => `<p>${esc(r)}</p>`).join('')}</div>`).join('') : '<p class="entry l">Your notes from the Recall part will appear here.</p>'}
+    ${state.errors.length ? state.errors.slice().reverse().map(e => `<div class="entry"><p><b>${esc(e.q)}</b></p><p class="l">Day ${esc(no(e.day))}. You said “${esc(e.mine)}”, ${esc(e.sure)}% sure.</p><p>Right answer: ${esc(e.right)}. ${esc(e.why)}</p></div>`).join('') : '<p class="entry l">Empty so far. Missed quiz questions will appear here.</p>'}
+    <h3>Recall notes</h3>${notes.length ? notes.map(([n, d]) => `<div class="entry"><p><b>${n > 7 ? `Day ${no(n)}` : 'First lesson'}</b></p>${d.recall.filter(Boolean).map(r => `<p>${esc(r)}</p>`).join('')}</div>`).join('') : '<p class="entry l">Your notes from the Recall part will appear here.</p>'}
     <h3>${HOSTED ? 'Your progress' : 'Move or back up your progress'}</h3>${HOSTED ? savedLine : '<p class="intro">Progress lives in this browser. A progress link carries it anywhere.</p>'}
     <p style="margin-top:16px"><a class="btn quiet" href="#/pause">Open the progress page</a></p></div>`;
 }

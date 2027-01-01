@@ -1,12 +1,7 @@
 {
- "app": 9,
+ "app": 10,
  "published": 10,
  "placed": true,
- "dates": {
-  "8": "2026-12-29",
-  "9": "2026-12-30",
-  "10": "2026-12-31"
- },
  "weeks": 49,
  "week0": [
   "How this course works",

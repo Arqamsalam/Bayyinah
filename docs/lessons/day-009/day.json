@@ -143,7 +143,7 @@
      {
       "t": "“If a rule says IF rain THEN wet, a wet street proves rain.”",
       "a": 1,
-      "why": "Day 8: that is backwards without the NOT."
+      "why": "Day 1: that is backwards without the NOT."
      }
     ]
    }

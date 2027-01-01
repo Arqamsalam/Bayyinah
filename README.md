@@ -1,12 +1,12 @@
 # Bayyinah
 
 A year-long daily course as a static website: lecture (text and audio), Arabic, practice, quiz and recall.
-Each part opens when the one before it is finished. One lesson is uploaded each evening for the next day, and its lecture is sent by email at the same time. If the reader falls more than a day behind, the next one waits.
+Each part opens when the one before it is finished. Finish a day and the next one opens: there are no dates, and the reader sets the pace.
 
 - `docs/` is the whole site. GitHub Pages serves it as is; there is no build step.
-- `docs/course.json`: `published` is the number of days that are open, and `dates` gives the date of each lesson. `placed` says the placement is over, so no browser asks for it again. Later dates are worked out by the page: one a day, never sooner than tomorrow.
-- `course/daily.md` is the evening routine, step by step.
-- `docs/lessons/day-NNN/`: `script.txt` and `day.json` are written by hand; `lecture.mp3`, `lecture.txt` and `transcript.json` are generated.
+- `docs/course.json`: `published` is the number of days that are uploaded. `placed` says the placement is over, so no browser asks for it again. Inside the files the placement is days 1 to 7, so `day-008` is shown to the reader as Day 1.
+- `course/daily.md` says how lessons are written ahead of the reader, step by step.
+- `docs/lessons/day-NNN/`: `script.txt` and `day.json` are written by hand; `lecture.txt` and `transcript.json` are generated (and `lecture.mp3` for the earliest lessons). Newer lectures are text only, made to be copied into a listening app.
 
 ## Week 0: the placement
 Day 1 is a lesson. Days 2 to 7 are a placement test: five papers (246 questions, levels 1 to 5) and one set of hands-on tasks.
@@ -29,10 +29,10 @@ GitHub Pages has no place to keep a reader's answers, so the same site can also 
 1. Read `course/plan.md`: what the year covers, why, and how a day is written. Titles for weeks 1 to 12 are in `docs/course.json`.
 2. Create `docs/lessons/day-NNN/` with `script.txt` and `day.json` (copy the shape of `day-008`; `day-001` is the older, longer kind).
 3. Run `tools/build_lesson.py day-NNN` (its header explains the options).
-4. In `docs/course.json`, raise `published` by one, add the day's kind (`lesson`, `paper` or `open`) to `kinds`, and its date to `dates`.
+4. In `docs/course.json`, raise `published` by one and add the day's kind (`lesson`, `paper` or `open`) to `kinds`.
 5. If `app.js` or `app.css` changed, raise the `?v=` number in `docs/index.html` and `app` in `docs/course.json` to the same number. Open tabs notice it and move to the new version by themselves.
 
-6. `tools/check_day.cjs N` walks through the whole day, and `tools/build_email.py day-NNN` makes the email.
+6. `tools/check_day.cjs N` walks through the whole day.
 
 Run locally with `python3 -m http.server -d docs`.
 

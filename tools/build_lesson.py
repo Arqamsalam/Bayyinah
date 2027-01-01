@@ -65,10 +65,20 @@ def recitation(ref, keep):
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32)
 
+def write(d, transcript):
+    """transcript.json for the page, lecture.txt for a listening app. One voice needs no labels."""
+    turns = transcript["turns"]; two = any(t.get("w") == "B" for t in turns)
+    json.dump(transcript, open(os.path.join(d, "transcript.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(d, "lecture.txt"), "w", encoding="utf8") as f:
+        for t in turns:
+            if "h" in t: f.write(t["h"] + ".\n\n")
+            elif "ar" in t: f.write(t["ar"] + "\n\n")
+            else: f.write(({"A": "Teacher: ", "B": "Student: "}[t["w"]] if two else "") + " ".join("... ... ..." if "p" in s else s["x"] for s in t["s"]) + "\n\n")
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("day"); p.add_argument("--model", required=True)
-    p.add_argument("--voices", required=True); p.add_argument("--quran", required=True)
+    p.add_argument("day"); p.add_argument("--text", action="store_true", help="no audio: the reader listens in an app of their own"); p.add_argument("--model")
+    p.add_argument("--voices"); p.add_argument("--quran", required=True)
     p.add_argument("--sounds", default="sounds", help="folder for downloaded recitations")
     a = p.parse_args()
     d = os.path.join(os.path.dirname(__file__), "..", "docs", "lessons", a.day)
@@ -94,6 +104,11 @@ def main():
                 for s in sentences(piece):
                     t["s"].append({"x": s, "j": len(jobs)}); jobs.append((who, s))
         turns.append(t)
+    if a.text:
+        for t in turns:
+            t.pop("play", 0)
+            for s in t.get("s", []): s.pop("j", 0)
+        write(d, {"turns": turns}); print(f"{a.day}: {sum(len(s.split()) for _, s in jobs)} words, text only"); return
     with ProcessPoolExecutor(os.cpu_count(), initializer=_init, initargs=(a.model, a.voices)) as ex:
         clips = list(ex.map(_tts, jobs))
     out, pos = [], 0.0
@@ -118,13 +133,7 @@ def main():
         sf.write(f.name, np.concatenate(out), SR)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f.name, "-af", "loudnorm=I=-17:TP=-1.5:LRA=11",
                         "-ar", "24000", "-ac", "1", "-b:a", "48k", os.path.join(d, "lecture.mp3")], check=True)
-    json.dump({"duration": round(pos, 2), "turns": turns}, open(os.path.join(d, "transcript.json"), "w", encoding="utf8"),
-              ensure_ascii=False, separators=(",", ":"))
-    with open(os.path.join(d, "lecture.txt"), "w", encoding="utf8") as f:
-        for t in turns:
-            if "w" in t:
-                f.write(f"Host {t['w']}: " + " ".join("[pause]" if "p" in s else s["x"] for s in t["s"]) + "\n\n")
-            elif "ar" in t: f.write(f"Host A: {t['ar']}\n\n")
+    write(d, {"duration": round(pos, 2), "turns": turns})
     print(f"{a.day}: {pos/60:.1f} min, {len(jobs)} sentences")
 
 if __name__ == "__main__": main()

@@ -1,0 +1,273 @@
+{
+ "n": 20,
+ "title": "Madinah, in order",
+ "sub": "Ten rooms, three movements, and the sentence after the wind that turned everything.",
+ "minutes": [
+  15,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words from five moments in Madinah, in the order they happened.",
+  "words": [
+   {
+    "ar": "قِبۡلَةٗ",
+    "tr": "qiblatan",
+    "en": "a direction of prayer",
+    "ref": "2:144",
+    "ayah": "فَلَنُوَلِّيَنَّكَ قِبۡلَةٗ تَرۡضَىٰهَاۚ",
+    "mean": "We will surely turn you to a direction that pleases you",
+    "note": "Year two, before Badr. Object of “We will turn you”."
+   },
+   {
+    "ar": "فَشِلۡتُمۡ",
+    "tr": "fashiltum",
+    "en": "you lost heart",
+    "ref": "3:152",
+    "ayah": "حَتَّىٰٓ إِذَا فَشِلۡتُمۡ وَتَنَٰزَعۡتُمۡ فِي ٱلۡأَمۡرِ وَعَصَيۡتُم",
+    "mean": "Until you lost heart, disputed about the command, and disobeyed",
+    "note": "Year three, Uḥud. Three verbs, three steps down."
+   },
+   {
+    "ar": "ٱلۡحَنَاجِرَ",
+    "tr": "al-ḥanājira",
+    "en": "the throats",
+    "ref": "33:10",
+    "ayah": "وَبَلَغَتِ ٱلۡقُلُوبُ ٱلۡحَنَاجِرَ",
+    "mean": "And the hearts reached the throats",
+    "note": "Year five, the Trench. Object of “reached”."
+   },
+   {
+    "ar": "فَتۡحٗا",
+    "tr": "fatḥan",
+    "en": "an opening, a victory",
+    "ref": "48:1",
+    "ayah": "إِنَّا فَتَحۡنَا لَكَ فَتۡحٗا مُّبِينٗا",
+    "mean": "We have given you a clear opening",
+    "note": "Year six, after Ḥudaybiyyah. The noun repeats its own verb to strengthen it."
+   },
+   {
+    "ar": "كَثۡرَتُكُمۡ",
+    "tr": "kathratukum",
+    "en": "your great number",
+    "ref": "9:25",
+    "ayah": "وَيَوۡمَ حُنَيۡنٍ إِذۡ أَعۡجَبَتۡكُمۡ كَثۡرَتُكُمۡ فَلَمۡ",
+    "mean": "On the day of Ḥunayn, when your great number pleased you",
+    "note": "Year eight. It is the doer of “pleased”, so it carries a ḍammah."
+   }
+  ],
+  "shadow": {
+   "surah": 102,
+   "name": "At-Takāthur",
+   "note": "It shares its root with kathratukum: k-th-r, much. It opens with the race to have more.",
+   "ayat": [
+    "أَلۡهَىٰكُمُ ٱلتَّكَاثُرُ",
+    "حَتَّىٰ زُرۡتُمُ ٱلۡمَقَابِرَ",
+    "كَلَّا سَوۡفَ تَعۡلَمُونَ",
+    "ثُمَّ كَلَّا سَوۡفَ تَعۡلَمُونَ",
+    "كَلَّا لَوۡ تَعۡلَمُونَ عِلۡمَ ٱلۡيَقِينِ",
+    "لَتَرَوُنَّ ٱلۡجَحِيمَ",
+    "ثُمَّ لَتَرَوُنَّهَا عَيۡنَ ٱلۡيَقِينِ",
+    "ثُمَّ لَتُسۡـَٔلُنَّ يَوۡمَئِذٍ عَنِ ٱلنَّعِيمِ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Hang the events",
+  "sets": [
+   {
+    "title": "Which movement?",
+    "intro": "Standing, the turn, or opening?",
+    "labels": [
+     "Standing",
+     "The turn",
+     "Opening"
+    ],
+    "items": [
+     {
+      "t": "The army of the Trench is scattered",
+      "a": 0,
+      "why": "Year five, the last great wave."
+     },
+     {
+      "t": "Ḥudaybiyyah",
+      "a": 1,
+      "why": "Year six: they sign with the people they had driven out."
+     },
+     {
+      "t": "Khaybar",
+      "a": 2,
+      "why": "Year seven."
+     },
+     {
+      "t": "Uḥud",
+      "a": 0,
+      "why": "Year three."
+     },
+     {
+      "t": "The conquest of Makkah",
+      "a": 2,
+      "why": "Year eight, in Ramadan."
+     },
+     {
+      "t": "Tabūk",
+      "a": 2,
+      "why": "Year nine."
+     }
+    ]
+   },
+   {
+    "title": "Which came first?",
+    "intro": "Each line has two events. Did the first one named come first?",
+    "labels": [
+     "Yes, in order",
+     "No, turn it round"
+    ],
+    "items": [
+     {
+      "t": "The change of the qiblah, then Badr",
+      "a": 0,
+      "why": "The qiblah turned in the middle of year two. Badr was in Ramadan."
+     },
+     {
+      "t": "Ḥunayn, then the conquest of Makkah",
+      "a": 1,
+      "why": "Makkah in Ramadan, Ḥunayn in the next month."
+     },
+     {
+      "t": "Uḥud, then Biʾr Maʿūnah",
+      "a": 0,
+      "why": "Year three, then Ṣafar of year four."
+     },
+     {
+      "t": "The delayed ʿumrah, then Khaybar",
+      "a": 1,
+      "why": "Khaybar opens year seven, and the ʿumrah closes it."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "For how long did the Muslims in Madinah pray toward Jerusalem?",
+    "Sixteen or seventeen months (al-Bukhārī 40)."
+   ],
+   [
+    "What did the Prophet ﷺ say after the Trench?",
+    "Now we will march against them, and they will not march against us (al-Bukhārī 4110)."
+   ],
+   [
+    "How many went to Ḥudaybiyyah, and to Makkah two years later?",
+    "About 1,400, and about 10,000."
+   ],
+   [
+    "Which three battles fall in Shawwāl?",
+    "Uḥud, the Trench (in the usual account) and Ḥunayn."
+   ],
+   [
+    "Banū al-Naḍīr: what are the two dates?",
+    "After Uḥud, in year four, with Ibn Isḥāq and most historians. Six months after Badr in a report from al-Zuhrī, from ʿUrwah."
+   ]
+  ],
+  "back": [
+   [
+    "When is it honest to add something to rescue a theory?",
+    "When the addition can itself be checked, and could fail."
+   ],
+   [
+    "The author leaves out his own teacher. What is the gap called?",
+    "Muʿallaq, hanging."
+   ],
+   [
+    "A test is 90% good at catching a disease that 1 in 100 has. Is a positive result nearly certain?",
+    "No. With 9% false alarms it means about 9%."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Arrival was in the third month of year one, and the qiblah changed 16 or 17 months later. So the change was…",
+   "o": [
+    "at the end of year one",
+    "in the middle of year two, before Badr",
+    "after Badr, in year three",
+    "in the year of Ḥudaybiyyah"
+   ],
+   "a": 1,
+   "why": "Count the months. Badr came in Ramadan, the ninth month."
+  },
+  {
+   "q": "“Now we will march against them, and they will not march against us.” When was this said?",
+   "o": [
+    "Before Badr",
+    "On the day of the conquest",
+    "After Uḥud",
+    "After the army of the Trench had gone"
+   ],
+   "a": 3,
+   "why": "It was the last great wave toward Madinah."
+  },
+  {
+   "q": "Why do some call Ḥudaybiyyah the turning point? Choose the argument with evidence in it.",
+   "o": [
+    "1,400 went out then, and 10,000 two years later, after people could meet in peace",
+    "It came after the Trench, so it was caused by it",
+    "Its name sounds like a victory",
+    "It was the longest journey of the ten years"
+   ],
+   "a": 0,
+   "why": "Order alone is not a cause. Here there is a witness, a number and an explanation."
+  },
+  {
+   "q": "A heading in al-Bukhārī puts Banū al-Naḍīr before Uḥud. Ibn Isḥāq puts it after. What is the careful conclusion?",
+   "o": [
+    "The heading wins, because the book is ṣaḥīḥ",
+    "Both are worthless, since they disagree",
+    "Most follow Ibn Isḥāq, and the other report is noted in blue ink",
+    "There were two different tribes"
+   ],
+   "a": 2,
+   "why": "The heading is a hanging report. The link with Biʾr Maʿūnah supports the later date."
+  },
+  {
+   "q": "Badr and Ḥunayn stand side by side as a lesson because…",
+   "o": [
+    "both were fought in Ramadan",
+    "few were helped, and many were shaken",
+    "both were against the same army",
+    "both were lost at first and won by numbers"
+   ],
+   "a": 1,
+   "why": "“Your great number pleased you, and it did not help you at all” (9:25)."
+  }
+ ],
+ "recall": [
+  "My ten rooms, and why one door opened into the next",
+  "A year of my own life that felt like loss and turned out to be preparation"
+ ],
+ "sources": [
+  [
+   "Al-Bukhārī 4109 and 4110: “Now we will march against them”",
+   "https://sunnah.com/bukhari:4110"
+  ],
+  [
+   "Al-Bukhārī 40: the sixteen or seventeen months",
+   "https://sunnah.com/bukhari:40"
+  ],
+  [
+   "Ibn Kathīr on Banū al-Naḍīr and its date (Arabic)",
+   "https://shamela.ws/book/47/7337"
+  ],
+  [
+   "The well of Maʿūnah",
+   "https://dorar.net/en/history/75"
+  ],
+  [
+   "Al-Zuhrī on Ḥudaybiyyah (Arabic)",
+   "https://shamela.ws/book/49/273"
+  ]
+ ]
+}

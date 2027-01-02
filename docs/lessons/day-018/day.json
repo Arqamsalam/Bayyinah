@@ -1,0 +1,262 @@
+{
+ "n": 18,
+ "title": "A gap in the chain",
+ "sub": "Four open holes in the bridge, one with a carpet laid over it, and a debate between great scholars.",
+ "minutes": [
+  16,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words about speaking, hearing and knowing.",
+  "words": [
+   {
+    "ar": "تَلَقَّوۡنَهُۥ",
+    "tr": "talaqqawnahu",
+    "en": "you receive it",
+    "ref": "24:15",
+    "ayah": "إِذۡ تَلَقَّوۡنَهُۥ بِأَلۡسِنَتِكُمۡ",
+    "mean": "When you were receiving it with your tongues",
+    "note": "Root l-q-y, to meet. Liqāʾ, the meeting of two narrators, comes from it too."
+   },
+   {
+    "ar": "بِأَفۡوَاهِكُم",
+    "tr": "bi-afwāhikum",
+    "en": "with your mouths",
+    "ref": "24:15",
+    "ayah": "وَتَقُولُونَ بِأَفۡوَاهِكُم مَّا لَيۡسَ لَكُم بِهِۦ عِلۡمٞ",
+    "mean": "And saying with your mouths what you had no knowledge of",
+    "note": "Mīm before mīm follows: bi-afwāhikum mā. Merge it, as in the last lesson."
+   },
+   {
+    "ar": "هَيِّنٗا",
+    "tr": "hayyinan",
+    "en": "light, trivial",
+    "ref": "24:15",
+    "ayah": "وَتَحۡسَبُونَهُۥ هَيِّنٗا وَهُوَ عِندَ ٱللَّهِ عَظِيمٞ",
+    "mean": "You count it as light, and with Allah it is enormous",
+    "note": "The object completes “you count it”. Root h-w-n, ease."
+   },
+   {
+    "ar": "ٱلسَّمۡعَ",
+    "tr": "as-samʿa",
+    "en": "hearing",
+    "ref": "17:36",
+    "ayah": "إِنَّ ٱلسَّمۡعَ وَٱلۡبَصَرَ وَٱلۡفُؤَادَ",
+    "mean": "Hearing, sight and heart",
+    "note": "Samāʿ, hearing directly from a teacher, is from the same root. “Samiʿtu” opens a clear chain."
+   },
+   {
+    "ar": "ٱخۡتِلَٰفٗا",
+    "tr": "ikhtilāfan",
+    "en": "contradiction, difference",
+    "ref": "4:82",
+    "ayah": "وَلَوۡ كَانَ مِنۡ عِندِ غَيۡرِ ٱللَّهِ لَوَجَدُواْ فِيهِ ٱخۡتِلَٰفٗا كَثِيرٗا",
+    "mean": "They would have found in it much contradiction",
+    "note": "Root kh-l-f. The experts compare routes to find exactly this."
+   }
+  ],
+  "shadow": {
+   "surah": 97,
+   "name": "Al-Qadr",
+   "note": "In anzalnāhu the nūn is hidden before the zāy, with a hum. In min alfi it is clear before the hamzah.",
+   "ayat": [
+    "إِنَّآ أَنزَلۡنَٰهُ فِي لَيۡلَةِ ٱلۡقَدۡرِ",
+    "وَمَآ أَدۡرَىٰكَ مَا لَيۡلَةُ ٱلۡقَدۡرِ",
+    "لَيۡلَةُ ٱلۡقَدۡرِ خَيۡرٞ مِّنۡ أَلۡفِ شَهۡرٖ",
+    "تَنَزَّلُ ٱلۡمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذۡنِ رَبِّهِم مِّن كُلِّ أَمۡرٖ",
+    "سَلَٰمٌ هِيَ حَتَّىٰ مَطۡلَعِ ٱلۡفَجۡرِ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Name the hole",
+  "sets": [
+   {
+    "title": "Where is somebody missing?",
+    "intro": "Walk along the bridge and name the gap.",
+    "labels": [
+     "Muʿallaq",
+     "Mursal",
+     "Munqaṭiʿ",
+     "Muʿḍal"
+    ],
+    "items": [
+     {
+      "t": "The author leaves out his own teacher",
+      "a": 0,
+      "why": "The gap is at our end: hanging."
+     },
+     {
+      "t": "A Successor says, “The Prophet ﷺ said”",
+      "a": 1,
+      "why": "The gap is at the Prophet’s end."
+     },
+     {
+      "t": "One man is missing in the middle",
+      "a": 2,
+      "why": "Cut."
+     },
+     {
+      "t": "Two men in a row are missing in the middle",
+      "a": 3,
+      "why": "The widest hole of the four."
+     },
+     {
+      "t": "Two are missing in the middle, at two separate places",
+      "a": 2,
+      "why": "Not side by side, so still munqaṭiʿ."
+     }
+    ]
+   },
+   {
+    "title": "Open, or covered?",
+    "intro": "A narrator who is known for tadlīs is speaking. Which word settles it?",
+    "labels": [
+     "Settled",
+     "Still a question"
+    ],
+    "items": [
+     {
+      "t": "“He told us” (ḥaddathanā)",
+      "a": 0,
+      "why": "He says plainly that he heard it."
+     },
+     {
+      "t": "“From so-and-so” (ʿan)",
+      "a": 1,
+      "why": "The word leaves room for somebody in between."
+     },
+     {
+      "t": "“I heard so-and-so” (samiʿtu)",
+      "a": 0,
+      "why": "Direct hearing."
+     },
+     {
+      "t": "“So-and-so said” (qāla)",
+      "a": 1,
+      "why": "True in its words, and it may still hide a gap."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "What is a muʿallaq report?",
+    "The beginning of the chain is missing, at the author’s own end."
+   ],
+   [
+    "What is a mursal report?",
+    "A Successor quotes the Prophet ﷺ without naming who told him."
+   ],
+   [
+    "Munqaṭiʿ and muʿḍal: what is the difference?",
+    "Munqaṭiʿ: one missing, or several not in a row. Muʿḍal: two or more in a row."
+   ],
+   [
+    "What is tadlīs?",
+    "Hiding a gap behind a word like “from”, so that it sounds like direct hearing."
+   ],
+   [
+    "How did al-Shāfiʿī treat the mursal?",
+    "He gave it weight when something supports it, such as another route or a Companion’s view."
+   ]
+  ],
+  "back": [
+   [
+    "In tarmīhim bi-ḥijāratin, what happens to the mīm?",
+    "It is hidden before the bāʾ, with a hum of about two counts."
+   ],
+   [
+    "“If the chain is broken, this route is weak.” This route is weak. Is its chain broken?",
+    "Not necessarily. It may be weak for another reason."
+   ],
+   [
+    "What did al-Jurjānī call the arrangement of words?",
+    "Naẓm."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Saʿīd ibn al-Musayyib, a Successor, says: “The Messenger of Allah ﷺ said…” What kind of gap is this?",
+   "o": [
+    "Muʿallaq",
+    "Muʿḍal",
+    "No gap, since he is trustworthy",
+    "Mursal"
+   ],
+   "a": 3,
+   "why": "He never met the Prophet ﷺ, so at least one person is unnamed."
+  },
+  {
+   "q": "A narrator known for tadlīs says, “From al-Zuhrī…” What is the best next step?",
+   "o": [
+    "Reject every report he ever narrated",
+    "Look for a version where he says he heard it",
+    "Accept it, since he did not lie",
+    "Move him to the list of inventors"
+   ],
+   "a": 1,
+   "why": "One clear word, “I heard”, opens the door."
+  },
+  {
+   "q": "What is the strongest worry about a mursal report?",
+   "o": [
+    "The missing person may be another Successor, and a weak one",
+    "Successors are known for lying",
+    "The Companions may be unreliable",
+    "The text is always strange"
+   ],
+   "a": 0,
+   "why": "If only a Companion were missing, there would be little to worry about."
+  },
+  {
+   "q": "You find a broken chain for a hadith. What may you say?",
+   "o": [
+    "“This hadith is invented.”",
+    "“This hadith is weak in every book.”",
+    "“This chain is broken. Let me look for others.”",
+    "“The gap does not matter.”"
+   ],
+   "a": 2,
+   "why": "A hadith can be broken in one book and complete in another."
+  },
+  {
+   "q": "Somebody says: “There are reports in Ṣaḥīḥ al-Bukhārī with no full chain!” What is the calm answer?",
+   "o": [
+    "No, that is impossible",
+    "Yes, mostly in headings and notes, and they are not its main hadith",
+    "Yes, so the whole book is doubtful",
+    "Yes, and they are all false"
+   ],
+   "a": 1,
+   "why": "Ask not only whether it is in al-Bukhārī, but how it is in al-Bukhārī."
+  }
+ ],
+ "recall": [
+  "Something I passed on, and the person between me and it",
+  "Which side of the mursal debate sounds stronger to me, and the best point of the other side"
+ ],
+ "sources": [
+  [
+   "An introduction to the science of hadith: the broken chains",
+   "https://www.islamic-awareness.org/hadith/ulum/asb4.html"
+  ],
+  [
+   "Muʿḍal, with an example (Arabic)",
+   "https://www.alukah.net/sharia/1001/134245/%D8%B4%D8%B1%D8%AD-%D8%A7%D9%84%D8%A8%D9%8A%D9%82%D9%88%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D8%B6%D9%84/"
+  ],
+  [
+   "Tadlīs: hidden defects in chains",
+   "https://islam.wiki/articles/tadlis-hidden-defects-in-chains"
+  ],
+  [
+   "Al-Bukhārī and Muslim on the meeting of narrators",
+   "https://www.akramnadwi.com/?p=4816"
+  ]
+ ]
+}

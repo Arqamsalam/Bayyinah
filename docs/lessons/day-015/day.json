@@ -1,0 +1,264 @@
+{
+ "n": 15,
+ "title": "All, some and none",
+ "sub": "Three small words that start most quarrels, and the one stone that breaks a wall of glass.",
+ "minutes": [
+  15,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five phrases that decide how many. Two open wide, two narrow down, and one says every.",
+  "words": [
+   {
+    "ar": "وَمِنَ",
+    "tr": "wa-mina",
+    "en": "and of, among",
+    "ref": "2:8",
+    "ayah": "وَمِنَ ٱلنَّاسِ مَن يَقُولُ ءَامَنَّا بِٱللَّهِ وَبِٱلۡيَوۡمِ",
+    "mean": "And among the people are some who say, “We believe in Allah and the Last Day”",
+    "note": "Here min picks out a part. The final vowel helps it join to an-nās."
+   },
+   {
+    "ar": "شَيۡءٍ",
+    "tr": "shayʾin",
+    "en": "a thing",
+    "ref": "17:44",
+    "ayah": "وَإِن مِّن شَيۡءٍ إِلَّا يُسَبِّحُ بِحَمۡدِهِۦ",
+    "mean": "There is not a thing except that it glorifies Him with praise",
+    "note": "An indefinite noun after a negative covers everything. The min before it makes the sweep stronger."
+   },
+   {
+    "ar": "إِلَّا",
+    "tr": "illā",
+    "en": "except",
+    "ref": "70:22",
+    "ayah": "إِلَّا ٱلۡمُصَلِّينَ",
+    "mean": "Except those who pray",
+    "note": "The word that narrows a general statement. Always look for it before you quote one."
+   },
+   {
+    "ar": "ٱلۡإِنسَٰنَ",
+    "tr": "al-insāna",
+    "en": "the human being",
+    "ref": "70:19",
+    "ayah": "۞إِنَّ ٱلۡإِنسَٰنَ خُلِقَ هَلُوعًا",
+    "mean": "The human being was created anxious",
+    "note": "Singular in form. The exception that follows shows that it means the human kind."
+   },
+   {
+    "ar": "لِّكُلِّ",
+    "tr": "li-kulli",
+    "en": "to every",
+    "ref": "104:1",
+    "ayah": "وَيۡلٞ لِّكُلِّ هُمَزَةٖ لُّمَزَةٍ",
+    "mean": "Woe to every slanderer and backbiter",
+    "note": "Kull is the clearest “all” in Arabic. The noun after it is genitive."
+   }
+  ],
+  "shadow": {
+   "surah": 104,
+   "name": "Al-Humazah",
+   "note": "It begins with “every”. In la-yunbadhanna, in the fourth ayah, the nūn turns into a mīm with a hum before the bāʾ.",
+   "ayat": [
+    "وَيۡلٞ لِّكُلِّ هُمَزَةٖ لُّمَزَةٍ",
+    "ٱلَّذِي جَمَعَ مَالٗا وَعَدَّدَهُۥ",
+    "يَحۡسَبُ أَنَّ مَالَهُۥٓ أَخۡلَدَهُۥ",
+    "كَلَّاۖ لَيُنۢبَذَنَّ فِي ٱلۡحُطَمَةِ",
+    "وَمَآ أَدۡرَىٰكَ مَا ٱلۡحُطَمَةُ",
+    "نَارُ ٱللَّهِ ٱلۡمُوقَدَةُ",
+    "ٱلَّتِي تَطَّلِعُ عَلَى ٱلۡأَفۡـِٔدَةِ",
+    "إِنَّهَا عَلَيۡهِم مُّؤۡصَدَةٞ",
+    "فِي عَمَدٖ مُّمَدَّدَةِۭ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Glass wall or net?",
+  "sets": [
+   {
+    "title": "Find the exact opposite",
+    "intro": "The exact opposite is the smallest thing that makes the sentence false.",
+    "labels": [
+     "Exact opposite",
+     "Too much"
+    ],
+    "items": [
+     {
+      "t": "“All the shops are closed.” → At least one shop is open",
+      "a": 0,
+      "why": "One open shop is all you need."
+     },
+     {
+      "t": "“All the shops are closed.” → No shop is closed",
+      "a": 1,
+      "why": "Both can be false: half may be open."
+     },
+     {
+      "t": "“Nobody came.” → At least one person came",
+      "a": 0,
+      "why": "One guest breaks a “none”."
+     },
+     {
+      "t": "“Nobody came.” → Everybody came",
+      "a": 1,
+      "why": "Far more than you need to say."
+     },
+     {
+      "t": "“Some of them are late.” → Not one of them is late",
+      "a": 0,
+      "why": "To break a “some” you must empty the net."
+     }
+    ]
+   },
+   {
+    "title": "Shrinking, or moving the fence?",
+    "intro": "A counterexample has appeared. What did the speaker do with it?",
+    "labels": [
+     "Honest repair",
+     "Moving the fence"
+    ],
+    "items": [
+     {
+      "t": "“You are right. Most birds fly.”",
+      "a": 0,
+      "why": "The claim became smaller, and he said so."
+     },
+     {
+      "t": "“Then the ostrich is not a true bird.”",
+      "a": 1,
+      "why": "He kept the big claim and threw out the example."
+     },
+     {
+      "t": "“It works for most people, and I should have said that.”",
+      "a": 0,
+      "why": "The size of the claim now fits the evidence."
+     },
+     {
+      "t": "“A real student would never have skipped.”",
+      "a": 1,
+      "why": "The word “real” is doing the hiding."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "What is the exact opposite of “all are”?",
+    "Some are not: at least one is not."
+   ],
+   [
+    "In logic, what does “some” promise?",
+    "At least one. It does not promise that others are not."
+   ],
+   [
+    "Can “all are” and “none are” both be false?",
+    "Yes. Half the lamps may be lit."
+   ],
+   [
+    "What is a counterexample?",
+    "One case that breaks a claim about all, or about none."
+   ],
+   [
+    "How do we know that al-insān in 70:19 means the human kind?",
+    "An exception follows: “except those who pray”. You cannot take a group out of one man."
+   ]
+  ],
+  "back": [
+   [
+    "Ḍabṭ, precision, asks which question about a narrator?",
+    "Could he slip?"
+   ],
+   [
+    "In which year was Badr, and which picture hangs in that room?",
+    "Year two: a well full of water."
+   ],
+   [
+    "What did Ibn al-Nafis say about the wall between the two sides of the heart?",
+    "It is solid. The blood must travel through the lungs."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "“All taxi drivers in this city cheat.” What is enough to prove this false?",
+   "o": [
+    "Proof that no driver in the city cheats",
+    "One driver in the city who does not cheat",
+    "Proof that most of them are honest",
+    "A driver from another city who is honest"
+   ],
+   "a": 1,
+   "why": "One stone breaks a wall of glass."
+  },
+  {
+   "q": "Two sentences: “All the lamps are lit” and “None of the lamps is lit.” Which is right?",
+   "o": [
+    "Exactly one of them must be true",
+    "Both may be true together",
+    "If the first is false, the second is true",
+    "Both may be false together"
+   ],
+   "a": 3,
+   "why": "Half the lamps may be lit. These two are not exact opposites."
+  },
+  {
+   "q": "In logic, “Some of the guests have eaten” tells you for certain that…",
+   "o": [
+    "at least one guest has eaten",
+    "some guests have not eaten",
+    "most guests have eaten",
+    "exactly half have eaten"
+   ],
+   "a": 0,
+   "why": "The net is not empty. Nothing more is promised."
+  },
+  {
+   "q": "“No real fan would leave early.” “My uncle is a fan, and he left early.” “Then he is not a real fan.” What happened?",
+   "o": [
+    "The claim was proved by the example",
+    "The claim was honestly made smaller",
+    "The meaning of the word was changed to save the claim",
+    "The uncle was shown to be lying"
+   ],
+   "a": 2,
+   "why": "The fence moved, so nothing can ever break the claim."
+  },
+  {
+   "q": "A friend quotes only 70:19, “The human being was created anxious,” to say nobody can change. What has been left out?",
+   "o": [
+    "The name of the man it was about",
+    "The exception that follows: those who pray",
+    "The word “all”, which the ayah uses",
+    "Nothing, since one ayah is always enough"
+   ],
+   "a": 1,
+   "why": "Reading it without the exception is like leaving out the last line of a contract."
+  }
+ ],
+ "recall": [
+  "A sentence about a group that I heard or said, with its number put back in",
+  "An “always” or a “never” that I could say more exactly"
+ ],
+ "sources": [
+  [
+   "The square of opposition (Stanford Encyclopedia)",
+   "https://plato.stanford.edu/entries/square/"
+  ],
+  [
+   "“What is the matter with people who…”, Abū Dāwūd 4788",
+   "https://hadithunlocked.com/abudawud:4788"
+  ],
+  [
+   "When the definite article means the whole kind",
+   "https://masjidds.org/2020/07/02/lam-al-ta%CA%BFrif-its-types-and-some-examples/"
+  ],
+  [
+   "Ibn Kathīr on 70:19",
+   "https://quran.com/70:19/tafsirs/en-tafisr-ibn-kathir"
+  ]
+ ]
+}

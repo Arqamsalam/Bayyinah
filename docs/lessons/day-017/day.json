@@ -1,0 +1,263 @@
+{
+ "n": 17,
+ "title": "The mīm at the lips",
+ "sub": "Your lips have just closed, and another letter is already waiting. Three paths, two troublemakers.",
+ "minutes": [
+  13,
+  5,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five places where a mīm meets a neighbour. Say each one aloud twice.",
+  "words": [
+   {
+    "ar": "تَرۡمِيهِم",
+    "tr": "tarmīhim",
+    "en": "pelting them",
+    "ref": "105:4",
+    "ayah": "تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ",
+    "mean": "Pelting them with stones of baked clay",
+    "note": "Mīm before bāʾ: hidden, with a hum of about two counts."
+   },
+   {
+    "ar": "قُلُوبِهِم",
+    "tr": "qulūbihim",
+    "en": "their hearts",
+    "ref": "2:10",
+    "ayah": "فِي قُلُوبِهِم مَّرَضٞ",
+    "mean": "In their hearts is an illness",
+    "note": "Mīm before mīm: merged, with a hum. Look for the shaddah on the second mīm."
+   },
+   {
+    "ar": "دِينُكُمۡ",
+    "tr": "dīnukum",
+    "en": "your religion",
+    "ref": "109:6",
+    "ayah": "لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ",
+    "mean": "To you your religion, and to me mine",
+    "note": "Mīm before wāw: clear. Close the lips fully, then round them."
+   },
+   {
+    "ar": "إِۦلَٰفِهِمۡ",
+    "tr": "īlāfihim",
+    "en": "their familiarity",
+    "ref": "106:2",
+    "ayah": "إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ",
+    "mean": "Their familiarity with the winter and summer journey",
+    "note": "Mīm before rāʾ: clear and short."
+   },
+   {
+    "ar": "يَعۡلَم",
+    "tr": "yaʿlam",
+    "en": "he knows",
+    "ref": "96:14",
+    "ayah": "أَلَمۡ يَعۡلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+    "mean": "Does he not know that Allah sees?",
+    "note": "Before the bāʾ of bi-anna the mīm is hidden. The mīm of a-lam, before yāʾ, is clear."
+   }
+  ],
+  "shadow": {
+   "surah": 106,
+   "name": "Quraysh",
+   "note": "One clear mīm, in īlāfihim riḥlata. Two that merge, in the last ayah: aṭʿamahum min and āmanahum min.",
+   "ayat": [
+    "لِإِيلَٰفِ قُرَيۡشٍ",
+    "إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ",
+    "فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ",
+    "ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Who is at the door?",
+  "sets": [
+   {
+    "title": "Choose the path",
+    "intro": "Look at the letter after the silent mīm.",
+    "labels": [
+     "Merge",
+     "Hide",
+     "Clear"
+    ],
+    "items": [
+     {
+      "t": "tarmīhim bi-ḥijāratin",
+      "a": 1,
+      "why": "A bāʾ follows: hide, with a hum.",
+      "ar": "تَرۡمِيهِم بِحِجَارَةٖ"
+     },
+     {
+      "t": "aṭʿamahum min jūʿin",
+      "a": 0,
+      "why": "A mīm follows: merge, with a hum.",
+      "ar": "أَطۡعَمَهُم مِّن جُوعٖ"
+     },
+     {
+      "t": "a-lam tara",
+      "a": 2,
+      "why": "A tāʾ follows: clear.",
+      "ar": "أَلَمۡ تَرَ"
+     },
+     {
+      "t": "rabbahum bihim",
+      "a": 1,
+      "why": "A bāʾ follows: hide, with a hum.",
+      "ar": "رَبَّهُم بِهِمۡ"
+     },
+     {
+      "t": "dīnukum wa-liya",
+      "a": 2,
+      "why": "A wāw follows: clear, and watch the lips.",
+      "ar": "دِينُكُمۡ وَلِيَ"
+     },
+     {
+      "t": "fī qulūbihim maraḍun",
+      "a": 0,
+      "why": "A mīm follows: merge, with a hum.",
+      "ar": "فِي قُلُوبِهِم مَّرَضٞ"
+     }
+    ]
+   },
+   {
+    "title": "What did he do wrong?",
+    "intro": "Each reciter slipped at a mīm that should be clear.",
+    "labels": [
+     "Swallowed it",
+     "Kicked it",
+     "Hummed it"
+    ],
+    "items": [
+     {
+      "t": "He says ʿalayhi wa-la, with no mīm",
+      "a": 0,
+      "why": "The lips began the wāw too early."
+     },
+     {
+      "t": "He says ʿalayhim-uh wa-la",
+      "a": 1,
+      "why": "A small extra vowel was born."
+     },
+     {
+      "t": "He holds the mīm of a-lam tara for two counts",
+      "a": 2,
+      "why": "The long hum belongs before bāʾ and mīm only."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "What are the three paths of a silent mīm?",
+    "Merge into a mīm. Hide before a bāʾ. Clear before everything else."
+   ],
+   [
+    "What does shafawī mean in ikhfāʾ shafawī?",
+    "Of the lips. It tells you the rule is about mīm."
+   ],
+   [
+    "Which two letters need special care after a silent mīm?",
+    "Wāw and fāʾ: both are made at or near the lips."
+   ],
+   [
+    "Before bāʾ, what do all the teachers agree on?",
+    "A hum of about two counts, and no hard pressing of the lips."
+   ],
+   [
+    "How many mīms can you hear in aṭʿamahum min, if it is rushed?",
+    "Only one. Without the two counts a letter is lost."
+   ]
+  ],
+  "back": [
+   [
+    "A silent nūn before khāʾ, as in min khawfin: which path?",
+    "Clear, in the usual reading of Ḥafṣ."
+   ],
+   [
+    "“All of them passed.” What is the exact opposite?",
+    "At least one did not pass."
+   ],
+   [
+    "What does a shādh report go against?",
+    "Narrators who are stronger or more in number."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "In rabbahum bihim, what happens to the first silent mīm?",
+   "o": [
+    "It is hidden before the bāʾ, with a hum",
+    "It merges into the bāʾ completely",
+    "It is clear, with no hum",
+    "It turns into a nūn"
+   ],
+   "a": 0,
+   "why": "Bāʾ is the one letter that hides a silent mīm."
+  },
+  {
+   "q": "Why do teachers warn about the mīm in ʿalayhim wa-lā?",
+   "o": [
+    "Because the mīm must be hummed there",
+    "Because the mīm merges into the wāw",
+    "Because wāw is a throat letter",
+    "Wāw is also made at the lips, so the mīm is easily swallowed"
+   ],
+   "a": 3,
+   "why": "The mīm is clear. The danger is starting the wāw too early."
+  },
+  {
+   "q": "Your friend keeps a tiny gap between the lips before bāʾ. Your teacher closes them gently. Who is wrong?",
+   "o": [
+    "Your friend, since the lips must press hard",
+    "Your teacher, since the lips must never touch",
+    "Neither: both ways are taught, so each follows his own teacher",
+    "Both, since there should be no hum"
+   ],
+   "a": 2,
+   "why": "They share the hum and the gentleness."
+  },
+  {
+   "q": "Which phrase has a silent mīm that merges?",
+   "o": [
+    "tarmīhim bi-ḥijāratin",
+    "āmanahum min khawfin",
+    "a-lam tara",
+    "īlāfihim riḥlata"
+   ],
+   "a": 1,
+   "why": "Only another mīm makes a silent mīm merge."
+  },
+  {
+   "q": "Mim baʿd (from min baʿd) and tarmīhim bi-: why do they end up sounding alike?",
+   "o": [
+    "The nūn has turned into a mīm, and both are now a mīm before bāʾ",
+    "Both begin with a throat letter",
+    "Both are merged into the bāʾ",
+    "They do not sound alike"
+   ],
+   "a": 0,
+   "why": "The two rules meet at the same place: a hidden mīm with a hum."
+  }
+ ],
+ "recall": [
+  "The mīm I will look after this week, and where I recite it",
+  "What I heard when I compared my hum with Shaykh al-Ḥuṣarī’s"
+ ],
+ "sources": [
+  [
+   "The rules of the silent mīm",
+   "https://islam.wiki/articles/tajwid-rules-meem-sakinah"
+  ],
+  [
+   "105:4, to hear it",
+   "https://quran.com/105/4"
+  ],
+  [
+   "106, to hear it",
+   "https://quran.com/106"
+  ]
+ ]
+}

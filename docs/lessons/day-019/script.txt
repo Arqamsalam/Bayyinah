@@ -1,0 +1,72 @@
+## Two, four, six
+A: Let us play a game. I have a secret rule about groups of three numbers. Here is a group that fits my rule: two, four, six. You may offer me other groups, and I will say yes or no. When you are sure, tell me the rule.
+A: What would you offer? Most people say, eight, ten, twelve. I say, yes, that fits. Then they say, twenty, twenty-two, twenty-four. Yes, that fits. A hundred, a hundred and two, a hundred and four. Yes. And then they smile, and announce: even numbers, going up by two.
+A: No. That is not my rule.
+A: My rule is, any three numbers that go up. One, two, three would have fitted. Five, seventy, nine hundred would have fitted. They collected three yeses, and each one made them surer, and not one of them taught them anything.
+A: What should they have offered? [pause]
+A: Something that they expected to fail. One, two, three. If I had said yes to that, their idea would have been finished in ten seconds.
+A: The psychologist Peter Wason published this in nineteen sixty. Of twenty-nine people, only six gave the right rule without first announcing a wrong one.
+
+## Three things today
+A: Three things today. One: a good idea is one that tells you, in advance, what would prove it wrong. Two: an idea that can explain every possible result has explained nothing. And three: this tool has limits, and we will be honest about those too, with the story of two planets, one that was there and one that was not.
+A: The first half is enough for the quiz. I will tell you at the middle.
+
+## The bet
+A: Keep this picture today. A claim is a bet placed on the table. If I bet that it will rain tomorrow before noon, I can lose. If I bet that the weather tomorrow will be whatever it will be, I cannot lose. And nobody will pay me for it.
+A: The philosopher Karl Popper, in the twentieth century, built an idea of science around this. He asked, what separates a scientific claim from one that only sounds scientific? You may say, the scientific one has evidence for it. But Popper had noticed that some theories around him in Vienna seemed to find evidence everywhere. Whatever a patient did, the theory could explain it. He is brave, and the theory explains it. He is a coward, and the theory explains that too.
+A: And he put beside them another theory. Einstein said that light from a star, passing close to the sun, would be bent, and by a certain amount. In nineteen nineteen, during an eclipse, astronomers went and looked. They could have found that the light did not bend like that. Then the theory would have been in serious trouble. That is a real bet.
+A: So Popper's answer was this. A claim is scientific if it could, in principle, be shown to be false. The word is falsifiable. It does not mean false. It means that it has put something on the table.
+A: Do you hear Day One in that? If the theory is true, then we will see such and such. We look. We do not see it. So something is wrong. Not Q, so not P. That way is safe. But if we do see it? Then Q is true, and you know the trap. A wet street does not prove rain. So passing a test does not prove the theory. It has only survived. And a theory which has survived many hard tests is the best that we have.
+A: Pause and answer. What does falsifiable mean? [pause]
+A: That there is some result which would show that it is wrong.
+
+## Easy tests and hard tests
+A: Now a finer point. Not every test is worth the same.
+A: Suppose that I claim to have a cure for the common cold. Take it, and in ten days you will be well. You take it. In ten days you are well. Was that a test? [pause]
+A: Barely. You would have been well in ten days without me. A test is hard when the result would be surprising if I were wrong. If I say, take it and you will be well by tonight, now I have put my money down.
+A: So ask two questions of any claim. What would I expect to see if it is true? And would I have seen the same thing anyway, if it were false? The second question is the one that people leave out. And that question does most of the work.
+A: A man says, I can judge people at first sight. I thought that fellow was dishonest, and then he turned out to be dishonest. Good. And how many times did you think so, and never find out? And how many honest people did you avoid? We count the hits. The misses are silent.
+
+## Halfway
+A: If this is all the time you have, stop here. You are ready for the quiz. In the second half, two planets, a scholar from Basra, and then the harder matter of using this tool on ourselves.
+
+## Two planets
+A: In the nineteenth century, the planet Uranus was misbehaving. It was not quite where Newton's laws said that it should be.
+A: By a strict rule you might say, the theory made a prediction, the prediction failed, so throw Newton out. But nobody did. A French mathematician, Urbain Le Verrier, said, suppose Newton is right, and something else is wrong. Suppose there is another planet out there, which we have not seen, and it is pulling. He calculated where it should be. In September of eighteen forty-six, astronomers in Berlin turned their telescope to that place. And it was there, within one degree. Neptune.
+A: A triumph. Now there was a second problem. Mercury, the planet closest to the sun, was also slightly off. So Le Verrier made the same move. There must be another planet, near the sun. He even gave it a name, Vulcan. People searched. Some thought that they had seen it. It was never there.
+A: The answer came in nineteen fifteen, and this time it really was the law. Einstein's new account of gravity gave Mercury its path, with no extra planet needed.
+A: Look at what has happened here. The same scientist, the same kind of reasoning, twice. Once it saved the truth, and once it protected an error. So what can we learn?
+A: First. A claim never goes to the test alone. It takes its friends with it: the instruments, and the calculations, and everything else that we have assumed. When the test fails, you know that somebody in the group is guilty. You do not yet know who.
+A: And second. Protecting a theory is not always cheating. What matters is whether the protection makes a new bet. There is a planet, and it is there, so look. That could have failed, and with Vulcan it did fail. Compare it with the man who says, the spirits were present, but they do not appear when a doubter is in the room. What can you go and check? Nothing. That is the moving fence from Day Eight.
+A: Pause and answer. When is it honest to add something in order to rescue a theory? [pause]
+A: When the addition can itself be checked, and could turn out to be wrong.
+
+## The scholar who suspected himself
+A: Nine hundred years before Popper, there was a man from Basra who worked in Cairo, called al-Hasan ibn al-Haytham. His book on light and vision changed the subject, and historians have said that a clear idea of experiment appears in it.
+A: He also wrote a book called Doubts Concerning Ptolemy. Ptolemy was to astronomy what Galen was to medicine. And near its opening there is a famous passage about what a seeker of truth is. I will give you the sense of it. He is not someone who studies the writings of the ancients and trusts them because that is his nature. He is someone who is suspicious of his own trust, and who questions what he takes from them. He should make himself an opponent of everything that he reads, and attack it from every side.
+A: And then comes the sentence that lifts him above the ordinary critic. He should suspect himself as well, while he is examining. So that he falls neither into prejudice, nor into leniency.
+A: Anyone can doubt other people. It feels like intelligence, and it costs nothing. He asks you to turn the same lamp around.
+
+## The tool, turned inward
+A: So let us turn it around. Think of something you believe about a person. He does not respect me. Now place the bet. What would I expect to see, if he did respect me? If you cannot think of anything that would count, then you do not have a belief about him. You have a wall, and he is on the other side of it.
+A: The Qur'an asks for this kind of honesty from people who make large claims. In Surah Al-Baqarah, ayah one hundred and eleven, some people say that no one will enter Paradise but themselves. And the answer is: those are their wishes. Say, bring your proof, if you are truthful.
+AR: 2:111@-6
+A: Hatu burhanakum. Notice the word that stood before it. Amaniyyuhum. Their wishes. That is a very exact diagnosis. A claim which I hold because I would like it to be true. And it is said about one group, but the disease is not in one group only. Each of us has a drawer full of wishes, with labels on them that say facts.
+A: Now an important limit. Does this mean that everything which cannot be tested in a laboratory is worthless? No, and Popper himself did not say so. He was drawing a border around science. He was not saying that everything outside the border is nonsense. Mathematics is outside it. So is, you should be kind to your mother. You do not hold that as a prediction about the weather.
+A: And faith? Faith is not a small scientific hypothesis, waiting for next year's data. It has its own kinds of evidence, which we will study in their own place. But hear how Ibrahim asked, peace be upon him. My Lord, show me how You give life to the dead. Do you not believe? Yes, he said, but so that my heart may be at rest.
+AR: 2:260@16
+A: He was not placing a bet against his Lord. He believed already. And his question was not scolded. It was answered. So asking is not the opposite of faith, and we do not need to be afraid of a question which is asked with good manners.
+A: Pause and answer. Popper's line separates science from what? From nonsense, or from everything that is not science? [pause]
+A: From everything that is not science. Some of that is very valuable.
+
+## Gather it up
+A: Three questions. I say, this amulet protects you, unless your faith in it is weak. What is wrong with my claim? [pause]
+A: Nothing could ever count against it. If you are harmed, I blame your faith.
+A: Why was eight, ten, twelve a weak test? [pause]
+A: Because it would fit my guess, and it would fit many other rules as well. It could not show that I was wrong.
+A: And one from the last lesson. A Successor says, the Prophet said, without naming anyone. What is that called? [pause]
+A: Mursal.
+
+## Until next time
+A: Choose one opinion that you hold strongly, about a person, or food, or money. Write one line under it. I would change my mind if I saw such and such. If you cannot finish the line, that is worth knowing.
+A: In the next lesson we go back to your ten rooms. They are in order now. So we open the cupboards inside each room, and see what was pushing the events from one door to the next. Until then, peace be with you.

@@ -1,0 +1,263 @@
+{
+ "n": 19,
+ "title": "What could prove you wrong",
+ "sub": "A number game, two planets and a scholar who suspected himself: how to place an honest bet.",
+ "minutes": [
+  15,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words for claims, wishes and proof.",
+  "words": [
+   {
+    "ar": "بُرۡهَٰنَكُمۡ",
+    "tr": "burhānakum",
+    "en": "your proof",
+    "ref": "2:111",
+    "ayah": "قُلۡ هَاتُواْ بُرۡهَٰنَكُمۡ إِن كُنتُمۡ صَٰدِقِينَ",
+    "mean": "Say: bring your proof, if you are truthful",
+    "note": "Object of hātū, “bring”. Burhān is a clear, decisive proof."
+   },
+   {
+    "ar": "أَمَانِيُّهُمۡۗ",
+    "tr": "amāniyyuhum",
+    "en": "their wishes",
+    "ref": "2:111",
+    "ayah": "تِلۡكَ أَمَانِيُّهُمۡۗ",
+    "mean": "Those are their wishes",
+    "note": "Plural of umniyyah. The diagnosis comes before the demand for proof."
+   },
+   {
+    "ar": "هَاتُواْ",
+    "tr": "hātū",
+    "en": "bring!",
+    "ref": "2:111",
+    "ayah": "قُلۡ هَاتُواْ بُرۡهَٰنَكُمۡ",
+    "mean": "Say: bring your proof",
+    "note": "A command to a group."
+   },
+   {
+    "ar": "لِّيَطۡمَئِنَّ",
+    "tr": "li-yaṭmaʾinna",
+    "en": "so that it may be at rest",
+    "ref": "2:260",
+    "ayah": "قَالَ بَلَىٰ وَلَٰكِن لِّيَطۡمَئِنَّ قَلۡبِيۖ",
+    "mean": "Yes, but so that my heart may be at rest",
+    "note": "Lām of purpose makes the verb manṣūb. Ibrāhīm already believed, and he asked."
+   },
+   {
+    "ar": "صَٰدِقِينَ",
+    "tr": "ṣādiqīna",
+    "en": "truthful",
+    "ref": "2:111",
+    "ayah": "إِن كُنتُمۡ صَٰدِقِينَ",
+    "mean": "If you are truthful",
+    "note": "Predicate of kuntum, so it is accusative: -īna."
+   }
+  ],
+  "shadow": {
+   "surah": 112,
+   "name": "Al-Ikhlāṣ",
+   "note": "Four ayat with no “perhaps” in them. In kufuwan aḥad, the tanween is clear before the hamzah.",
+   "ayat": [
+    "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
+    "ٱللَّهُ ٱلصَّمَدُ",
+    "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",
+    "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Is there money on the table?",
+  "sets": [
+   {
+    "title": "A real bet, or a safe one?",
+    "intro": "Could this claim lose?",
+    "labels": [
+     "It could lose",
+     "It cannot lose"
+    ],
+    "items": [
+     {
+      "t": "It will rain here tomorrow before noon",
+      "a": 0,
+      "why": "By noon you will know."
+     },
+     {
+      "t": "Something important will happen to you soon",
+      "a": 1,
+      "why": "“Important” and “soon” can be stretched over anything."
+     },
+     {
+      "t": "Starlight passing the sun bends by this amount",
+      "a": 0,
+      "why": "Astronomers went and measured it in 1919."
+     },
+     {
+      "t": "The cure works, unless you doubt it",
+      "a": 1,
+      "why": "Every failure becomes your fault."
+     },
+     {
+      "t": "There is another planet, at this place in the sky",
+      "a": 0,
+      "why": "They looked, and found Neptune."
+     }
+    ]
+   },
+   {
+    "title": "Hard test, or easy test?",
+    "intro": "Would you have seen the same thing if the claim were false?",
+    "labels": [
+     "Hard test",
+     "Easy test"
+    ],
+    "items": [
+     {
+      "t": "Take this, and your cold will be gone in ten days",
+      "a": 1,
+      "why": "It would have gone anyway."
+     },
+     {
+      "t": "Take this, and your cold will be gone tonight",
+      "a": 0,
+      "why": "That would be surprising without the medicine."
+     },
+     {
+      "t": "For the rule “even numbers going up by two”, offer 8, 10, 12",
+      "a": 1,
+      "why": "You expect a yes, and many other rules give a yes too."
+     },
+     {
+      "t": "For the same rule, offer 1, 2, 3",
+      "a": 0,
+      "why": "A yes here would finish your idea."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "What does falsifiable mean?",
+    "Some result could show that the claim is wrong."
+   ],
+   [
+    "A theory passes a test. Is it proved?",
+    "No. It has survived. A true result does not prove the “if” part."
+   ],
+   [
+    "What makes a test hard?",
+    "You would not expect the result if the claim were false."
+   ],
+   [
+    "Neptune and Vulcan: what is the lesson?",
+    "A rescue is honest when it makes a new claim that can be checked. Neptune was there. Vulcan was not."
+   ],
+   [
+    "What does Ibn al-Haytham ask of a seeker of truth, besides questioning the books?",
+    "To suspect himself too."
+   ]
+  ],
+  "back": [
+   [
+    "A Successor says, “The Prophet ﷺ said.” What is the gap called?",
+    "Mursal."
+   ],
+   [
+    "“Only if the chain is connected is it ṣaḥīḥ.” Is a connected chain enough?",
+    "No. It is necessary, and four more conditions remain."
+   ],
+   [
+    "What does wa-shtaʿala r-raʾsu shayban gain over “the grey of the head blazed”?",
+    "Wholeness: the fire covers the entire head."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Which statement is falsifiable?",
+   "o": [
+    "Whatever happens, it was meant for me",
+    "Some people will like this, and some will not",
+    "This bridge will hold a truck of ten tons",
+    "The spirits hide whenever you look for them"
+   ],
+   "a": 2,
+   "why": "Drive the truck over it, and the claim can fail."
+  },
+  {
+   "q": "In Wason’s game, why is 8, 10, 12 a poor choice when you suspect “even numbers going up by two”?",
+   "o": [
+    "You would get a yes even if your idea is wrong",
+    "The numbers are too large",
+    "It breaks the secret rule",
+    "It proves your idea too quickly"
+   ],
+   "a": 0,
+   "why": "It fits your guess and many other rules. Offer something you expect to fail."
+  },
+  {
+   "q": "A theory makes a prediction, and the prediction comes true. What follows?",
+   "o": [
+    "The theory is proved",
+    "Every other theory is false",
+    "Nothing at all has been learned",
+    "The theory has survived this test"
+   ],
+   "a": 3,
+   "why": "It is the same trap as the wet street. A hard test passed still counts for something."
+  },
+  {
+   "q": "What was honest about Le Verrier’s idea of Vulcan, although it was wrong?",
+   "o": [
+    "It agreed with Newton",
+    "It told people where to look, so it could fail",
+    "Many people said they had seen it",
+    "It was simpler than Einstein’s theory"
+   ],
+   "a": 1,
+   "why": "It made a new bet, and it lost."
+  },
+  {
+   "q": "“Popper showed that whatever science cannot test is nonsense.” What is the best correction?",
+   "o": [
+    "Correct, and that includes mathematics",
+    "He said that only old ideas are nonsense",
+    "He drew a border around science. He did not call everything outside it nonsense",
+    "He said that science can prove everything"
+   ],
+   "a": 2,
+   "why": "Mathematics and “be kind to your mother” lie outside the border too."
+  }
+ ],
+ "recall": [
+  "I would change my mind about ____ if I saw ____",
+  "A belief I hold about a person, and what I would expect to see if I were wrong"
+ ],
+ "sources": [
+  [
+   "Karl Popper (Stanford Encyclopedia)",
+   "https://plato.stanford.edu/entries/popper/"
+  ],
+  [
+   "The discovery of Neptune",
+   "https://en.wikipedia.org/wiki/Discovery_of_Neptune"
+  ],
+  [
+   "Vulcan, the planet that was not there",
+   "https://en.wikipedia.org/wiki/Vulcan_(hypothetical_planet)"
+  ],
+  [
+   "Ibn al-Haytham",
+   "https://en.wikipedia.org/wiki/Ibn_al-Haytham"
+  ],
+  [
+   "Ibn Kathīr on 2:111",
+   "https://quran.com/2:111/tafsirs/en-tafisr-ibn-kathir"
+  ]
+ ]
+}

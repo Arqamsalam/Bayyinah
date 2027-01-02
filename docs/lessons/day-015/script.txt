@@ -1,0 +1,82 @@
+## One black sheep
+A: There is an old joke about three people on a train. They cross into a new country, and through the window they see one black sheep standing in a field.
+A: The first one says, look, the sheep in this country are black. The second one shakes his head. No. Some of the sheep in this country are black. And the third, who is a logician, sighs and says: in this country there is at least one field, with at least one sheep, and at least one side of it is black.
+A: We laugh at the third one. But listen to the first, because you have met him. He is on your phone every morning. These people are like that. That city is full of thieves. Doctors do not listen. One sheep, one window, and a whole country.
+A: In Week One we learned a single small word, if. This week begins with three more. All. Some. None. They are tiny, and a great many quarrels between people are really quarrels about which of the three was meant.
+
+## Three things today
+A: Three things today. One: a claim about all falls to a single exception, and a claim about some does not. Two: the opposite of all is not none. That mistake has started more arguments than any other in this lesson. And three: the Qur'an is exact with these words, and its exceptions are part of its justice.
+A: If today is busy, the first half is enough for the quiz. I will tell you when you reach the middle.
+
+## The glass wall and the net
+A: Keep one picture with you. A claim about all is a wall made of glass. It is large and impressive, and it covers everything. And one stone is enough to bring it down.
+A: All swans are white. How many white swans would you need to see, to prove it? Every swan there is. And how many black swans would you need, to break it? One. That one has a name. It is called a counterexample.
+A: A claim about some is different. It is a fishing net. Some students in this class speak Arabic. To prove it, I need only one fish in the net, one student who speaks Arabic. And to break it? I have to show that the whole class does not. Not one of them.
+A: So see how they mirror each other. All is hard to prove and easy to break. Some is easy to prove and hard to break.
+A: And what about none? None is another glass wall. No student in this class speaks Arabic. One student who greets you in Arabic, and the glass is on the floor.
+A: One thing to settle. In logic, some means at least one. It may be one, or many, or even all. In daily speech, when I say, some of the guests have eaten, you hear, and some have not. Logic does not promise you that second part. It says only, the net is not empty.
+A: Pause and answer. Which one is broken by a single counterexample: all, or some? [pause]
+A: All.
+
+## The opposite of all
+A: Now the mistake. Somebody says, all politicians lie. You disagree. What is the opposite of his sentence? Say it aloud before I do. [pause]
+A: Many people say, no politician lies. And now you are defending something that you do not believe, and that nobody could defend. He has pushed you into a corner, and you walked there by yourself.
+A: The opposite of, all politicians lie, is only this: at least one politician does not lie. That is all you need. It is smaller, and calmer, and it is enough to break his wall.
+A: Let us do it as a small table in the air. All are. Its true opposite is, some are not. None are. Its true opposite is, some are. Those pairs cannot both be true, and they cannot both be false. Exactly one of them wins. Logicians call them contradictories.
+A: But all and none are not such a pair. All the lamps are lit. None of the lamps is lit. Can both of these be false? Of course. Half the lamps are lit. So when someone says, if it is not all, then it must be none, he has hidden half the lamps from you.
+A: You may remember a name for that from your placement: the false dilemma. Two doors are shown to you, and a third is covered with a curtain.
+A: Try one. Nobody in that family prays. What is the exact opposite? [pause]
+A: At least one person in that family prays. Not, they all pray.
+
+## The word that was left out
+A: The most dangerous sentence in this lesson is one with no such word in it at all. Listen. Young people do not read.
+A: All of them? Most? Some? Fewer than before? The speaker has not told you. And it is very comfortable for him not to. If you attack it as all, he says, obviously I did not mean all of them. And if you leave it alone, his listeners walk home with all.
+A: So here is a habit to take with you from today. When you hear a sentence about a group with no number on it, quietly put the question on the table. All, most, or some? Ask it kindly. You will be surprised how often the speaker does not know either.
+A: And do it to yourself first. I might say, my brother never helps me. Never is none, in its working clothes. It is a glass wall. One Tuesday, when he drove you to the airport, is enough to break it. And he will remember that Tuesday, and then you will be arguing about the airport, and not about what hurt you. If you had said, this month I felt alone with the housework, there would be nothing to throw a stone at.
+A: The Prophet, peace be upon him, was careful like this. A'ishah says that when he heard something about a man, he would not say, what is the matter with so-and-so? He would say, what is the matter with people who say such and such? It is in Abu Dawud, number four thousand seven hundred and eighty-eight. No name, and no accusation against everyone.
+A: Pause and answer. Someone says, immigrants work hard. What is the first question to ask? [pause]
+A: All of them, most, or some?
+
+## Halfway
+A: If this is all the time you have, stop here. You are ready for the quiz. In the second half we open the Qur'an, and watch how it uses these words.
+
+## Of the people
+A: Near the beginning of Surah Al-Baqarah there is a group who say one thing with their tongues and something else in their hearts. Listen to how they are introduced.
+AR: 2:8
+A: Wa mina n-nas. And of the people. Among the people there are those who say, we believe in Allah and the Last Day, and they are not believers.
+A: That little word min, of, is doing the work of some. It does not say, the people of Madinah are hypocrites. It does not say that those who claim faith are lying. It says there are some. And so each reader has to look inward, and not sideways.
+A: Now go to the other end, to all. Surah Al-Isra, ayah forty-four.
+AR: 17:44
+A: Wa in min shay'in illa yusabbihu bi-hamdih. There is not a single thing, except that it glorifies Him with praise. In, here, means not. So: not a thing, except. That is how classical Arabic builds the strongest all. It empties the room, and then it lets one description back in. Nothing, except what praises Him.
+A: And then hear the humility at the end. But you do not understand their praise. The claim is about everything, and it tells you in the same breath that you will not be able to check it with your ears.
+A: Who can say all, and mean it? Someone who has seen every sheep in every field. We mostly have a train window. So an all from Allah is knowledge, and an all from me is usually laziness.
+
+## All, except
+A: Now Surah Al-Ma'arij, from ayah nineteen. The human being was created anxious. When something bad touches him, he panics. And when something good touches him, he holds it back.
+AR: 70:19
+A: A great deal can hang on two letters, alif and lam. Al-insan, the human being. Is that one man, or the whole kind? We met this in Surah Al-Asr on Day Seven. What is the clue? [pause]
+A: The exception. A few words later comes, illa l-musallin. Except those who pray. You cannot take a group out of one man. So the word must be speaking about the human kind.
+AR: 70:22
+A: Scholars of legal theory built a whole chapter on this. They ask, is this wording general? And then, has anything narrowed it? The exception is one of the things that narrow it. Reading an ayah of this kind without its exception is like reading a contract and leaving out the last line.
+A: And look at what the exception does for the human being. The surah could have stopped at, he was created anxious. That is a diagnosis. The except is a treatment. Those who pray, and keep to it, and in whose wealth there is a known right for the one who asks. Nobody is locked in the first line.
+
+## The moving fence
+A: Now a trick, and you met it in the placement, and it caught you. Somebody says, no true student skips a class. You answer, Ali is a student, and he skipped one yesterday. And he replies, then Ali is not a true student.
+A: What did he do? He built a glass wall. Your stone hit it. And instead of admitting that it broke, he moved the wall, so that Ali was standing outside. The word true did all the work. From now on nothing can ever break his claim, because anyone who breaks it will be thrown out of the group.
+A: And that is exactly why it is worth nothing. A wall that moves away from every stone is not protecting anything.
+A: Now an honest objection. Are we never allowed to refine what we mean? Of course we are. If I say, birds fly, and you say, what about the ostrich, I may answer, you are right, most birds fly. I made my claim smaller, and I said so aloud. That is honest repair. The trick is different. It keeps the big claim, and it quietly changes the meaning of the word.
+A: So there is a simple test. After the counterexample, did he shrink his claim, or did he throw out the example?
+A: Pause and answer. I said, this medicine always works. It failed for you. I say, then you did not really have that illness. What should you ask me? [pause]
+A: How would I have known, before I took it, whether I really had it? If the only sign is that the medicine failed, you are moving the wall.
+
+## Gather it up
+A: Three questions. What is the exact opposite of, all the shops are closed? [pause]
+A: At least one shop is open.
+A: In wa mina n-nas, which of our three words is min closest to? [pause]
+A: Some.
+A: And one from Day Four. Five tests of a hadith. Which one asks, could he slip? [pause]
+A: Precision. Dabt.
+
+## Until next time
+A: For today, catch one sentence about a group with no number on it. It may be in the news, and it may be in your own mouth. Put the number back in, and see whether the sentence is still worth saying.
+A: In the next lesson an old man whispers in the dark. His bones are weak, and his head is on fire, and the grammar of that fire is one of the loveliest things in the Arabic language. Until then, peace be with you.

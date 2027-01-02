@@ -1,0 +1,261 @@
+{
+ "n": 16,
+ "title": "The head blazed grey",
+ "sub": "One whisper, one old man, and the small piece of grammar that sets the whole head on fire.",
+ "minutes": [
+  15,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Three words that answer “in what respect?”, and two more from the same whisper.",
+  "words": [
+   {
+    "ar": "شَيۡبٗا",
+    "tr": "shayban",
+    "en": "with grey hair",
+    "ref": "19:4",
+    "ayah": "وَٱشۡتَعَلَ ٱلرَّأۡسُ شَيۡبٗا",
+    "mean": "And the head has blazed with grey",
+    "note": "Tamyīz, moved here from the seat of the doer. The plain form is “the grey of the head blazed”."
+   },
+   {
+    "ar": "عُيُونٗا",
+    "tr": "ʿuyūnan",
+    "en": "into springs",
+    "ref": "54:12",
+    "ayah": "وَفَجَّرۡنَا ٱلۡأَرۡضَ عُيُونٗا",
+    "mean": "And We burst the earth into springs",
+    "note": "Tamyīz, moved here from the seat of the object: “the springs of the earth”."
+   },
+   {
+    "ar": "مَالٗا",
+    "tr": "mālan",
+    "en": "in wealth",
+    "ref": "18:34",
+    "ayah": "أَنَا۠ أَكۡثَرُ مِنكَ مَالٗا وَأَعَزُّ نَفَرٗا",
+    "mean": "I have more than you in wealth, and am mightier in men",
+    "note": "Tamyīz after “more”. In what respect more? In wealth."
+   },
+   {
+    "ar": "وَهَنَ",
+    "tr": "wahana",
+    "en": "has grown weak",
+    "ref": "19:4",
+    "ayah": "إِنِّي وَهَنَ ٱلۡعَظۡمُ مِنِّي",
+    "mean": "The bones within me have grown weak",
+    "note": "Root w-h-n, weakness. Al-ʿaẓm is singular, for the kind."
+   },
+   {
+    "ar": "خَفِيّٗا",
+    "tr": "khafiyyan",
+    "en": "hidden, quiet",
+    "ref": "19:3",
+    "ayah": "إِذۡ نَادَىٰ رَبَّهُۥ نِدَآءً خَفِيّٗا",
+    "mean": "When he called to his Lord, a hidden call",
+    "note": "This one is not tamyīz. It describes nidāʾ, the call, so it copies its ending."
+   }
+  ],
+  "shadow": {
+   "surah": 108,
+   "name": "Al-Kawthar",
+   "note": "Three ayat, and one gift. Keep the hamzah clear in innā aʿṭaynāka: the long vowel before it is stretched.",
+   "ayat": [
+    "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ",
+    "فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ",
+    "إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Turn the lampshade",
+  "sets": [
+   {
+    "title": "Was it moved, or not?",
+    "intro": "Turn the sentence back. Was the tamyīz once sitting in another seat, or does it only clear up a number?",
+    "labels": [
+     "Moved",
+     "Clears a number"
+    ],
+    "items": [
+     {
+      "t": "The head blazed with grey",
+      "a": 0,
+      "why": "The grey of the head blazed. It was the doer.",
+      "ar": "وَٱشۡتَعَلَ ٱلرَّأۡسُ شَيۡبٗا"
+     },
+     {
+      "t": "We burst the earth into springs",
+      "a": 0,
+      "why": "We burst the springs of the earth. It was the object.",
+      "ar": "وَفَجَّرۡنَا ٱلۡأَرۡضَ عُيُونٗا"
+     },
+     {
+      "t": "I bought twenty books",
+      "a": 1,
+      "why": "It was never “the books of twenty”."
+     },
+     {
+      "t": "I have more than you in wealth",
+      "a": 0,
+      "why": "My wealth is more than yours.",
+      "ar": "أَنَا۠ أَكۡثَرُ مِنكَ مَالٗا"
+     },
+     {
+      "t": "Eleven stars",
+      "a": 1,
+      "why": "The stars only tell you eleven of what."
+     }
+    ]
+   },
+   {
+    "title": "The part, or the whole?",
+    "intro": "What does each sentence put in front of your eyes?",
+    "labels": [
+     "A part",
+     "The whole"
+    ],
+    "items": [
+     {
+      "t": "Fire blazed in the house",
+      "a": 0,
+      "why": "It may be only the kitchen."
+     },
+     {
+      "t": "The house blazed with fire",
+      "a": 1,
+      "why": "The house has the seat, so the fire fills it."
+     },
+     {
+      "t": "The grey of the head blazed",
+      "a": 0,
+      "why": "Grey is somewhere on the head."
+     },
+     {
+      "t": "The head blazed with grey",
+      "a": 1,
+      "why": "No corner is left."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "Which question does tamyīz answer?",
+    "In what respect? After a number: of what?"
+   ],
+   [
+    "What case does shayban have, and why?",
+    "Accusative, because it is tamyīz."
+   ],
+   [
+    "What is the plain form behind “the head blazed with grey”?",
+    "The grey of the head blazed."
+   ],
+   [
+    "What does the move buy, according to al-Jurjānī?",
+    "Wholeness: the fire covers the entire head."
+   ],
+   [
+    "Which other ayah does he put beside it?",
+    "54:12: We burst the earth into springs."
+   ]
+  ],
+  "back": [
+   [
+    "What is the exact opposite of “none of them came”?",
+    "At least one of them came."
+   ],
+   [
+    "In iyyāka naʿbudu, why does the object come first?",
+    "Many read it as restriction: You alone. Abū Ḥayyān says it shows attention and importance."
+   ],
+   [
+    "“Lan” makes a verb manṣūb and points to which time?",
+    "The future: will not."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "In 19:4, what job does shayban do?",
+   "o": [
+    "Object: it is what the head burned",
+    "Ḥāl: it describes the man as he prays",
+    "Tamyīz: it says in what respect the head blazed",
+    "Adjective: it describes the head"
+   ],
+   "a": 2,
+   "why": "Ishtaʿala takes no object, and the word answers “in what respect?”"
+  },
+  {
+   "q": "Why is “the head blazed with grey” stronger than “the grey of the head blazed”?",
+   "o": [
+    "The seat goes to the whole head, so the fire covers all of it",
+    "It uses a rarer verb",
+    "It is the only one with a metaphor in it",
+    "It is shorter by one word"
+   ],
+   "a": 0,
+   "why": "Both contain the fire. Only the grammar has changed."
+  },
+  {
+   "q": "“The flood of anger filled him” and “He overflowed with anger.” Which one works like 19:4?",
+   "o": [
+    "The first, because anger comes early",
+    "Both in the same way",
+    "Neither, because no fire is mentioned",
+    "The second: the person has the seat, and the anger says in what respect"
+   ],
+   "a": 3,
+   "why": "The whole takes the seat, and the real doer comes at the end."
+  },
+  {
+   "q": "Which of these is a tamyīz that was never moved from another seat?",
+   "o": [
+    "“Springs” in “We burst the earth into springs”",
+    "“Books” in “twenty books”",
+    "“Grey” in “the head blazed with grey”",
+    "“Wealth” in “I have more than you in wealth”"
+   ],
+   "a": 1,
+   "why": "Turn it back: “the books of twenty” does not mean anything."
+  },
+  {
+   "q": "Somebody says: “The word order in 19:4 is there only for the rhyme.” What is the best reply?",
+   "o": [
+    "There is no rhyme in that surah",
+    "Rhyme is never a reason in the Qur’an",
+    "The rhyme may be one reason, and the wording also changes the meaning",
+    "Yes, so the meaning is the same either way"
+   ],
+   "a": 2,
+   "why": "The house and the fire show the difference in plain prose, with no rhyme at all."
+  }
+ ],
+ "recall": [
+  "My own sentence where the whole takes the seat, like the house that blazed with fire",
+  "A weakness I can name plainly, and one time I was answered"
+ ],
+ "sources": [
+  [
+   "Kinds of tamyīz, with these three ayat (Arabic)",
+   "https://dorar.net/arabia/593"
+  ],
+  [
+   "Maʿārif al-Qurʾān on 19:4",
+   "https://quran.com/19:4/tafsirs/en-tafsir-maarif-ul-quran"
+  ],
+  [
+   "19:4, word by word",
+   "https://corpus.quran.com/wordbyword.jsp?chapter=19&verse=4"
+  ],
+  [
+   "54:12, word by word",
+   "https://corpus.quran.com/wordbyword.jsp?chapter=54&verse=12"
+  ]
+ ]
+}

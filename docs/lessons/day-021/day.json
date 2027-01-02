@@ -1,0 +1,260 @@
+{
+ "n": 21,
+ "title": "Teach it back",
+ "sub": "A stubborn student asks why, and Surah Al-Māʿūn is read with every tool of the week.",
+ "minutes": [
+  14,
+  4,
+  3,
+  2,
+  1
+ ],
+ "arabic": {
+  "intro": "Five words from Surah Al-Māʿūn.",
+  "words": [
+   {
+    "ar": "يَدُعُّ",
+    "tr": "yaduʿʿu",
+    "en": "pushes away, shoves",
+    "ref": "107:2",
+    "ayah": "فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ",
+    "mean": "That is the one who pushes the orphan away",
+    "note": "The ʿayn is doubled. Say it firmly, and you can almost feel the push."
+   },
+   {
+    "ar": "يَحُضُّ",
+    "tr": "yaḥuḍḍu",
+    "en": "urges",
+    "ref": "107:3",
+    "ayah": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ",
+    "mean": "And does not urge the feeding of the poor",
+    "note": "Not only “he does not feed”. He does not even encourage it."
+   },
+   {
+    "ar": "عَن",
+    "tr": "ʿan",
+    "en": "away from, about",
+    "ref": "107:5",
+    "ayah": "ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ",
+    "mean": "Those who are heedless of their prayer",
+    "note": "ʿAn, not fī. It is about the prayer itself, not a mind that wanders inside it."
+   },
+   {
+    "ar": "يُرَآءُونَ",
+    "tr": "yurāʾūna",
+    "en": "they make a show",
+    "ref": "107:6",
+    "ayah": "ٱلَّذِينَ هُمۡ يُرَآءُونَ",
+    "mean": "Those who make a show",
+    "note": "Root r-ʾ-y, to see. They act in order to be seen. Riyāʾ comes from it."
+   },
+   {
+    "ar": "ٱلۡمَاعُونَ",
+    "tr": "al-māʿūna",
+    "en": "small kindnesses, or zakah",
+    "ref": "107:7",
+    "ayah": "وَيَمۡنَعُونَ ٱلۡمَاعُونَ",
+    "mean": "And they hold back al-māʿūn",
+    "note": "Two old explanations: zakah, and the things people lend, such as a bucket or a pot."
+   }
+  ],
+  "shadow": {
+   "surah": 107,
+   "name": "Al-Māʿūn",
+   "note": "In ʿan ṣalātihim the nūn is hidden. In ṣalātihim sāhūn the mīm is clear. In fa-waylun lil-muṣallīn the tanween merges into the lām with no hum.",
+   "ayat": [
+    "أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ",
+    "فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ",
+    "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ",
+    "فَوَيۡلٞ لِّلۡمُصَلِّينَ",
+    "ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ",
+    "ٱلَّذِينَ هُمۡ يُرَآءُونَ",
+    "وَيَمۡنَعُونَ ٱلۡمَاعُونَ"
+   ]
+  }
+ },
+ "practice": {
+  "kind": "sort",
+  "title": "Turn the ring",
+  "sets": [
+   {
+    "title": "Which lesson answers it?",
+    "intro": "A student brings a blurred sentence. Which tool makes it sharp?",
+    "labels": [
+     "All or some",
+     "The gap",
+     "The bet",
+     "The order"
+    ],
+    "items": [
+     {
+      "t": "“People in that town are rude.”",
+      "a": 0,
+      "why": "All, most or some?"
+     },
+     {
+      "t": "“My friend told me what the minister said in private.”",
+      "a": 1,
+      "why": "Who is between your friend and the minister?"
+     },
+     {
+      "t": "“My theory explains whatever happens.”",
+      "a": 2,
+      "why": "Then what would you never expect to see?"
+     },
+     {
+      "t": "“The treaty of year six was a result of the conquest.”",
+      "a": 3,
+      "why": "Year six comes before year eight."
+     },
+     {
+      "t": "“He never helps.”",
+      "a": 0,
+      "why": "“Never” is a wall of glass."
+     }
+    ]
+   },
+   {
+    "title": "In Surah Al-Māʿūn",
+    "intro": "Is the sentence fair to the ayat?",
+    "labels": [
+     "Fair",
+     "Too far"
+    ],
+    "items": [
+     {
+      "t": "The surah warns everybody who prays",
+      "a": 1,
+      "why": "The next ayah narrows it: those who are heedless of their prayer."
+     },
+     {
+      "t": "A wandering mind in prayer is the thing threatened here",
+      "a": 1,
+      "why": "It says ʿan ṣalātihim, not fī ṣalātihim."
+     },
+     {
+      "t": "Al-māʿūn has two well-known explanations",
+      "a": 0,
+      "why": "Zakah, and the small things people lend."
+     },
+     {
+      "t": "Scholars differ on whether it is Makkan or Madinan",
+      "a": 0,
+      "why": "Both are reported, so use the pencil."
+     }
+    ]
+   }
+  ],
+  "cards": [
+   [
+    "What is this week’s thread?",
+    "Be exact: how many, in what respect, next to what, missing where, before or after?"
+   ],
+   [
+    "ʿAn ṣalātihim and fī ṣalātihim: what is the difference?",
+    "Heedless of the prayer itself, and distracted while inside it."
+   ],
+   [
+    "Why would somebody say that Al-Māʿūn is Madinan?",
+    "It describes people who make a show of prayer, and that fits the hypocrites. It is an argument, not a proof."
+   ],
+   [
+    "How does the surah test a claim about belief in the recompense?",
+    "By how someone treats an orphan, who can do nothing for him."
+   ],
+   [
+    "Why does a gap in a chain need a name?",
+    "The name tells you what to look for next."
+   ]
+  ],
+  "back": [
+   [
+    "In ʿuyūnan, in “We burst the earth into springs”, what was it before it was moved?",
+    "The object: “the springs of the earth”."
+   ],
+   [
+    "“If the lamp burns, it has oil.” There is oil. Does the lamp burn?",
+    "Not necessarily. Oil is needed, and it is not enough."
+   ],
+   [
+    "Which two letters need care after a silent mīm?",
+    "Wāw and fāʾ."
+   ]
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Somebody stops at “So woe to those who pray” and concludes that prayer is being blamed. What has gone wrong?",
+   "o": [
+    "The word “woe” was misunderstood",
+    "The ayah was revealed in another place",
+    "The description that narrows it was left out",
+    "Nothing, that is the meaning"
+   ],
+   "a": 2,
+   "why": "Some of them: those who are heedless of their prayer, and make a show."
+  },
+  {
+   "q": "Your mind drifts to the supermarket during prayer. What does 107:5 say about it?",
+   "o": [
+    "It speaks of neglecting the prayer, not of a mind that drifts within it",
+    "It is the exact case threatened in the ayah",
+    "It says such a prayer must be repeated",
+    "It says that only hypocrites drift"
+   ],
+   "a": 0,
+   "why": "ʿAn ṣalātihim. Working on focus is still good, and it is another matter."
+  },
+  {
+   "q": "In ṣalātihim sāhūn, what happens to the silent mīm?",
+   "o": [
+    "It is hidden with a hum",
+    "It merges into the sīn",
+    "It is dropped",
+    "It is clear, because a sīn follows"
+   ],
+   "a": 3,
+   "why": "Only bāʾ hides it, and only mīm merges it."
+  },
+  {
+   "q": "“He is always late.” What is the most exact and fair version?",
+   "o": [
+    "“He is never on time.”",
+    "“He was late twice this month.”",
+    "“A responsible person would not be late.”",
+    "“Everybody knows how he is.”"
+   ],
+   "a": 1,
+   "why": "Now there is a number, and he can answer it."
+  },
+  {
+   "q": "What do all six lessons of this week ask of you?",
+   "o": [
+    "To be exact before you judge",
+    "To trust the oldest source",
+    "To doubt everything equally",
+    "To memorise more terms"
+   ],
+   "a": 0,
+   "why": "Turn the ring until the picture is sharp."
+  }
+ ],
+ "recall": [
+  "The question of the six where I hesitated, and my answer now",
+  "Something small I lent, or could lend, to a neighbour"
+ ],
+ "sources": [
+  [
+   "Ibn Kathīr on Surah Al-Māʿūn",
+   "https://quran.com/107:5/tafsirs/en-tafisr-ibn-kathir"
+  ],
+  [
+   "Maʿārif al-Qurʾān on Surah Al-Māʿūn",
+   "https://quran.com/107:1/tafsirs/en-tafsir-maarif-ul-quran"
+  ],
+  [
+   "Where it was revealed: the reports",
+   "https://www.alim.org/quran/tafsir/maududi/surah/107/0"
+  ]
+ ]
+}

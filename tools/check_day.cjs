@@ -65,7 +65,7 @@ const seed = last => { const days = {}; for (let k = 2; k <= last; k++) { const 
     await shot(f, 'fresh-level'); await f.goto(U + '#/pause'); await f.waitForSelector('#in'); ok(await f.locator('#copylink').count() === 0, 'fresh browser: no empty progress link'); await wide(f, 'fresh pause'); await shot(f, 'fresh-pause');
   }
   const o = await page(U, { state: seed(n - 1) }); ok((await o.innerText('h1')) === title && (await o.innerText('.block h2')) === `Day ${no}, in five parts`, 'home opens at this day'); await wide(o, 'home'); await shot(o, 'home');
-  if (n > 8) { const k = await page(U, { state: seed(n - 2) }); await k.goto(U + `#/day/${n}/lecture`); await k.waitForSelector('.arcade'); ok((n - 1) % 7 === 0 || await k.locator('.door >> nth=' + (n - 1) % 7).isDisabled(), `it stays shut until Day ${no - 1} is finished`); }
+  if (n > 8) { const k = await page(U, { state: seed(n - 2) }); await k.goto(U + `#/day/${n}/lecture`); await k.waitForSelector('.arcade'); ok((n - 1) % 7 === 0 || await k.locator('.door >> nth=' + (n - 1) % 7).getAttribute('data-unlock') === n + ':day', `it stays shut until Day ${no - 1} is finished`); }
   await wholeDay(U, o, 'site');
   if (hosted) {
     const H = await M.serve(path.resolve(hosted), PORT + 1), db = M.store(), s = seed(n - 1); for (const [k, v] of Object.entries(s.days)) db.docs['day-' + k] = v;

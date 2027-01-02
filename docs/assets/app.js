@@ -31,10 +31,10 @@ let state = (() => { const d = readDisk(); lastSaved = d?.raw ?? null; return d?
 const storageWorks = (() => { try { localStorage.setItem(KEY + '.test', '1'); localStorage.removeItem(KEY + '.test'); return true; } catch { return false; } })();
 // Joins another copy of the progress into this one, in place, so that nothing answered on either side is lost.
 // Answers and written tasks carry their own time, and the later one wins.
-const later = { ans: (d, id) => d.ans[id].t ?? 0, open: (d, id) => d.openAt?.[id] ?? 0, skip: (d, id) => d.openAt?.[id] ?? 0, done: (d, id) => -d.done[id] };
+const later = { ans: (d, id) => d.ans[id].t ?? 0, open: (d, id) => d.openAt?.[id] ?? 0, skip: (d, id) => d.openAt?.[id] ?? 0, done: (d, id) => -d.done[id], unlocked: () => 0 };
 function joinDay(a, b) {
   const bNewer = (b.at ?? 0) > (a.at ?? 0), times = { ...a.openAt };
-  for (const k of ['done', 'ans', 'open', 'skip']) for (const id in b[k] ?? {}) {
+  for (const k of ['done', 'ans', 'open', 'skip', 'unlocked']) for (const id in b[k] ?? {}) {
     const mine = a[k] ??= {}, gap = id in mine ? later[k](b, id) - later[k](a, id) : 1;
     if (gap > 0 || (gap === 0 && bNewer)) mine[id] = b[k][id];
   }
@@ -244,8 +244,11 @@ const dawn = n => { // 0 to 5: how far the sun has come up
   return kind(n) === 'paper' ? Math.min(4, Math.floor(5 * Object.keys(state.days[n]?.ans ?? {}).length / (state.days[n]?.total ?? 50))) : 0;
 };
 const dayLink = n => kind(n) !== 'lesson' ? `#/day/${n}/test` : `#/day/${n}/${(nextStep(n) ?? STEPS[0]).id}`;
-const stepOpen = (n, i) => i === 0 || isDone(n, STEPS[i - 1].id);
-const dayOpen = n => n >= 1 && n <= course.published && (n === 1 || kind(n) === 'paper' && kind(n - 1) === 'lesson' || dayDone(n - 1));
+// The reader may open a locked day, or one part of a day, by hand. It opens; it does not count as done.
+const unlocked = (n, id) => !!(state.days[n]?.unlocked?.day || state.days[n]?.unlocked?.[id]);
+const stepOpen = (n, i) => i === 0 || isDone(n, STEPS[i - 1].id) || unlocked(n, STEPS[i].id);
+const canUnlock = n => n > 7 && n <= course.published && kind(n) === 'lesson';
+const dayOpen = n => n >= 1 && n <= course.published && (n === 1 || kind(n) === 'paper' && kind(n - 1) === 'lesson' || dayDone(n - 1) || unlocked(n, 'day'));
 const nextStep = n => STEPS.find(s => !isDone(n, s.id));
 const daysFinished = () => course_days().filter(n => n > 7 && dayDone(n)).length;
 const answeredIn = n => kind(n) === 'open' ? new Set([...Object.keys(state.days[n]?.open ?? {}).filter(k => state.days[n].open[k]), ...Object.keys(state.days[n]?.skip ?? {}).filter(k => state.days[n].skip[k])]).size : Object.keys(state.days[n]?.ans ?? {}).length;
@@ -271,7 +274,7 @@ function finish(n, id) {
   if (first) { dayState(n).done[id] = Date.now(); save(); }
   if (dayDone(n)) go(`#/day/${n}/complete`);
   else {
-    const next = nextStep(n);
+    const next = STEPS.slice(STEPS.findIndex(s => s.id === id) + 1).find(s => !isDone(n, s.id)) ?? nextStep(n);
     if (first) toast(`${next.name} is open`);
     go(`#/day/${n}/${next.id}`);
   }
@@ -286,6 +289,24 @@ document.addEventListener('click', e => {
   if (to === '#main') { e.preventDefault(); main.focus(); }
   else if (HOSTED && to.startsWith('#/')) { e.preventDefault(); go(to); }
   else if (HOSTED && a?.hasAttribute('download')) { e.preventDefault(); a.setAttribute('aria-busy', 'true'); fetch(to).then(r => r.blob()).then(b => saveFile(a.download, b)).catch(() => toast('The file did not load. Check your connection.')).finally(() => a.removeAttribute('aria-busy')); }
+});
+// A locked day or part carries data-unlock="day:part". Tapping it asks first, so nothing opens by accident.
+document.addEventListener('click', e => {
+  const t = e.target.closest?.('[data-unlock]'); if (!t) return;
+  const [d, id] = t.dataset.unlock.split(':'), n = +d, part = STEPS.find(s => s.id === id);
+  const single = !!part && dayOpen(n), what = single ? `the ${part.name} of Day ${no(n)}` : `Day ${no(n)}`;
+  const box = document.createElement('dialog'); box.className = 'copybox';
+  box.innerHTML = `<h3>Unlock ${esc(what)}?</h3><p>It opens now, without finishing what comes before it. It counts as done only when you do it.</p><p class="pair"><button class="btn lamp" value="yes">Unlock</button><button class="btn quiet" value="no">Keep it locked</button></p>`;
+  box.onclose = () => box.remove();
+  box.onclick = ev => {
+    const v = ev.target.closest('button')?.value; if (!v) return;
+    box.close(); if (v !== 'yes') return;
+    const st = dayState(n), key = single ? id : 'day';
+    (st.unlocked ??= {})[key] = st.at = Date.now(); save();
+    const to = `#/day/${n}/${single ? id : (nextStep(n) ?? STEPS[0]).id}`, was = location.hash;
+    go(to); if (location.hash === was) route({ stay: true });
+  };
+  document.body.append(box); box.showModal();
 });
 async function saveFile(filename, data) {
   const files = await window.claude?.use('downloads');
@@ -330,7 +351,7 @@ function door(n) {
       : `<path d="${HOLE}" fill="#0a1130" opacity=".35"/><path d="${HOLE}" fill="url(#lattice)"/>`;
   const word = done ? 'finished' : now ? 'open' : 'locked';
   const title = titleOf(n);
-  return `<div${now ? ' style="z-index:1"' : ''}><button class="door ${now ? 'now' : ''}" data-day="${n}" ${open ? '' : 'disabled'} aria-label="${n > 7 ? `Day ${no(n)}, ` : ''}${esc(title)}, ${word}">
+  return `<div${now ? ' style="z-index:1"' : ''}><button class="door ${now ? 'now' : ''}" data-day="${n}" ${open ? '' : canUnlock(n) ? `data-unlock="${n}:day"` : 'disabled'} aria-label="${n > 7 ? `Day ${no(n)}, ` : ''}${esc(title)}, ${word}${!open && canUnlock(n) ? ', tap to unlock' : ''}">
     <svg viewBox="0 0 100 180" aria-hidden="true">${inside}<path class="wall" fill-rule="evenodd" d="M0 0H100V180H0Z${HOLE}"/><path class="rim" d="${HOLE}"/></svg></button>
     <div class="doorname">${now ? '<i class="spill"></i>' : ''}<b>${n > 7 ? no(n) : n}</b>${esc(title)}</div></div>`;
 }
@@ -363,18 +384,18 @@ async function home() {
       <radialGradient id="ray" cx=".5" cy="1" r=".75"><stop stop-color="#fff6dc"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient>
       <pattern id="lattice" width="16" height="16" patternUnits="userSpaceOnUse" x="2" y="4"><path d="M8 0l2.3 5.7L16 8l-5.7 2.3L8 16l-2.3-5.7L0 8l5.7-2.3z" fill="none" stroke="#0a1130" stroke-width="2.6"/><path d="M-3 -3l6 6M13 13l6 6M19 -3l-6 6M3 13l-6 6" stroke="#0a1130" stroke-width="2.6"/></pattern></defs></svg>`) + `
   ${test && course.published > 7 ? `<div class="wrap"><p class="note lost"><b>Finished the placement already?</b> Your answers are not ${HOSTED ? 'in your account yet' : 'in this browser'}, so it opens at the beginning. <a href="#/pause">Bring them in</a> and your lessons open.</p></div>` : ''}
-  ${day ? `<section class="block wrap"><h2>${n > 7 ? `Day ${no(n)}` : 'This lesson'}, in five parts</h2><p class="sub">${day.minutes ? `About ${Math.round(day.minutes.reduce((a, b) => a + b) / 5) * 5} minutes in all. ` : ''}Each part opens when you finish the one before it. Finish all five and the next day opens at once. Take as long as you like.</p>
-    <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.about, isDone(n, s.id), stepOpen(n, i), '', day.minutes?.[i])).join('')}</ol></section>` : ''}
+  ${day ? `<section class="block wrap"><h2>${n > 7 ? `Day ${no(n)}` : 'This lesson'}, in five parts</h2><p class="sub">${day.minutes ? `About ${Math.round(day.minutes.reduce((a, b) => a + b) / 5) * 5} minutes in all. ` : ''}Each part opens when you finish the one before it. Finish all five and the next day opens at once. Take as long as you like. To skip ahead, tap anything locked.</p>
+    <ol class="parts">${STEPS.map((s, i) => partRow(`#/day/${n}/${s.id}`, s.name, s.about, isDone(n, s.id), stepOpen(n, i), '', day.minutes?.[i], canUnlock(n) && `${n}:${s.id}`)).join('')}</ol></section>` : ''}
   ${!test ? `<section class="block wrap"><h2>Built from your placement</h2><p class="sub">What you know is skipped. Lessons begin where your knowledge ran out, and the things you half know come back in the cards and quizzes.</p>
     <ol class="parts">${partRow('#/course', 'Your course, week by week', `Starts with ${course.plan.new.slice(0, 3).join(', ')} and more`, false, true, 'See')}${partRow('#/level', 'Your level in every subject', 'Your results, and the questions you missed', false, true, 'See')}</ol></section>` : `<section class="block wrap"><h2>The placement</h2><p class="sub">It finds where your knowledge runs out in every subject, so the course can skip what you know and start with what is new. You can stop after any question and carry on later.</p>
     <ol class="parts">${placementDays().map(d => partRow(dayLink(d), titleOf(d), isStarted(d) ? `Paused. ${answeredIn(d)}${state.days[d].total ? ` of ${state.days[d].total}` : ''} saved` : course.about[d], dayDone(d), dayOpen(d), isStarted(d) && 'Continue')).join('')}</ol></section>`}
   <section class="block wide"><h2>A lamp for every day</h2><p class="sub">Forty-eight weeks, seven lessons each, at your own pace. A day off never puts out a lamp you have already lit.</p>
     <div class="year">${lampsOfTheYear()}<div class="row"><span><strong>${daysFinished()}</strong> of ${(course.weeks - 1) * 7} lit</span><span><strong>${state.errors.length}</strong> in your error log</span></div></div></section>
   <footer class="wrap foot">${HOSTED ? `${savedLine}<p>Every device where you are signed in to Claude opens at your last question. Answered some on the GitHub site already? <a href="#/pause">Bring them here</a>.</p>` : `Your progress is saved in this browser only. Started somewhere else, or moving to another device? <a href="#/pause">Bring your progress across</a>.`}</footer>`;
-  $$('.door:not([disabled])').forEach(b => b.onclick = () => go(dayLink(+b.dataset.day)));
+  $$('.door:not([disabled]):not([data-unlock])').forEach(b => b.onclick = () => go(dayLink(+b.dataset.day)));
   $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
-const partRow = (go, name, about, done, open, word, mins) => `<li><button data-go="${go}" ${open ? '' : 'disabled'}>${arch(done ? 'done' : open ? 'now' : '')}<span><b>${esc(name)}${mins ? ` <i>${mins} min</i>` : ''}</b><small>${esc(about)}</small></span><span class="state">${done ? 'Done' : open ? word || 'Open' : 'Locked'}</span></button></li>`;
+const partRow = (go, name, about, done, open, word, mins, key) => `<li><button ${!open && key ? `data-unlock="${key}"` : `data-go="${go}" ${open ? '' : 'disabled'}`}>${arch(done ? 'done' : open ? 'now' : '')}<span><b>${esc(name)}${mins ? ` <i>${mins} min</i>` : ''}</b><small>${esc(about)}</small></span><span class="state">${done ? 'Done' : open ? word || 'Open' : 'Locked'}</span></button></li>`;
 
 /* ---------- lesson shell ---------- */
 const VIEWS = {};
@@ -388,7 +409,7 @@ async function lesson(n, id) {
   main.innerHTML = sky(doneCount(n), `${topbar()}<div class="wrap head"><p class="where">${dated(n)}</p><h1>${esc(day.title)}</h1></div>`, 'strip') + `
     <nav class="steps" aria-label="Parts of today"><ol>${STEPS.map((s, k) => {
       const done = isDone(n, s.id), open = stepOpen(n, k);
-      return `<li><button data-go="#/day/${n}/${s.id}" ${open ? '' : 'disabled'} ${s.id === id ? 'aria-current="step"' : ''}>${arch(done ? 'done' : open ? 'now' : '')}${s.name}</button></li>`;
+      return `<li><button ${!open && canUnlock(n) ? `data-unlock="${n}:${s.id}"` : `data-go="#/day/${n}/${s.id}" ${open ? '' : 'disabled'}`} ${s.id === id ? 'aria-current="step"' : ''}>${arch(done ? 'done' : open ? 'now' : '')}${s.name}</button></li>`;
     }).join('')}</ol></nav><div class="wrap part" id="part"></div>`;
   $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   await VIEWS[id]($('#part'), day, n);
@@ -841,7 +862,7 @@ async function level() {
 /* ---------- my course ---------- */
 function courseView() {
   const P = course.plan, now = weekOf(currentDay()), list = a => esc(a.join(', ').replace(/^./, c => c.toUpperCase())) + '.';
-  const dayRow = n => { const open = dayOpen(n), done = dayDone(n); return `<li><span class="n">${n > 7 ? no(n) : n}</span>${open ? `<a href="${dayLink(n)}">${esc(titleOf(n))}</a>` : `<span>${esc(titleOf(n))}</span>`}<small>${done ? 'Done' : open ? (isStarted(n) ? 'Started' : 'Open') : n > course.published ? 'Being written' : ''}</small></li>`; };
+  const dayRow = n => { const open = dayOpen(n), done = dayDone(n); return `<li><span class="n">${n > 7 ? no(n) : n}</span>${open ? `<a href="${dayLink(n)}">${esc(titleOf(n))}</a>` : `<span>${esc(titleOf(n))}</span>`}<small>${done ? 'Done' : open ? (isStarted(n) ? 'Started' : 'Open') : n > course.published ? 'Being written' : canUnlock(n) ? `<button class="undo" data-unlock="${n}:day" aria-label="Unlock Day ${no(n)}">Unlock</button>` : ''}</small></li>`; };
   const week = w => `<details class="week" ${w === now ? 'open' : ''}><summary>Week ${w}${w ? '' : ', the placement'}</summary><ol>${Array.from({ length: 7 }, (_, i) => dayRow(w * 7 + i + 1)).join('')}</ol></details>`;
   main.innerHTML = sky(2, `${topbar()}<div class="wrap head"><h1 style="margin-top:26px">My course</h1></div>`, 'strip') + `<div class="wrap part">
     <h2>Built from your placement</h2><p class="intro">Forty-eight weeks. Up to 30 minutes of listening a lesson, and about 10 of doing. <a href="#/level">See the results behind it</a>.</p>

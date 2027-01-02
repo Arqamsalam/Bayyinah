@@ -296,3 +296,8 @@ textarea:focus{border-color:var(--act);outline:0}
 .mailed{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px;padding:18px 20px;border-radius:18px;background:var(--lamp-soft)}.mailed p{flex:1 1 240px}
 .ask p+p{margin-top:12px}
 .chapters{margin-top:14px}.chapters li{display:block;padding:0}.chapters button{display:flex;gap:16px;width:100%;min-height:44px;align-items:center;padding:4px 0;border:0;background:none;color:var(--ink);text-align:left;font-weight:600}.chapters button span{width:3.2em;color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
+
+/* Locked, but the reader may unlock it: drawn like a locked one, and still tappable. */
+.parts button[data-unlock],.steps button[data-unlock]{color:var(--soft)}
+.steps button[data-unlock]{font-weight:500}
+.copybox .pair{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
